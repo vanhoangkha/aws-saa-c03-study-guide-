@@ -87,69 +87,25 @@ For a longer schedule, see the [study roadmap](docs/study-guides/STUDY-ROADMAP.m
 
 ## Other material
 
-| Document | Time | Contents |
-|----------|------|----------|
-| [Ultra-fast index](docs/study-guides/ULTRA-FAST-LEARNING-INDEX.md) | 3-4 h | Links to every ultra-fast summary |
-| [Fast-learn guide](docs/study-guides/FAST-LEARN-GUIDE.md) | 11-14 h | Condensed notes with decision trees |
-| [Diagram index](docs/reference/DIAGRAMS-INDEX.md) | 2-3 h | Every diagram, by module |
-| [Quick study notes](docs/study-guides/QUICK-STUDY-NOTES.md) | 1-2 h | Mnemonics and shortcuts |
-| [Flashcards](docs/study-guides/FLASHCARDS.md) | 30-60 min | Question-and-answer cards |
-| [Quick reference](docs/reference/QUICK-REFERENCE.md) | 15 min | Service lookup table |
-| [Architecture pattern sheet](docs/reference/SAA-ARCHITECTURE-PATTERN-MASTER-SHEET.md) | 30 min | Common scenario-to-architecture mappings |
-| [Study roadmap](docs/study-guides/STUDY-ROADMAP.md) | – | The eight-week plan in detail |
-| [In-scope services](docs/reference/IN-SCOPE-SERVICES.md) | – | Every service on the exam guide's in-scope list: what it does, the scenario cue, and the module that covers it |
-| [References](docs/REFERENCES.md) | – | Official AWS sources by module: exam guide, Well-Architected, decision guides, whitepapers, FAQs |
-
-External notes: the [AWS SAA-C02 Study Guide](https://github.com/keenanromain/AWS-SAA-C02-Study-Guide) by Keenan Romain, mirrored as [rdurelli/AWS-SAA-C03-Study-Guide](https://github.com/rdurelli/AWS-SAA-C03-Study-Guide). It is included as a git submodule in [external/aws-saa-c02-study-guide](external/aws-saa-c02-study-guide), which links to that repository rather than copying it. Its content belongs to its authors and carries no license. It was written for the previous exam version (SAA-C02), so check anything that may have changed against the current AWS documentation. To download it with this repository:
-
-```bash
-git clone --recurse-submodules https://github.com/vanhoangkha/aws-saa-c03-study-guide-.git
-# or, in an existing clone
-git submodule update --init
-```
+Use the [documentation index](docs/README.md) for study plans, flashcards and reference sheets. To check a technical claim, start with the [AWS sources by module](docs/REFERENCES.md).
 
 ## Practice test reviews
 
-[exam-reviews/](exam-reviews/README.md) analyses seven [Whizlabs](https://www.whizlabs.com/) practice tests taken in March 2026:
-
-| Test | Score | Practice rating |
-|------|-------|--------|
-| [1](exam-reviews/complete-reviews/Practice-Test-1-Review.md) | 34/65 (52%) | Fail |
-| [2](exam-reviews/complete-reviews/Practice-Test-2-Review.md) | 49/65 (75%) | Borderline |
-| [3](exam-reviews/complete-reviews/Practice-Test-3-Review.md) | 52/65 (80%) | Pass |
-| [4](exam-reviews/complete-reviews/Practice-Test-4-Review.md) | 49/65 (75%) | Borderline |
-| [5](exam-reviews/complete-reviews/Practice-Test-5-Review.md) | 42/65 (65%) | Fail |
-| [6](exam-reviews/complete-reviews/Practice-Test-6-Review.md) | 52/65 (80%) | Pass |
-| [7](exam-reviews/complete-reviews/Practice-Test-7-Review.md) | 48/65 (74%) | Borderline |
-
-These ratings describe one learner’s practice sessions. The learner answered 326 of 455 questions correctly (71.65%). Each review breaks the score down by domain, explains every missed question, and lists the topics to revisit.
-
-The [65 reinforcement questions](exam-reviews/REINFORCEMENT-QUESTIONS-ALL-TESTS.md) are new questions written around those misses, with explanations, CLI and code examples. Answer them without looking, score yourself in the [tracker](exam-reviews/STUDY-PROGRESS-TRACKER.md), and retake them after a day and after a week.
+The [seven worked reviews](exam-reviews/README.md) show how one learner analysed mistakes. Try the [65 reinforcement questions](exam-reviews/REINFORCEMENT-QUESTIONS-ALL-TESTS.md) without the answers, then record your own results in the [study tracker](exam-reviews/STUDY-PROGRESS-TRACKER.md).
 
 ## Repository layout
 
-```
-01-AWS-Fundamentals/ … 14-Practice/
-    ULTRA-FAST-LEARN.md      15-minute summary
-    FAST-LEARN.md            60-minute notes
-    README.md                full module
-    DIAGRAMS.md              Mermaid diagrams
-    PRACTICE-QUESTIONS.md    questions with explanations
-exam-reviews/                practice test reviews and exam-day cards
-docs/
-    REFERENCES.md            official AWS sources by module
-    study-guides/            ultra-fast and fast indexes, flashcards, roadmap
-    reference/               in-scope services, quick reference, diagram index, visual guide
-    exam-analysis/           topic coverage against the exam guide
-simulator/                   exam simulator (static page + question bank)
-external/                    SAA-C02 study guide (git submodule, not part of this repository)
-scripts/                     link and Mermaid checks, simulator smoke test
-index.html                   study site
-```
+| Directory | Purpose |
+|---|---|
+| `01-AWS-Fundamentals/` through `14-Practice/` | Lessons, summaries, diagrams and practice questions |
+| [docs/](docs/README.md) | Study paths, reference material and exam coverage |
+| [exam-reviews/](exam-reviews/README.md) | Worked reviews and extra practice |
+| `assets/` | Site navigation, styles for both pages and the cloud illustration |
+| `simulator/` | Exam interface, scoring logic and question bank generator |
+| [scripts/](scripts/README.md) | Link checks and content counts |
+| `tests/` | Navigation, diagram and simulator tests |
 
-All 314 questions link to AWS reading material in the answer review. A reference can cover the service or feature discussed without validating every detail of the scenario.
-
-The simulator's question bank, `simulator/questions.js`, is generated from the modules' `PRACTICE-QUESTIONS.md` files by `simulator/build_questions.py`.
+Edit questions in the module's `PRACTICE-QUESTIONS.md` and rebuild `simulator/questions.js` using the [contribution guide](CONTRIBUTING.md). Each question links to AWS material for further reading.
 
 ## Run locally
 

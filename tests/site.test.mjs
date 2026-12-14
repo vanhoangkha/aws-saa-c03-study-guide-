@@ -1,3 +1,4 @@
+import loadScripts from "./load-scripts.cjs";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import test from "node:test";
@@ -15,10 +16,11 @@ test("Vietnamese guide, English switch and study links", t => {
     runScripts: "dangerously",
     virtualConsole: new VirtualConsole().on("jsdomError", error => errors.push(error.message)),
     beforeParse(window) {
-      window.IntersectionObserver = class { observe() {} };
+      window.HTMLElement.prototype.getBoundingClientRect = () => ({ top: 100 });
     }
   });
   t.after(() => dom.window.close());
+  loadScripts(dom.window.document, "../");
   const { document } = dom.window;
   for (const lang of ["vi", "en"]) {
     if (lang === "en") document.querySelector(".languages [lang=en]").click();
@@ -26,6 +28,10 @@ test("Vietnamese guide, English switch and study links", t => {
     assert.equal(panel.lang, lang);
     assert.equal(panel.querySelectorAll(".steps li").length, 3);
     assert.ok(panel.querySelector('a[href="simulator/index.html"]'));
+  }
+  assert.ok(document.querySelector('.sidebar-link.active[href="#home"]'));
+  for (const image of document.images) {
+    assert.ok(existsSync(new URL(image.getAttribute("src"), root)), image.src);
   }
   for (const link of document.links) {
     const url = new URL(link.href);

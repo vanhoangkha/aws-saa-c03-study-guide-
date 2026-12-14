@@ -190,7 +190,7 @@ Unofficial material. Use it alongside the sources above, not instead of them.
 | Source | Notes |
 |--------|-------|
 | [ChathurangaVKD/AWS-Certified-Solutions-Architect-Associate-SAA-C03](https://github.com/ChathurangaVKD/AWS-Certified-Solutions-Architect-Associate-SAA-C03) | The MIT-licensed guide this repository is based on |
-| [rdurelli/AWS-SAA-C03-Study-Guide](https://github.com/rdurelli/AWS-SAA-C03-Study-Guide) | Long-form notes per service; included here as the [`external/`](../external/) submodule |
+| [rdurelli/AWS-SAA-C03-Study-Guide](https://github.com/rdurelli/AWS-SAA-C03-Study-Guide) | External community notes for the previous exam version. Verify current service behaviour in the AWS documentation. |
 | [keenanromain/AWS-SAA-C02-Study-Guide](https://github.com/keenanromain/AWS-SAA-C02-Study-Guide) | Notes for the previous exam version; most service content still applies |
 
 ## Third-party courses and practice tests

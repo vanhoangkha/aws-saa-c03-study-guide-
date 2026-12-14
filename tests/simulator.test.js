@@ -1,3 +1,4 @@
+const loadScripts = require("./load-scripts.cjs");
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { readFileSync } = require("node:fs");
@@ -18,11 +19,10 @@ test("full exam, weak-area drill and Compute practice", async (t) => {
       w.matchMedia = () => ({ matches: false });
       w.scrollTo = () => {};
       w.HTMLElement.prototype.scrollIntoView = () => {};
-      w.eval(read("questions.js"));
-      w.eval(read("affiliates.js"));
     }
   });
   t.after(() => dom.window.close());
+  loadScripts(dom.window.document, "../simulator/");
   const { document } = dom.window;
   const get = selector => {
     const el = document.querySelector(selector);

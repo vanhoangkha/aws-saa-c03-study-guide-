@@ -13,6 +13,14 @@ Notable changes to this study guide. The format follows [Keep a Changelog](https
 - The simulator asks before replacing an unfinished session. Mobile controls wrap without hiding the timer or save button.
 - Module counts now include the practice module. Sample test results are labelled separately from personal scores.
 
+### Changed
+- Separated page markup, styles and scripts. Browser tests now live in `tests/`.
+- Consolidated sample scores in the exam review index and secondary learning links in the documentation index.
+
+### Removed
+- Unused affiliate configuration, Jekyll settings and one-time content migration scripts.
+- The legacy SAA-C02 submodule. Community references remain in the source list.
+
 ## [2.0.0] - 2026-11-08
 
 First release of this repository, based on the MIT-licensed study guide by ChathurangaVKD (see [LICENSE](LICENSE)).

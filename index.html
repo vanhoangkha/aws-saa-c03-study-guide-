@@ -5,611 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AWS SAA-C03 Study Guide</title>
   <meta name="description" content="Prepare for AWS SAA-C03 with 14 modules, 217 diagrams and 314 practice questions. Getting started guides in English and Vietnamese." />
-  
-
-  <!-- Fonts & Icons -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-
-  <style>
-    :root {
-      --aws-orange: #a78bfa;
-      --accent: #7c3aed;
-      --accent-light: #c4b5fd;
-      --accent-glow: rgba(124, 58, 237, 0.25);
-      --grad-start: #7c3aed;
-      --grad-end: #2563eb;
-      --aws-dark: #1e1b4b;
-      --aws-blue: #2563eb;
-      --aws-light-blue: #60a5fa;
-      --bg-primary: #09090f;
-      --bg-secondary: #0f0e1a;
-      --bg-card: #13111f;
-      --bg-hover: #1a1730;
-      --border: #2d2a4a;
-      --text-primary: #e9e7ff;
-      --text-secondary: #9d9bc0;
-      --text-muted: #6b6890;
-      --success: #34d399;
-      --warning: #fbbf24;
-      --danger: #f87171;
-      --info: #60a5fa;
-      --purple: #c084fc;
-      --sidebar-width: 280px;
-      --header-height: 64px;
-    }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--bg-primary);
-      color: var(--text-primary);
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-
-    /* ── HEADER ── */
-    header {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
-      height: var(--header-height);
-      background: rgba(13, 17, 23, 0.95);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      display: flex; align-items: center;
-    }
-    .header-inner {
-      max-width: 1400px; margin: 0 auto; padding: 0 1.5rem;
-      width: 100%; display: flex; align-items: center; gap: 1rem;
-    }
-    .logo {
-      display: flex; align-items: center; gap: 0.6rem;
-      text-decoration: none; flex-shrink: 0;
-    }
-    .logo-icon {
-      width: 36px; height: 36px;
-      background: linear-gradient(135deg, #7c3aed, #2563eb);
-      border-radius: 8px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.1rem; color: #fff; font-weight: 700;
-    }
-    .logo-text { font-size: 1rem; font-weight: 700; color: var(--text-primary); }
-    .logo-sub { font-size: 0.65rem; color: var(--accent-light); font-weight: 500; letter-spacing: 0.05em; }
-
-    .search-bar {
-      flex: 1; max-width: 420px; margin: 0 1rem;
-      position: relative;
-    }
-    .search-bar input {
-      width: 100%; padding: 0.5rem 1rem 0.5rem 2.5rem;
-      background: var(--bg-secondary);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      color: var(--text-primary);
-      font-size: 0.85rem;
-      font-family: inherit;
-      transition: border-color 0.2s;
-    }
-    .search-bar input:focus { outline: none; border-color: var(--accent); }
-    .search-bar i {
-      position: absolute; left: 0.75rem; top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-muted); font-size: 0.8rem;
-    }
-
-    .nav-links {
-      display: flex; align-items: center; gap: 0.5rem; margin-left: auto;
-    }
-    .nav-btn {
-      display: flex; align-items: center; gap: 0.4rem;
-      padding: 0.4rem 0.85rem;
-      border-radius: 6px;
-      font-size: 0.8rem; font-weight: 500;
-      text-decoration: none;
-      transition: all 0.2s;
-      border: 1px solid transparent;
-    }
-    .nav-btn.github {
-      color: var(--text-secondary);
-      border-color: var(--border);
-    }
-    .nav-btn.github:hover { background: var(--bg-hover); color: var(--text-primary); }
-    .nav-btn.cta {
-      background: linear-gradient(135deg, #7c3aed, #2563eb);
-      color: #fff;
-    }
-    .nav-btn.cta:hover { background: linear-gradient(135deg, #6d28d9, #1d4ed8); }
-
-    .hamburger {
-      display: none; background: none; border: none;
-      color: var(--text-primary); font-size: 1.2rem; cursor: pointer;
-    }
-
-    /* ── LAYOUT ── */
-    .layout {
-      display: flex;
-      padding-top: var(--header-height);
-      min-height: 100vh;
-    }
-
-    /* ── SIDEBAR ── */
-    .sidebar {
-      width: var(--sidebar-width);
-      position: fixed;
-      top: var(--header-height);
-      left: 0; bottom: 0;
-      overflow-y: auto;
-      background: var(--bg-secondary);
-      border-right: 1px solid var(--border);
-      padding: 1.25rem 0;
-      transition: transform 0.3s;
-      z-index: 900;
-    }
-    .sidebar::-webkit-scrollbar { width: 4px; }
-    .sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
-
-    .sidebar-section { padding: 0 0.75rem 1rem; }
-    .sidebar-label {
-      font-size: 0.65rem; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.1em;
-      color: var(--text-muted);
-      padding: 0 0.5rem 0.5rem;
-    }
-    .sidebar-link {
-      display: flex; align-items: center; gap: 0.6rem;
-      padding: 0.5rem 0.75rem;
-      border-radius: 6px;
-      font-size: 0.82rem; font-weight: 500;
-      color: var(--text-secondary);
-      text-decoration: none;
-      transition: all 0.15s;
-      white-space: nowrap;
-    }
-    .sidebar-link:hover { background: var(--bg-hover); color: var(--text-primary); }
-    .sidebar-link.active { background: rgba(124,58,237,0.15); color: var(--accent-light); }
-    .sidebar-link .icon {
-      width: 20px; height: 20px;
-      border-radius: 4px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 0.75rem; flex-shrink: 0;
-    }
-    .sidebar-divider { height: 1px; background: var(--border); margin: 0.5rem 0.75rem; }
-
-    /* ── MAIN ── */
-    .main {
-      margin-left: var(--sidebar-width);
-      flex: 1;
-      min-height: calc(100vh - var(--header-height));
-    }
-
-    /* ── HERO ── */
-    .hero {
-      background: linear-gradient(135deg, #09090f 0%, #0f0e1a 50%, #111128 100%);
-      padding: 4rem 2rem 3rem;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .hero::before {
-      content: '';
-      position: absolute; inset: 0;
-      background: radial-gradient(ellipse at 50% 0%, rgba(124,58,237,0.18) 0%, rgba(37,99,235,0.08) 50%, transparent 70%);
-    }
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: 0.4rem;
-      padding: 0.35rem 0.9rem;
-      background: rgba(124,58,237,0.12);
-      border: 1px solid rgba(124,58,237,0.35);
-      border-radius: 999px;
-      font-size: 0.75rem; font-weight: 600;
-      color: var(--accent-light);
-      margin-bottom: 1.5rem;
-      position: relative;
-    }
-    .hero h1 {
-      font-size: clamp(1.8rem, 4vw, 3rem);
-      font-weight: 800;
-      line-height: 1.2;
-      margin-bottom: 1rem;
-      position: relative;
-    }
-    .hero h1 span { color: var(--accent-light); }
-    .hero p {
-      font-size: 1.05rem;
-      color: var(--text-secondary);
-      max-width: 600px;
-      margin: 0 auto 2rem;
-      position: relative;
-    }
-
-    .hero-stats {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem;
-      margin-bottom: 2rem;
-      position: relative;
-    }
-    .stat-pill {
-      display: flex; align-items: center; gap: 0.4rem;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 0.4rem 1rem;
-      font-size: 0.82rem; font-weight: 500;
-    }
-    .stat-pill i { color: var(--accent-light); }
-
-    .hero-cta {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem;
-      position: relative;
-    }
-    .btn {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      padding: 0.65rem 1.4rem;
-      border-radius: 8px;
-      font-size: 0.9rem; font-weight: 600;
-      text-decoration: none;
-      transition: all 0.2s;
-    }
-    .btn-primary {
-      background: linear-gradient(135deg, #7c3aed, #2563eb);
-      color: #fff;
-    }
-    .btn-primary:hover { background: linear-gradient(135deg, #6d28d9, #1d4ed8); transform: translateY(-1px); box-shadow: 0 4px 20px rgba(124,58,237,0.4); }
-    .btn-secondary {
-      background: var(--bg-card);
-      color: var(--text-primary);
-      border: 1px solid var(--border);
-    }
-    .btn-secondary:hover { background: var(--bg-hover); transform: translateY(-1px); }
-
-    /* ── SECTION ── */
-    .section { padding: 2.5rem 2rem; }
-    .section-header {
-      display: flex; align-items: center; gap: 0.75rem;
-      margin-bottom: 1.5rem;
-    }
-    .section-icon {
-      width: 36px; height: 36px;
-      background: rgba(124,58,237,0.12);
-      border: 1px solid rgba(124,58,237,0.25);
-      border-radius: 8px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1rem; color: var(--accent-light);
-      flex-shrink: 0;
-    }
-    .section-title {
-      font-size: 1.3rem; font-weight: 700;
-    }
-    .section-subtitle {
-      font-size: 0.85rem; color: var(--text-secondary);
-    }
-
-    /* ── EXAM INFO BANNER ── */
-    .exam-banner {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      margin-bottom: 2rem;
-    }
-    .exam-item {
-      background: var(--bg-card);
-      padding: 1.25rem 1rem;
-      text-align: center;
-    }
-    .exam-item .label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem; }
-    .exam-item .value { font-size: 1rem; font-weight: 700; color: var(--text-primary); }
-    .exam-item .value.highlight { color: var(--accent-light); }
-
-    /* ── LEARNING PATHS ── */
-    .path-cards {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem; margin-bottom: 1rem;
-    }
-    .path-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.5rem;
-      text-decoration: none;
-      color: inherit;
-      transition: all 0.2s;
-      position: relative;
-      overflow: hidden;
-    }
-    .path-card::before {
-      content: '';
-      position: absolute; top: 0; left: 0; right: 0;
-      height: 3px;
-    }
-    .path-card.ultra::before { background: linear-gradient(90deg, #7c3aed, #a78bfa); }
-    .path-card.fast::before { background: linear-gradient(90deg, #2563eb, #60a5fa); }
-    .path-card.full::before { background: linear-gradient(90deg, #0891b2, #34d399); }
-    .path-card:hover { border-color: rgba(124,58,237,0.45); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(124,58,237,0.2); }
-    .path-card .emoji { font-size: 2rem; margin-bottom: 0.75rem; }
-    .path-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.25rem; }
-    .path-card .time { font-size: 0.8rem; color: var(--accent-light); font-weight: 600; margin-bottom: 0.5rem; }
-    .path-card p { font-size: 0.8rem; color: var(--text-secondary); }
-
-    /* ── MODULE GRID ── */
-    .module-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 1rem;
-    }
-    .module-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      transition: all 0.2s;
-    }
-    .module-card:hover { border-color: rgba(124,58,237,0.45); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(124,58,237,0.15); }
-    .module-header {
-      display: flex; align-items: center; gap: 0.75rem;
-      padding: 1rem 1.25rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .module-num {
-      width: 32px; height: 32px;
-      background: linear-gradient(135deg, #7c3aed, #2563eb);
-      border-radius: 8px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 0.75rem; font-weight: 800; color: #fff;
-      flex-shrink: 0;
-    }
-    .module-name { font-size: 0.9rem; font-weight: 600; }
-    .module-desc { font-size: 0.75rem; color: var(--text-secondary); }
-    .module-links {
-      display: flex; gap: 0.5rem;
-      padding: 0.75rem 1.25rem;
-      flex-wrap: wrap;
-    }
-    .module-link {
-      display: inline-flex; align-items: center; gap: 0.3rem;
-      padding: 0.3rem 0.7rem;
-      border-radius: 6px;
-      font-size: 0.75rem; font-weight: 500;
-      text-decoration: none;
-      transition: all 0.15s;
-    }
-    .ml-ultra { background: rgba(124,58,237,0.1); color: var(--accent-light); border: 1px solid rgba(124,58,237,0.25); }
-    .ml-ultra:hover { background: rgba(124,58,237,0.2); }
-    .ml-fast { background: rgba(37,99,235,0.1); color: var(--aws-light-blue); border: 1px solid rgba(37,99,235,0.25); }
-    .ml-fast:hover { background: rgba(37,99,235,0.2); }
-    .ml-full { background: rgba(52,211,153,0.1); color: var(--success); border: 1px solid rgba(52,211,153,0.2); }
-    .ml-full:hover { background: rgba(52,211,153,0.2); }
-    .ml-diagrams { background: rgba(192,132,252,0.1); color: var(--purple); border: 1px solid rgba(192,132,252,0.2); }
-    .ml-diagrams:hover { background: rgba(192,132,252,0.2); }
-    .ml-practice { background: rgba(248,113,113,0.1); color: var(--danger); border: 1px solid rgba(248,113,113,0.2); }
-    .ml-practice:hover { background: rgba(248,113,113,0.2); }
-
-    /* ── DOMAIN BARS ── */
-    .domains { display: flex; flex-direction: column; gap: 0.75rem; }
-    .domain-row { display: flex; flex-direction: column; gap: 0.25rem; }
-    .domain-info { display: flex; justify-content: space-between; font-size: 0.82rem; }
-    .domain-name { font-weight: 500; }
-    .domain-pct { color: var(--accent-light); font-weight: 700; }
-    .domain-bar { height: 8px; background: var(--bg-hover); border-radius: 999px; overflow: hidden; }
-    .domain-fill { height: 100%; border-radius: 999px; transition: width 1s ease; }
-    .d1 { background: linear-gradient(90deg, #7c3aed, #a78bfa); }
-    .d2 { background: linear-gradient(90deg, #2563eb, #60a5fa); }
-    .d3 { background: linear-gradient(90deg, #0891b2, #67e8f9); }
-    .d4 { background: linear-gradient(90deg, #059669, #34d399); }
-
-    /* ── SCORE TRACKER ── */
-    .score-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 0.75rem;
-    }
-    .score-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem;
-      text-decoration: none; color: inherit;
-      transition: all 0.2s;
-    }
-    .score-card:hover { border-color: rgba(124,58,237,0.4); transform: translateY(-1px); }
-    .score-card .test-name { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.25rem; }
-    .score-card .score { font-size: 1.4rem; font-weight: 800; }
-    .score-card .date { font-size: 0.7rem; color: var(--text-muted); }
-    .score-card .badge {
-      display: inline-block; padding: 0.15rem 0.5rem;
-      border-radius: 4px; font-size: 0.65rem; font-weight: 700;
-      margin-top: 0.35rem;
-    }
-    .badge-pass { background: rgba(63,185,80,0.15); color: var(--success); }
-    .badge-border { background: rgba(210,153,34,0.15); color: var(--warning); }
-    .badge-fail { background: rgba(248,81,73,0.15); color: var(--danger); }
-    .score-pass { color: var(--success); }
-    .score-border { color: var(--warning); }
-    .score-fail { color: var(--danger); }
-
-    /* ── RESOURCES ── */
-    .resource-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 0.75rem;
-    }
-    .resource-card {
-      display: flex; align-items: flex-start; gap: 0.75rem;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem;
-      text-decoration: none; color: inherit;
-      transition: all 0.2s;
-    }
-    .resource-card:hover { border-color: rgba(124,58,237,0.4); background: var(--bg-hover); }
-    .resource-icon {
-      width: 36px; height: 36px; flex-shrink: 0;
-      border-radius: 8px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1rem;
-    }
-    .resource-info h4 { font-size: 0.85rem; font-weight: 600; margin-bottom: 0.2rem; }
-    .resource-info p { font-size: 0.75rem; color: var(--text-secondary); }
-    .resource-info .time-tag {
-      display: inline-block;
-      font-size: 0.65rem; font-weight: 600;
-      color: var(--accent-light);
-      margin-top: 0.25rem;
-    }
-
-    /* ── WEEK PLAN ── */
-    .weeks { display: flex; flex-direction: column; gap: 0.5rem; }
-    .week-row {
-      display: flex; align-items: center; gap: 1rem;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.85rem 1rem;
-    }
-    .week-label {
-      font-size: 0.75rem; font-weight: 700;
-      color: var(--accent-light);
-      min-width: 60px;
-    }
-    .week-focus { font-size: 0.85rem; font-weight: 600; }
-    .week-modules { font-size: 0.75rem; color: var(--text-secondary); margin-left: auto; }
-
-    /* ── FOOTER ── */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 2rem;
-      text-align: center;
-      background: var(--bg-secondary);
-    }
-    footer p { font-size: 0.8rem; color: var(--text-muted); }
-    footer a { color: var(--accent-light); text-decoration: none; }
-
-    /* ── SEARCH RESULTS ── */
-    #search-results {
-      display: none;
-      position: absolute;
-      top: calc(100% + 4px);
-      left: 0; right: 0;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      max-height: 300px;
-      overflow-y: auto;
-      z-index: 2000;
-      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
-    }
-    .search-item {
-      display: flex; align-items: center; gap: 0.6rem;
-      padding: 0.6rem 0.85rem;
-      cursor: pointer;
-      text-decoration: none; color: var(--text-primary);
-      font-size: 0.82rem;
-    }
-    .search-item:hover { background: var(--bg-hover); }
-    .search-item i { color: var(--accent-light); width: 16px; }
-
-    /* ── MOBILE ── */
-    @media (max-width: 900px) {
-      .sidebar {
-        transform: translateX(-100%);
-      }
-      .sidebar.open { transform: translateX(0); }
-      .main { margin-left: 0; }
-      .hamburger { display: block; }
-      .search-bar { max-width: 200px; }
-      .nav-links .nav-btn.cta { display: none; }
-    }
-    @media (max-width: 600px) {
-      .hero { padding: 2.5rem 1rem 2rem; }
-      .section { padding: 1.5rem 1rem; }
-      .hero-stats { gap: 0.75rem; }
-      .module-grid { grid-template-columns: 1fr; }
-      .path-cards { grid-template-columns: 1fr; }
-    }
-
-    /* ── OVERLAY ── */
-    .overlay {
-      display: none;
-      position: fixed; inset: 0;
-      background: rgba(0,0,0,0.5);
-      z-index: 850;
-      backdrop-filter: blur(2px);
-    }
-    .overlay.open { display: block; }
-
-    /* ── TOOLTIP ── */
-    .tooltip { position: relative; }
-    .tooltip:hover::after {
-      content: attr(data-tip);
-      position: absolute;
-      bottom: calc(100% + 6px); left: 50%;
-      transform: translateX(-50%);
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text-primary);
-      font-size: 0.72rem;
-      padding: 0.3rem 0.6rem;
-      border-radius: 5px;
-      white-space: nowrap;
-      pointer-events: none;
-      z-index: 100;
-    }
-
-    /* Progress bar animation */
-    @keyframes fillBar { from { width: 0; } }
-    .domain-fill { animation: fillBar 1.2s ease both; }
-    section[id] { scroll-margin-top: var(--header-height); }
-    .guide { background:var(--bg-secondary); border-block:1px solid var(--border); }
-    .guide-heading, .languages { display:flex; align-items:center; flex-wrap:wrap; gap:.9rem; }
-    .guide-heading { justify-content:space-between; margin-bottom:1.6rem; }
-    .guide h2 { font-size:clamp(1.35rem,3vw,1.75rem); letter-spacing:-.025em; }
-    .languages { gap:0; padding:3px; border:1px solid var(--border); border-radius:10px; }
-    .languages button { border:0; font:inherit; font-size:.88rem; background:transparent; color:var(--text-secondary); padding:.55rem .9rem; cursor:pointer; border-radius:7px; }
-    .languages [aria-pressed=true] { background:var(--accent-light); color:var(--bg-primary); font-weight:700; }
-    .steps { list-style:none; display:grid; grid-template-columns:repeat(3,1fr); gap:1.6rem; margin:0 0 1.75rem; counter-reset:step; }
-    .steps li { border-top:2px solid var(--border); padding-top:1rem; counter-increment:step; }
-    .steps li::before { content:counter(step,decimal-leading-zero); color:var(--accent-light); font:600 .85rem monospace; }
-    .steps h3 { margin:.35rem 0; font-size:1.08rem; color:var(--text-primary); }
-    .steps li,.guide details p { color:#bebcd6; font-size:.95rem; line-height:1.7; }
-    .guide b { color:var(--text-primary); font-weight:600; }
-    .guide a { color:var(--accent-light); text-underline-offset:3px; }
-    .guide details { border-top:1px solid var(--border); }
-    .guide summary { cursor:pointer; font-weight:600; padding:.9rem 0; }
-    .guide summary::marker { color:var(--accent-light); }
-    .guide details p { max-width:78ch; padding-bottom:1rem; }
-    .section-icon:empty { display:none; }
-    :focus-visible { outline:3px solid var(--accent-light); outline-offset:3px; }
-    @media(max-width:960px) { .steps { grid-template-columns:1fr; gap:1rem; } }
-    @media(max-width:520px) { .hero-cta a { width:100%; justify-content:center; } }
-    .search-bar input { padding-left:.85rem; }
-    .logo-icon { width:44px; }
-    @media(max-width:700px) {
-      :root { --header-height:102px; }
-      .header-inner { flex-wrap:wrap; padding:0 .85rem; gap:.5rem; }
-      .logo-text { font-size:.9rem; }
-      .nav-links { margin-left:auto; }
-      .nav-links .nav-btn.github { padding:.35rem; font-size:.78rem; }
-      .search-bar { flex:1 0 100%; max-width:none; margin:0; order:3; }
-      .search-bar input { font-size:1rem; }
-      .logo-sub { display:none; }
-    }
-    @media(max-width:360px) { .nav-links { display:none; } }
-    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
-  </style>
+  <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 
 <!-- Overlay for mobile -->
-<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+<div class="overlay" id="overlay"></div>
 
 <!-- ── HEADER ── -->
 <header>
   <div class="header-inner">
-    <button class="hamburger" onclick="toggleSidebar()" aria-label="Menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+    <button class="hamburger" aria-label="Menu" aria-controls="sidebar" aria-expanded="false">☰</button>
     <a class="logo" href="#">
-      <div class="logo-icon">AWS</div>
+      <div class="logo-icon"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="white" stroke-width="2" stroke-linejoin="round"><path d="M2 10 14 4l12 6-12 6zM2 15l12 6 12-6"/><path stroke="#ffb645" d="m2 20 12 6 12-6"/></svg></div>
       <div>
         <div class="logo-text">SAA-C03 Study Guide</div>
         <div class="logo-sub">Solutions Architect Associate</div>
@@ -639,15 +47,14 @@
   <nav class="sidebar" id="sidebar">
     <div class="sidebar-section">
       <div class="sidebar-label">Navigation</div>
-      <a class="sidebar-link active" href="#home">Home</a>
-      <a class="sidebar-link" href="#start-here">Getting started · Hướng dẫn</a>
-      <a class="sidebar-link" href="simulator/index.html">Exam Simulator</a>
-      <a class="sidebar-link" href="#learning-paths">Learning Paths</a>
-      <a class="sidebar-link" href="#modules">Study Modules</a>
-      <a class="sidebar-link" href="#domains">Exam Domains</a>
-      <a class="sidebar-link" href="#resources">Resources</a>
-      <a class="sidebar-link" href="#scores">Test Scores</a>
-      <a class="sidebar-link" href="#study-plan">8-Week Plan</a>
+      <a class="sidebar-link active" href="#home"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z"/></svg>Home</a>
+      <a class="sidebar-link" href="#start-here"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5q5-2 9 1 4-3 9-1v15q-5-2-9 1-4-3-9-1ZM12 6v15"/></svg>Getting started</a>
+      <a class="sidebar-link" href="simulator/index.html"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v4H8ZM8 6H4v16h16V6h-4M8 14l3 3 5-6"/></svg>Exam Simulator</a>
+      <a class="sidebar-link" href="#learning-paths"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4V15H4zM10 20h4V10h-4zM16 20h4V4h-4z"/></svg>Learning Paths</a>
+      <a class="sidebar-link" href="#modules"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Study Modules</a>
+      <a class="sidebar-link" href="#domains"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 1-9 9h9ZM4 8a8 8 0 0 1 4-5v5Z"/></svg>Exam Domains</a>
+      <a class="sidebar-link" href="#resources"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h8l2 3h10v12H2Z"/></svg>Resources</a>
+      <a class="sidebar-link" href="#study-plan"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v16H3ZM7 3v4m10-4v4M3 10h18M7 15h3m4 0h3"/></svg>8-Week Plan</a>
     </div>
 
     <div class="sidebar-divider"></div>
@@ -688,10 +95,11 @@
 
     <!-- HERO -->
     <section class="hero">
+      <img class="cloud-art" src="assets/cloud.svg" alt="" width="480" height="400">
       <div class="hero-badge">
-        SAA-C03 · Free community study guide
+        AWS CERTIFICATION &nbsp; / &nbsp; SAA-C03
       </div>
-      <h1>AWS Certified <span>Solutions Architect</span><br />– Associate</h1>
+      <h1>AWS Solutions Architect<br><span>Associate Study Guide</span></h1>
       <p>Compare architecture choices, practise exam scenarios and check each explanation against AWS documentation.</p>
 
       <div class="hero-stats">
@@ -703,7 +111,7 @@
       <div class="hero-cta">
         <a class="btn btn-primary" href="simulator/index.html">Open exam simulator →</a>
         <a class="btn btn-secondary" href="#start-here">Getting started</a>
-        <a class="btn btn-secondary" href="?lang=vi#start-here" lang="vi">Hướng dẫn tiếng Việt</a>
+        <a class="btn btn-secondary" href="?lang=vi#start-here" lang="vi">Tiếng Việt</a>
       </div>
     </section>
 
@@ -770,7 +178,6 @@
     <!-- LEARNING PATHS -->
     <section class="section" id="learning-paths">
       <div class="section-header">
-        <div class="section-icon"></div>
         <div>
           <div class="section-title">Choose Your Learning Path</div>
           <div class="section-subtitle">Pick the speed that matches your available time and experience</div>
@@ -798,7 +205,6 @@
     <!-- MODULES -->
     <section class="section" id="modules">
       <div class="section-header">
-        <div class="section-icon"></div>
         <div>
           <div class="section-title">Study Modules</div>
           <div class="section-subtitle">14 comprehensive modules covering all SAA-C03 exam domains</div>
@@ -1065,7 +471,6 @@
     <!-- EXAM DOMAINS -->
     <section class="section" id="domains">
       <div class="section-header">
-        <div class="section-icon"></div>
         <div>
           <div class="section-title">Exam Domain Breakdown</div>
           <div class="section-subtitle">SAA-C03 weighs four domains — know where the marks are</div>
@@ -1106,7 +511,6 @@
     <!-- RESOURCES -->
     <section class="section" id="resources">
       <div class="section-header">
-        <div class="section-icon"></div>
         <div>
           <div class="section-title">Learning Resources</div>
           <div class="section-subtitle">Curated materials for every stage of your preparation</div>
@@ -1137,7 +541,7 @@
             <span class="time-tag">2 – 3 hours</span>
           </div>
         </a>
-        <a class="resource-card" href="https://github.com/vanhoangkha/aws-saa-c03-study-guide-/blob/master/exam-reviews/README.md" target="_blank">
+        <a id="scores" class="resource-card" href="https://github.com/vanhoangkha/aws-saa-c03-study-guide-/blob/master/exam-reviews/README.md" target="_blank">
           <div class="resource-icon" style="background:rgba(63,185,80,0.1);"></div>
           <div class="resource-info">
             <h4>Exam Reviews</h4>
@@ -1188,71 +592,9 @@
       </div>
     </section>
 
-    <!-- PRACTICE TEST SCORES -->
-    <section class="section" id="scores">
-      <div class="section-header">
-        <div class="section-icon"></div>
-        <div>
-          <div class="section-title">Sample test reviews</div>
-          <div class="section-subtitle">These seven examples follow one learner. Find your own scores under Your results in the simulator.</div>
-        </div>
-      </div>
-      <div class="score-grid">
-        <a class="score-card" href="https://github.com/vanhoangkha/aws-saa-c03-study-guide-/blob/master/exam-reviews/complete-reviews/Practice-Test-1-Review.md" target="_blank">
-          <div class="test-name">Practice Test 1</div>
-          <div class="score score-fail">52.31%</div>
-          <div class="date">Mar 2026</div>
-          <span class="badge badge-fail">Fail</span>
-        </a>
-        <a class="score-card" href="https://github.com/vanhoangkha/aws-saa-c03-study-guide-/blob/master/exam-reviews/complete-reviews/Practice-Test-2-Review.md" target="_blank">
-          <div class="test-name">Practice Test 2</div>
-          <div class="score score-border">75.38%</div>
-          <div class="date">Mar 2026</div>
-          <span class="badge badge-border">Borderline</span>
-        </a>
-        <a class="score-card" href="https://github.com/vanhoangkha/aws-saa-c03-study-guide-/blob/master/exam-reviews/complete-reviews/Practice-Test-3-Review.md" target="_blank">
-          <div class="test-name">Practice Test 3</div>
-          <div class="score score-pass">80.00%</div>
-          <div class="date">Mar 2026</div>
-          <span class="badge badge-pass">Pass</span>
-        </a>
-        <a class="score-card" href="https://github.com/vanhoangkha/aws-saa-c03-study-guide-/blob/master/exam-reviews/complete-reviews/Practice-Test-4-Review.md" target="_blank">
-          <div class="test-name">Practice Test 4</div>
-          <div class="score score-border">75.38%</div>
-          <div class="date">Mar 2026</div>
-          <span class="badge badge-border">Borderline</span>
-        </a>
-        <a class="score-card" href="https://github.com/vanhoangkha/aws-saa-c03-study-guide-/blob/master/exam-reviews/complete-reviews/Practice-Test-5-Review.md" target="_blank">
-          <div class="test-name">Practice Test 5</div>
-          <div class="score score-fail">64.62%</div>
-          <div class="date">Mar 2026</div>
-          <span class="badge badge-fail">Fail</span>
-        </a>
-        <a class="score-card" href="https://github.com/vanhoangkha/aws-saa-c03-study-guide-/blob/master/exam-reviews/complete-reviews/Practice-Test-6-Review.md" target="_blank">
-          <div class="test-name">Practice Test 6</div>
-          <div class="score score-pass">80.00%</div>
-          <div class="date">Mar 5, 2026</div>
-          <span class="badge badge-pass">Pass</span>
-        </a>
-        <a class="score-card" href="https://github.com/vanhoangkha/aws-saa-c03-study-guide-/blob/master/exam-reviews/complete-reviews/Practice-Test-7-Review.md" target="_blank">
-          <div class="test-name">Practice Test 7</div>
-          <div class="score score-border">73.85%</div>
-          <div class="date">Mar 6, 2026</div>
-          <span class="badge badge-border">Borderline</span>
-        </a>
-        <a class="score-card" href="https://github.com/vanhoangkha/aws-saa-c03-study-guide-/blob/master/exam-reviews/README.md" target="_blank" style="border-style:dashed;">
-          <div class="test-name">Average Score</div>
-          <div class="score" style="color:var(--accent-light);">71.65%</div>
-          <div class="date">326 of 455 correct</div>
-        <span class="badge" style="background:rgba(124,58,237,0.12);color:var(--accent-light);">Improving</span>
-        </a>
-      </div>
-    </section>
-
     <!-- 8-WEEK PLAN -->
     <section class="section" id="study-plan">
       <div class="section-header">
-        <div class="section-icon"></div>
         <div>
           <div class="section-title">8-Week Study Plan</div>
           <div class="section-subtitle">Structured learning roadmap for comprehensive preparation</div>
@@ -1301,113 +643,7 @@
   </main>
 </div><!-- /layout -->
 
-<script>
-  // ── SIDEBAR TOGGLE ──
-  function toggleSidebar() {
-    const open = document.getElementById('sidebar').classList.toggle('open');
-    document.querySelector('.hamburger').setAttribute('aria-expanded', String(open));
-    document.getElementById('overlay').classList.toggle('open');
-  }
-  function closeSidebar() {
-    document.querySelector('.hamburger').setAttribute('aria-expanded', 'false');
-    document.getElementById('sidebar').classList.remove('open');
-    document.getElementById('overlay').classList.remove('open');
-  }
-
-  // ── ACTIVE SIDEBAR LINK ──
-  const sidebarLinks = document.querySelectorAll('.sidebar-link');
-  sidebarLinks.forEach(link => link.addEventListener('click', closeSidebar));
-  document.addEventListener('keydown', event => { if (event.key === 'Escape') closeSidebar(); });
-  function showGuide(lang) {
-    const vi = lang === 'vi';
-    const title = document.getElementById('guide-title');
-    title.lang = vi ? 'vi' : 'en';
-    title.textContent = vi ? 'Buổi luyện tập đầu tiên' : 'Your first practice session';
-    document.querySelectorAll('[data-guide]').forEach(panel => panel.hidden = panel.lang !== title.lang);
-    document.querySelectorAll('.languages button').forEach(button => {
-      button.setAttribute('aria-pressed', String(button.lang === title.lang));
-    });
-  }
-  showGuide(new URLSearchParams(location.search).get('lang'));
-  document.querySelectorAll('.languages button').forEach(button => {
-    button.addEventListener('click', () => {
-      showGuide(button.lang);
-      const url = new URL(location.href);
-      url.searchParams.set('lang', button.lang);
-      url.hash = 'start-here';
-      history.replaceState(null, '', url);
-    });
-  });
-  function setActive(href) {
-    sidebarLinks.forEach(l => l.classList.remove('active'));
-    const found = [...sidebarLinks].find(l => l.getAttribute('href') === href);
-    if (found) found.classList.add('active');
-  }
-
-  // Intersection observer for sections
-  const sections = document.querySelectorAll('section[id]');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) setActive('#' + e.target.id);
-    });
-  }, { threshold: 0.3 });
-  sections.forEach(s => observer.observe(s));
-
-  // ── SEARCH ──
-  const searchData = [
-    { label: 'Getting started', href: '#start-here' },
-    { label: 'Hướng dẫn tiếng Việt', href: '?lang=vi#start-here' },
-    { label: 'Exam simulator', href: 'simulator/index.html' },
-    { label: 'Module 01 — AWS Fundamentals', href: 'https://github.com/vanhoangkha/aws-saa-c03-study-guide-/blob/master/01-AWS-Fundamentals/README.md' },
-    { label: 'Module 02 — IAM', href: 'https://github.com/vanhoangkha/aws-saa-c03-study-guide-/blob/master/02-IAM/README.md' },
-    { label: 'Module 03 — Compute (EC2, Lambda)', href: 'https://github.com/vanhoangkha/aws-saa-c03-study-guide-/blob/master/03-Compute/README.md' },
-    { label: 'Module 04 — Storage (S3, EBS, EFS)', href: 'https://github.com/vanhoangkha/aws-saa-c03-study-guide-/blob/master/04-Storage/README.md' },
-    { label: 'Module 05 — Databases', href: 'https://github.com/vanhoangkha/aws-saa-c03-study-guide-/blob/master/05-Database/README.md' },
-    { label: 'Module 06 — Networking (VPC)', href: 'https://github.com/vanhoangkha/aws-saa-c03-study-guide-/blob/master/06-Networking/README.md' },
-    { label: 'Module 07 — Security', href: 'https://github.com/vanhoangkha/aws-saa-c03-study-guide-/blob/master/07-Security/README.md' },
-    { label: 'Module 08 — Application Integration', href: 'https://github.com/vanhoangkha/aws-saa-c03-study-guide-/blob/master/08-Application-Integration/README.md' },
-    { label: 'Module 09 — Monitoring', href: 'https://github.com/vanhoangkha/aws-saa-c03-study-guide-/blob/master/09-Monitoring/README.md' },
-    { label: 'Module 10 — Migration & Transfer', href: 'https://github.com/vanhoangkha/aws-saa-c03-study-guide-/blob/master/10-Migration/README.md' },
-    { label: 'Module 11 — Analytics', href: 'https://github.com/vanhoangkha/aws-saa-c03-study-guide-/blob/master/11-Analytics/README.md' },
-    { label: 'Module 12 — Architecture Patterns', href: 'https://github.com/vanhoangkha/aws-saa-c03-study-guide-/blob/master/12-Architecture-Patterns/README.md' },
-    { label: 'Module 13 — Cost Optimization', href: 'https://github.com/vanhoangkha/aws-saa-c03-study-guide-/blob/master/13-Cost-Optimization/README.md' },
-    { label: 'Module 14 — Practice & Exam Prep', href: 'https://github.com/vanhoangkha/aws-saa-c03-study-guide-/blob/master/14-Practice/README.md' },
-    { label: 'Ultra-Fast Learning Index', href: 'https://github.com/vanhoangkha/aws-saa-c03-study-guide-/blob/master/docs/study-guides/ULTRA-FAST-LEARNING-INDEX.md' },
-    { label: 'Fast-Learn Guide', href: 'https://github.com/vanhoangkha/aws-saa-c03-study-guide-/blob/master/docs/study-guides/FAST-LEARN-GUIDE.md' },
-    { label: 'Diagrams Index (217)', href: 'https://github.com/vanhoangkha/aws-saa-c03-study-guide-/blob/master/docs/reference/DIAGRAMS-INDEX.md' },
-    { label: 'Flashcards', href: 'https://github.com/vanhoangkha/aws-saa-c03-study-guide-/blob/master/docs/study-guides/FLASHCARDS.md' },
-    { label: 'Quick Reference', href: 'https://github.com/vanhoangkha/aws-saa-c03-study-guide-/blob/master/docs/reference/QUICK-REFERENCE.md' },
-    { label: 'Exam Reviews Dashboard', href: 'https://github.com/vanhoangkha/aws-saa-c03-study-guide-/blob/master/exam-reviews/README.md' },
-    { label: '65 Reinforcement Questions', href: 'https://github.com/vanhoangkha/aws-saa-c03-study-guide-/blob/master/exam-reviews/REINFORCEMENT-QUESTIONS-ALL-TESTS.md' },
-    { label: '8-Week Study Roadmap', href: 'https://github.com/vanhoangkha/aws-saa-c03-study-guide-/blob/master/docs/study-guides/STUDY-ROADMAP.md' },
-    { label: 'Official References (AWS docs, whitepapers, FAQs)', href: 'https://github.com/vanhoangkha/aws-saa-c03-study-guide-/blob/master/docs/REFERENCES.md' },
-    { label: 'Quick Study Notes (Mnemonics)', href: 'https://github.com/vanhoangkha/aws-saa-c03-study-guide-/blob/master/docs/study-guides/QUICK-STUDY-NOTES.md' },
-  ];
-
-  const searchInput = document.getElementById('search-input');
-  const searchResults = document.getElementById('search-results');
-
-  searchResults.addEventListener('click', () => { searchResults.style.display = 'none'; });
-  searchInput.addEventListener('input', () => {
-    const q = searchInput.value.toLowerCase().trim();
-    if (!q) { searchResults.style.display = 'none'; return; }
-    const matches = searchData.filter(d => d.label.toLowerCase().includes(q)).slice(0, 8);
-    if (!matches.length) { searchResults.style.display = 'none'; return; }
-    searchResults.innerHTML = matches.map(m =>
-      `<a class="search-item" href="${m.href}">${m.label}</a>`
-    ).join('');
-    searchResults.style.display = 'block';
-  });
-
-  document.addEventListener('click', (e) => {
-    if (!e.target.closest('.search-bar')) searchResults.style.display = 'none';
-  });
-
-  searchInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') searchResults.style.display = 'none';
-  });
-</script>
+<script src="assets/site.js"></script>
 
 </body>
 </html>
-

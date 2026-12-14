@@ -12,13 +12,7 @@ For new topics or larger changes, use the "Content request" form first so the sc
 
 1. Fork the repository and create a branch, for example `fix/s3-object-lock-retention`.
 2. Edit the files. Follow the content and style rules below.
-3. If you changed a `DIAGRAMS.md`, check the Mermaid syntax:
-   ```bash
-   npm ci --ignore-scripts
-   npm test
-   python3 scripts/fix_diagram_rendering.py   # optional: repairs broken brackets
-   git diff                                   # review what the fixer changed
-   ```
+3. For diagram edits, use Mermaid fenced blocks in the module's `DIAGRAMS.md`. The site test parses each diagram.
 4. Include at least one official AWS link in each explanation using `[AWS 1](https://docs.aws.amazon.com/...)`. When changing a question or its options or correct answer, append `<!-- revision: 2 -->` to the question heading or increment its existing revision. This keeps previous attempts from being graded against different questions.
 
    If you changed a `PRACTICE-QUESTIONS.md`, rebuild the simulator's question bank and commit `simulator/questions.js` with it:
