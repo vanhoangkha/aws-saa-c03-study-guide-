@@ -1,6 +1,6 @@
 # AWS Certified Solutions Architect – Associate (SAA-C03) Study Guide
 
-[![Checks](https://github.com/vanhoangkha/aws-saa-c03-study-guide-/actions/workflows/checks.yml/badge.svg)](https://github.com/vanhoangkha/aws-saa-c03-study-guide-/actions/workflows/checks.yml)
+[![Pull request checks](https://github.com/vanhoangkha/aws-saa-c03-study-guide-/actions/workflows/checks.yml/badge.svg)](https://github.com/vanhoangkha/aws-saa-c03-study-guide-/actions/workflows/checks.yml)
 [![Pages](https://github.com/vanhoangkha/aws-saa-c03-study-guide-/actions/workflows/pages.yml/badge.svg)](https://github.com/vanhoangkha/aws-saa-c03-study-guide-/actions/workflows/pages.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
@@ -9,6 +9,10 @@ Learn to choose an AWS architecture under real constraints. Across 14 modules, c
 [Open the study site](https://vanhoangkha.github.io/aws-saa-c03-study-guide-/) &middot; [Start a practice exam](https://vanhoangkha.github.io/aws-saa-c03-study-guide-/simulator/) &middot; [Browse all modules](#modules) &middot; [Review the exam format](#the-exam)
 
 ## Where to start
+
+[First session guide](https://vanhoangkha.github.io/aws-saa-c03-study-guide-/#start-here) · [Hướng dẫn tiếng Việt](https://vanhoangkha.github.io/aws-saa-c03-study-guide-/?lang=vi#start-here)
+
+Start with **Quick practice**. After each answer, select **Check answer** to see the explanation and AWS references. Use **Save & exit** to pause your work and **Resume** in the same browser profile. Only one unfinished session is saved. **Export backup** transfers completed results and review history to another browser through **Import backup**. Finish your current session before switching devices.
 
 | Your goal | First session | Next step |
 |---|---|---|
@@ -118,7 +122,7 @@ git submodule update --init
 | [6](exam-reviews/complete-reviews/Practice-Test-6-Review.md) | 52/65 (80%) | Pass |
 | [7](exam-reviews/complete-reviews/Practice-Test-7-Review.md) | 48/65 (74%) | Borderline |
 
-These ratings describe one learner's practice sessions. The seven scores averaged 71%, ranging from 52% to 80%. Each review breaks the score down by domain, explains every missed question, and lists the topics to revisit.
+These ratings describe one learner’s practice sessions. The learner answered 326 of 455 questions correctly (71.65%). Each review breaks the score down by domain, explains every missed question, and lists the topics to revisit.
 
 The [65 reinforcement questions](exam-reviews/REINFORCEMENT-QUESTIONS-ALL-TESTS.md) are new questions written around those misses, with explanations, CLI and code examples. Answer them without looking, score yourself in the [tracker](exam-reviews/STUDY-PROGRESS-TRACKER.md), and retake them after a day and after a week.
 
@@ -146,6 +150,16 @@ index.html                   study site
 All 314 questions link to AWS reading material in the answer review. A reference can cover the service or feature discussed without validating every detail of the scenario.
 
 The simulator's question bank, `simulator/questions.js`, is generated from the modules' `PRACTICE-QUESTIONS.md` files by `simulator/build_questions.py`.
+
+## Run locally
+
+The study site and simulator use static files. To preview them, run this command from the repository root and open [the local site](http://127.0.0.1:8000/).
+
+```bash
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+The simulator stores progress in the browser for the current site. Export completed results before moving between the local preview and GitHub Pages. See the [maintenance scripts](scripts/README.md) for the test commands.
 
 ## Contributing
 

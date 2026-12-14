@@ -1,7 +1,10 @@
 {
   "private": true,
-  "scripts": { "test": "node --test scripts/simulator_smoke_test.js" },
+  "scripts": {
+    "test": "node --test scripts/simulator_smoke_test.js scripts/site_test.mjs"
+  },
   "devDependencies": {
-    "jsdom": "^26.1.0"
+    "jsdom": "^26.1.0",
+    "mermaid": "^12.4.1"
   }
 }

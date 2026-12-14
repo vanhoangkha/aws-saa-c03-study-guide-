@@ -67,6 +67,14 @@ test("full exam, weak-area drill and Compute practice", async (t) => {
   assert.match(get(".expl").textContent, /Answer:/);
   click("#quit");
   click('[data-m=domain][data-d="Compute"]');
+  click('.modal button[data-i="0"]');
+  await new Promise(resolve => setImmediate(resolve));
+  click("#resume");
+  assert.match(get(".ttl").textContent, /Weak-area drill/);
+  click("#quit");
+  click('[data-m=domain][data-d="Compute"]');
+  click(".modal button.primary");
+  await new Promise(resolve => setImmediate(resolve));
   assert.match(get(".ttl").textContent, /Compute/);
   assert.deepEqual(errors, []);
 });

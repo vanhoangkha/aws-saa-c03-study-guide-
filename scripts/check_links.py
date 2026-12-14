@@ -40,7 +40,7 @@ def heading_slugs(text):
 def main():
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     os.chdir(root)
-    files = subprocess.check_output(["git", "ls-files"]).decode().split()
+    files = subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\0")[:-1]
     tracked = set(files)
     cache = {}
     broken = []

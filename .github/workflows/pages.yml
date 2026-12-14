@@ -13,7 +13,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  checks:
+    uses: ./.github/workflows/checks.yml
+
   build:
+    needs: checks
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -22,13 +26,16 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Build simulator question bank
-        run: python3 simulator/build_questions.py
+      - name: Stage the verified static site
+        run: |
+          mkdir -p site/simulator
+          cp index.html LICENSE NOTICE site/
+          cp simulator/{index.html,questions.js,affiliates.js} site/simulator/
 
       - name: Upload site
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
-          path: .
+          path: site
 
   deploy:
     needs: build

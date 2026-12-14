@@ -2,6 +2,17 @@
 
 Notable changes to this study guide. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## Unreleased
+
+### Added
+- English and Vietnamese instructions for starting a practice session, reviewing answers and transferring results.
+- Official AWS reading links for every question and revision checks for saved attempts.
+- Automated checks for the study site, simulator and Mermaid diagrams before publication.
+
+### Fixed
+- The simulator asks before replacing an unfinished session. Mobile controls wrap without hiding the timer or save button.
+- Module counts now include the practice module. Sample test results are labelled separately from personal scores.
+
 ## [2.0.0] - 2026-11-08
 
 First release of this repository, based on the MIT-licensed study guide by ChathurangaVKD (see [LICENSE](LICENSE)).

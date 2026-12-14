@@ -14,7 +14,8 @@ For new topics or larger changes, use the "Content request" form first so the sc
 2. Edit the files. Follow the content and style rules below.
 3. If you changed a `DIAGRAMS.md`, check the Mermaid syntax:
    ```bash
-   python3 scripts/validate_mermaid.py
+   npm ci --ignore-scripts
+   npm test
    python3 scripts/fix_diagram_rendering.py   # optional: repairs broken brackets
    git diff                                   # review what the fixer changed
    ```
@@ -28,7 +29,7 @@ For new topics or larger changes, use the "Content request" form first so the sc
    ```bash
    python3 scripts/check_links.py
    ```
-   Run the simulator tests with Node.js 22 or later using `npm ci --ignore-scripts` and `npm test`. CI also checks that the generated question bank matches the Markdown sources.
+   Run the site and simulator tests with Node.js 24 using `npm ci --ignore-scripts` and `npm test`. CI also checks that the generated question bank matches the Markdown sources.
 6. Commit, push and open a pull request against `master`. Fill in the template and link any related issue.
 
 Pull requests are reviewed for technical accuracy, relevance to SAA-C03, consistency with the existing material, and originality. Expect a first review within a week.

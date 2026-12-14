@@ -43,6 +43,8 @@ select{font:inherit;padding:9px 12px;border-radius:10px;border:1px solid var(--l
 /* home */
 .hero{background:linear-gradient(120deg,#232f3e,#37475a);color:#fff;border:0}
 .hero p{color:#cfd6e2;margin:.2em 0 0}
+.hero .help-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+.help-links a{color:#ffcf83;text-underline-offset:4px;font-size:.92rem;font-weight:600}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:18px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}
 .stat b{display:block;font-size:1.9rem;line-height:1.1}
@@ -96,6 +98,18 @@ table{width:100%;border-collapse:collapse}td,th{padding:9px 8px;text-align:left;
 footer{text-align:center;color:var(--muted);font-size:.8rem;padding:10px 16px 28px}
 @media(max-width:980px){.exam,.home,.res{grid-template-columns:1fr}.side{position:static}}
 @media(max-width:600px){header h1{font-size:.95rem}#hdrMid .ttl{display:none}.opt{padding:12px}.ring{width:120px;height:120px}.ring div{width:92px;height:92px;font-size:1.7rem}}
+@media(max-width:860px){
+  header .in{flex-wrap:wrap;gap:8px;justify-content:space-between}
+  #hdrMid{order:3;flex:1 0 100%;gap:6px;flex-wrap:wrap}
+  #hdrMid:empty,#hdrMid .ttl,#hdrMid #elapsed,#hdrMid .prog{display:none}
+  #hdrMid .timer{font-size:.88rem;padding:5px 7px;white-space:nowrap}
+  #hdrMid .ibtn{white-space:nowrap;font-size:.84rem;padding:7px}
+  .exam,.home,.res{grid-template-columns:minmax(0,1fr)}
+  .card,.opt span,.ex li span{min-width:0;overflow-wrap:anywhere}
+  .modes{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+}
+@media(max-width:420px){#hdrMid:has(.timer) .small{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.timer.low{animation:none}}
 </style>
 </head>
 <body>
@@ -170,8 +184,10 @@ function home() {
   const wp = weakPlan(), best = hist.length ? Math.max(...hist.map(r => r.pct)) : null;
   const avg = hist.length ? Math.round(hist.reduce((a, r) => a + r.pct, 0) / hist.length) : null;
   app.innerHTML = `
-  <div class="card hero"><h2>Practice for the AWS Certified Solutions Architect – Associate</h2>
-    <p>${Q.length} exam-style questions across ${Object.keys(DOM).length} topics: take a timed exam or drill one topic, then see where to focus next.</p></div>
+  <div class="card hero"><h2>SAA-C03 exam simulator</h2>
+    <p>${Q.length} practice questions across ${Object.keys(DOM).length} topics. ${draft ? "Resume your saved session below." : hist.length ? "Use your results to choose the next topic to practise." : "Start with Quick practice for 20 untimed questions with explanations."}</p>
+    <nav class="help-links" aria-label="Study resources"><a href="../index.html#start-here">How to practise</a><a lang="vi" href="../index.html?lang=vi#start-here">Hướng dẫn tiếng Việt</a><a href="../index.html#modules">Study modules</a></nav>
+  </div>
   ${stale ? `<div class="card" style="border-color:var(--accent)"><div class="row"><span>You have ${hist.length} saved attempts that exist only in this browser. Back them up so they're never lost.</span><span class="spacer"></span><button class="primary" id="exp2">Export backup</button></div></div>` : ""}
   ${draft ? `<div class="card" style="border-color:var(--accent)"><div class="row"><div><b>You have an unfinished exam</b><br><span class="muted small">${esc(draft.title)} · ${Object.keys(draft.ans).length}/${draft.qs.length} answered${draft.limit ? " · " + fmt(draft.left) + " left" : ""}</span></div><span class="spacer"></span>
     <button id="discard" class="danger">Discard</button><button class="primary" id="resume">Resume</button></div></div>` : ""}
@@ -282,10 +298,15 @@ function start(mode, d) {
   else { { const st = store.get(QS, {}); qs = shuffle(Q.filter(q => q.module == d)).sort((a, b) => !!st[a.id] - !!st[b.id]); } title = d; }
   begin(qs, title, feedback, limit);
 }
-function begin(qs, title, feedback = true, limit = 0) {
+async function begin(qs, title, feedback = true, limit = 0) {
+  if (store.get(DRAFT, null)) {
+    const replace = await modal("<h3>Replace saved session?</h3><p>Starting a new session replaces your unfinished answers and flags. Completed scores are kept.</p>",
+      [{ t: "Keep saved session", v: false }, { t: "Start new session", v: true, cls: "primary" }]);
+    if (!replace) return;
+  }
   S = { title, feedback, limit, left: limit, elapsed: 0, paused: false, i: 0, flags: [], ans: {}, revealed: {}, finished: false, date: Date.now(),
         qs: qs.map(q => ({ ...q, order: Object.keys(q.options) })) };
-  runTimer(); render();
+  save(); runTimer(); render();
 }
 // Weak-area plan: every area (domain/topic) with your latest accuracy and the questions you last got wrong in it.
 // Accuracy comes from your 5 most recent attempts (falls back to per-question results); areas you never attempted are not treated as weak.
@@ -395,7 +416,7 @@ function render() {
       <div role="${q.multi ? "group" : "radiogroup"}">${ord.map((k, idx) => {
         let c = sel.includes(k) ? "sel" : "";
         if (rev) c = q.answer.includes(k) ? "ok" : (sel.includes(k) ? "bad" : "");
-        return `<button class="opt ${c}" data-k="${k}" role="${q.multi ? "checkbox" : "radio"}" aria-checked="${sel.includes(k)}"${rev ? " disabled" : ""}><span class="l">${rev && q.answer.includes(k) ? "" : rev && sel.includes(k) ? "" : L(idx)}</span><span>${esc(q.options[k])}</span></button>`;
+        return `<button class="opt ${c}" data-k="${k}" role="${q.multi ? "checkbox" : "radio"}" aria-checked="${sel.includes(k)}"${rev ? " disabled" : ""}><span class="l">${L(idx)}</span><span>${esc(q.options[k])}</span></button>`;
       }).join("")}</div>
       ${rev ? `<div class="expl ${ok ? "ok" : "bad"}"><b>${ok ? "Correct" : "Incorrect"}</b> · Answer: ${q.answer.map(a => L(ord.indexOf(a))).sort().join(", ")}${explHtml(q)}</div>` : ""}
       <div class="actions row">
