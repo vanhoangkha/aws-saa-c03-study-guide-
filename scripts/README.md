@@ -10,7 +10,7 @@ Maintenance scripts for the study guide. Run them from the repository root.
 | `fix_diagram_rendering.py` | Repairs malformed node brackets and escaped `<br/>` tags in the `DIAGRAMS.md` files. | Yes |
 | `add_disclaimers.py` | Adds the "original practice questions, not exam questions" note to every `PRACTICE-QUESTIONS.md` that lacks it. | Yes |
 | `count_stats.py` | Prints the number of practice questions per module. | No |
-| `simulator_smoke_test.js` | Loads the simulator in jsdom and runs a full exam, the weak-area mode and a domain quiz. Needs `npm install jsdom`. | No |
+| `simulator_smoke_test.js` | Loads the simulator in jsdom and runs a full exam, the weak-area mode and a domain quiz. Needs `npm ci --ignore-scripts`. | No |
 
 The simulator question bank is built by `simulator/build_questions.py`.
 
@@ -20,7 +20,7 @@ The simulator question bank is built by `simulator/build_questions.py`.
 python3 scripts/check_links.py
 python3 scripts/check_external_links.py docs/REFERENCES.md
 python3 scripts/validate_mermaid.py
-node scripts/simulator_smoke_test.js simulator/
+npm test
 ```
 
 Review `git diff` after running a script that changes files.

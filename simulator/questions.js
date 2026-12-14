@@ -36,11 +36,11 @@ window.QUESTIONS = [
   "answer": [
    "B"
   ],
-  "explanation": "• CloudFront is AWS's Content Delivery Network (CDN) with 400+ edge locations globally\n• It caches content close to users, minimizing latency\n• S3 serves as the origin for static content\n• Option A provides redundancy but doesn't optimize latency\n• Option C accelerates uploads, not downloads\n• Option D is cost-ineffective and complex to manage",
+  "explanation": "• CloudFront is AWS's Content Delivery Network (CDN) with 750+ points of presence globally\n• It caches content close to users, minimizing latency\n• S3 serves as the origin for static content\n• Option A provides redundancy but doesn't optimize latency\n• Option C accelerates uploads, not downloads\n• Option D is cost-ineffective and complex to manage",
   "module": "AWS Fundamentals",
   "multi": false,
   "why": [
-   "CloudFront is AWS's Content Delivery Network (CDN) with 400+ edge locations globally.",
+   "CloudFront is AWS's Content Delivery Network (CDN) with 750+ points of presence globally.",
    "It caches content close to users, minimizing latency.",
    "S3 serves as the origin for static content."
   ],
@@ -383,12 +383,12 @@ window.QUESTIONS = [
   "answer": [
    "C"
   ],
-  "explanation": "• Edge Locations support CloudFront (CDN), Lambda@Edge, and other edge services\n• There are 700+ edge locations vs 39 Regions\n• Edge Locations ≠ Availability Zones (different purposes)\n• Used for content delivery AND edge computing (Lambda@Edge, CloudFront Functions)",
+  "explanation": "• Edge Locations support CloudFront (CDN), Lambda@Edge, and other edge services\n• CloudFront has 750+ points of presence vs 39 Regions\n• Edge Locations ≠ Availability Zones (different purposes)\n• Used for content delivery AND edge computing (Lambda@Edge, CloudFront Functions)",
   "module": "AWS Fundamentals",
   "multi": false,
   "why": [
    "Edge Locations support CloudFront (CDN), Lambda@Edge, and other edge services.",
-   "There are 700+ edge locations vs 39 Regions.",
+   "CloudFront has 750+ points of presence vs 39 Regions.",
    "Edge Locations ≠ Availability Zones (different purposes)",
    "Used for content delivery AND edge computing (Lambda@Edge, CloudFront Functions)"
   ],
@@ -665,12 +665,12 @@ window.QUESTIONS = [
   "answer": [
    "B"
   ],
-  "explanation": "• AWS Control Tower provides automated multi-account setup\n• Includes Landing Zone (well-architected baseline)\n• Pre-configured guardrails (preventive and detective)\n• Account Factory for automated provisioning\n• Built on top of AWS Organizations\n• AWS Organizations (A) requires manual setup\n• CloudFormation StackSets (C) deploys templates, not governance\n• Service Catalog (D) is for self-service IT resources\nControl Tower Features:\n• Automated setup (minutes vs days)\n• Pre-built guardrails\n• Account Factory\n• Compliance dashboard\n• Integrated with Organizations, IAM Identity Center, CloudTrail\nWhen to Use:\n• Quick setup with best practices\n• Less AWS expertise required\n• Want pre-built governance\nWhen to Use Organizations Directly:\n• Need maximum flexibility\n• Have custom requirements\n• Experienced AWS team",
+  "explanation": "• AWS Control Tower provides automated multi-account setup\n• Includes Landing Zone (well-architected baseline)\n• Pre-configured controls, formerly guardrails (preventive, detective, and proactive)\n• Account Factory for automated provisioning\n• Built on top of AWS Organizations\n• AWS Organizations (A) requires manual setup\n• CloudFormation StackSets (C) deploys templates, not governance\n• Service Catalog (D) is for self-service IT resources\nControl Tower Features:\n• Automated setup (minutes vs days)\n• Pre-built guardrails\n• Account Factory\n• Compliance dashboard\n• Integrated with Organizations, IAM Identity Center, CloudTrail\nWhen to Use:\n• Quick setup with best practices\n• Less AWS expertise required\n• Want pre-built governance\nWhen to Use Organizations Directly:\n• Need maximum flexibility\n• Have custom requirements\n• Experienced AWS team",
   "module": "AWS Fundamentals",
   "multi": false,
   "why": [
    "Includes Landing Zone (well-architected baseline)",
-   "Pre-configured guardrails (preventive and detective)",
+   "Pre-configured controls, formerly guardrails (preventive, detective, and proactive)",
    "Account Factory for automated provisioning.",
    "Built on top of AWS Organizations.",
    "Control Tower Features:.",
@@ -775,13 +775,14 @@ window.QUESTIONS = [
   "answer": [
    "B"
   ],
-  "explanation": "• Consolidated billing combines usage across all accounts\n• AWS treats the entire organization as a single billing entity\n• Volume discounts apply to combined usage\n• Example: 3 accounts with 500GB each = 1500GB total → higher tier pricing\n• Not automatic discounts (A), just usage aggregation\n• All accounts benefit, not just management account (C)\n• SCPs are for permissions, not costs (D)\nConsolidated Billing Benefits:\n• Volume discounts across accounts\n• Single payment method\n• Easier cost tracking\n• Cost allocation tags across org\n• Reserved Instance sharing",
+  "explanation": "• Consolidated billing combines usage across all accounts\n• AWS treats the entire organization as a single billing entity\n• Volume discounts apply to combined usage\n• Example (AWS Billing docs): 8 TB + 4 TB of data transfer = 12 TB; the 2 TB above the 10 TB tier threshold is billed at the cheaper next-tier rate\n• Not automatic discounts (A), just usage aggregation\n• All accounts benefit, not just management account (C)\n• SCPs are for permissions, not costs (D)\nConsolidated Billing Benefits:\n• Volume discounts across accounts\n• Single payment method\n• Easier cost tracking\n• Cost allocation tags across org\n• Reserved Instance sharing",
   "module": "AWS Fundamentals",
   "multi": false,
   "why": [
    "AWS treats the entire organization as a single billing entity.",
    "Volume discounts apply to combined usage.",
-   "Example: 3 accounts with 500GB each = 1500GB total → higher tier pricing.",
+   "Example (AWS Billing docs): 8 TB + 4 TB of data transfer = 12 TB.",
+   "The 2 TB above the 10 TB tier threshold is billed at the cheaper next-tier rate.",
    "Consolidated Billing Benefits:.",
    "Volume discounts across accounts.",
    "Single payment method.",
@@ -1017,7 +1018,7 @@ window.QUESTIONS = [
   "answer": [
    "B"
   ],
-  "explanation": "• `IAMUserChangePassword` is an AWS managed policy for self-service password changes\n• Follows principle of least privilege\n• Allows users to manage only their own passwords\n• Option A: Too permissive, full IAM access\n• Option C: Read-only, can't change passwords\n• Option D: Almost full access except IAM\nAlternative: Create custom policy:",
+  "explanation": "• `IAMUserChangePassword` is an AWS managed policy for self-service password changes\n• Follows principle of least privilege\n• Allows users to manage only their own passwords\n• Option A: Too permissive, full IAM access\n• Option C: Read-only, can't change passwords\n• Option D: Full access except IAM, Organizations and account management\nAlternative: Create custom policy:",
   "module": "IAM",
   "multi": false,
   "why": [
@@ -1042,7 +1043,7 @@ window.QUESTIONS = [
     "l": [
      "D"
     ],
-    "t": "Almost full access except IAM."
+    "t": "Full access except IAM, Organizations and account management."
    }
   ]
  },
@@ -1285,7 +1286,7 @@ window.QUESTIONS = [
   "answer": [
    "B"
   ],
-  "explanation": "• An IAM user can be a member of up to 10 groups\n• This is an AWS service limit/quota\n• Groups simplify permission management\n• If more complex permissions needed, use multiple policies or roles\nIAM Limits (Key ones for exam):\n• Users per account: 5,000 (default)\n• Groups per account: 300\n• Groups per user: 10\n• Managed policies per user: 10 (up to 20), per group: 10, per role: 20 (up to 25)\n• Inline policy size: 2,048 characters for users, 10,240 for roles",
+  "explanation": "• An IAM user can be a member of up to 10 groups\n• This is an AWS service limit/quota\n• Groups simplify permission management\n• If more complex permissions needed, use multiple policies or roles\nIAM Limits (Key ones for exam):\n• Users per account: 5,000 (not adjustable)\n• Groups per account: 300 (default, up to 500)\n• Groups per user: 10\n• Managed policies per user: 10 (up to 20), per group: 10, per role: 20 (up to 25)\n• Inline policy size: 2,048 characters for users, 5,120 for groups, 10,240 for roles",
   "module": "IAM",
   "multi": false,
   "why": [
@@ -1293,11 +1294,11 @@ window.QUESTIONS = [
    "Groups simplify permission management.",
    "If more complex permissions needed, use multiple policies or roles.",
    "IAM Limits (Key ones for exam):.",
-   "Users per account: 5,000 (default)",
-   "Groups per account: 300.",
+   "Users per account: 5,000 (not adjustable)",
+   "Groups per account: 300 (default, up to 500)",
    "Groups per user: 10.",
    "Managed policies per user: 10 (up to 20), per group: 10, per role: 20 (up to 25)",
-   "Inline policy size: 2,048 characters for users, 10,240 for roles."
+   "Inline policy size: 2,048 characters for users, 5,120 for groups, 10,240 for roles."
   ],
   "others": []
  },
@@ -1536,14 +1537,14 @@ window.QUESTIONS = [
    "A",
    "B"
   ],
-  "explanation": "• AWS best practices: Enable MFA on root account immediately\n• Root account should be protected with MFA\n• MFA required for sensitive operations\n• Some actions like changing account settings require root + MFA\nRoot Account Best Practices:\n1. Enable MFA on root account\n2. Don't use root for everyday tasks\n3. Delete root access keys (use roles with temporary credentials instead)\n4. Use federation through IAM Identity Center for administrative tasks\n5. Use root only for tasks requiring root\n6. Secure root credentials (password manager)\nTasks Requiring Root Account:\n• Change account settings\n• Close AWS account\n• Change AWS Support plan\n• Restore IAM user permissions\n• Register as seller in Reserved Instance Marketplace\n• Configure S3 bucket for MFA Delete\n• Sign up for GovCloud",
+  "explanation": "• AWS best practices: Enable MFA on root account immediately\n• Root account should be protected with MFA\n• MFA required for sensitive operations\n• AWS now enforces MFA for root user sign-in on all account types, so root-only tasks such as changing account settings are performed in an MFA-protected session\nRoot Account Best Practices:\n1. Enable MFA on root account\n2. Don't use root for everyday tasks\n3. Delete root access keys (use roles with temporary credentials instead)\n4. Use federation through IAM Identity Center for administrative tasks\n5. Use root only for tasks requiring root\n6. Secure root credentials (password manager)\nTasks Requiring Root Account:\n• Change account settings\n• Close AWS account\n• Change AWS Support plan\n• Restore IAM user permissions\n• Register as seller in Reserved Instance Marketplace\n• Configure S3 bucket for MFA Delete\n• Sign up for GovCloud",
   "module": "IAM",
   "multi": true,
   "why": [
    "AWS best practices: Enable MFA on root account immediately.",
    "Root account should be protected with MFA.",
    "MFA required for sensitive operations.",
-   "Some actions like changing account settings require root + MFA.",
+   "AWS now enforces MFA for root user sign-in on all account types, so root-only tasks such as changing account settings are performed in an MFA-protected session.",
    "Root Account Best Practices:.",
    "1.",
    "Enable MFA on root account.",
@@ -1826,13 +1827,13 @@ window.QUESTIONS = [
   "answer": [
    "A"
   ],
-  "explanation": "• Cluster Placement Group places instances close together in single AZ\n• Low-latency network (10 Gbps between instances)\n• High throughput, enhanced networking\n• All instances in same rack/physical proximity\nPlacement Group Types:\n| Type | Purpose | AZ | Max Instances |\n|------|---------|----|----|\n| Cluster | Low latency, high throughput | Single AZ | Limited by instance type |\n| Spread | Reduce correlated failures | Multi-AZ | 7 per AZ |\n| Partition | Large distributed workloads | Multi-AZ | 7 partitions per AZ |\nUse Cases:\n• Cluster: HPC, big data, low-latency apps\n• Spread: Critical applications (each instance separate rack)\n• Partition: Hadoop, Cassandra, Kafka (partition = rack)\nLimitations:\n• Cluster: Single AZ only\n• Spread: Max 7 instances per AZ\n• Not all instance types supported",
+  "explanation": "• Cluster Placement Group places instances close together in single AZ\n• Low-latency network (up to 10 Gbps single-flow traffic between instances, versus 5 Gbps outside a cluster placement group)\n• High throughput, enhanced networking\n• Instances share the same high-bisection bandwidth network segment (they are not isolated to a single rack)\nPlacement Group Types:\n| Type | Purpose | AZ | Max Instances |\n|------|---------|----|----|\n| Cluster | Low latency, high throughput | Single AZ | Limited by instance type |\n| Spread | Reduce correlated failures | Multi-AZ | 7 per AZ |\n| Partition | Large distributed workloads | Multi-AZ | 7 partitions per AZ |\nUse Cases:\n• Cluster: HPC, big data, low-latency apps\n• Spread: Critical applications (each instance separate rack)\n• Partition: Hadoop, Cassandra, Kafka (partition = rack)\nLimitations:\n• Cluster: Single AZ only\n• Spread: Max 7 instances per AZ\n• Not all instance types supported",
   "module": "Compute",
   "multi": false,
   "why": [
-   "Low-latency network (10 Gbps between instances)",
+   "Low-latency network (up to 10 Gbps single-flow traffic between instances, versus 5 Gbps outside a cluster placement group)",
    "High throughput, enhanced networking.",
-   "All instances in same rack/physical proximity.",
+   "Instances share the same high-bisection bandwidth network segment (they are not isolated to a single rack)",
    "Placement Group Types:.",
    "| Type | Purpose | AZ | Max Instances |.",
    "|------|---------|----|----|.",
@@ -1862,7 +1863,7 @@ window.QUESTIONS = [
   "answer": [
    "C"
   ],
-  "explanation": "• AWS Elastic Beanstalk is PaaS (Platform as a Service)\n• Upload code, Beanstalk handles deployment\n• Automatic provisioning: EC2, ALB, Auto Scaling, RDS, monitoring\n• Multiple platforms: Java, .NET, PHP, Node.js, Python, Ruby, Go, Docker\nElastic Beanstalk Features:\n• Automatic capacity provisioning\n• Load balancing\n• Auto Scaling\n• Health monitoring\n• Platform updates\n• Still have full control over resources (not completely abstracted)\nDeployment Options:\n• All at once: Fastest, downtime\n• Rolling: Partial batches, reduced capacity\n• Rolling with additional batch: Maintains full capacity\n• Immutable: New instances, safest\n• Blue/Green: Manual via swap URLs\nBeanstalk vs Others:\n• Lambda: Functions, not full applications\n• EC2 + Auto Scaling: More manual configuration\n• Lightsail: Simpler, less scalable",
+  "explanation": "• AWS Elastic Beanstalk is PaaS (Platform as a Service)\n• Upload code, Beanstalk handles deployment\n• Automatic provisioning: EC2, ALB, Auto Scaling, RDS, monitoring\n• Multiple platforms: Java, .NET, PHP, Node.js, Python, Ruby, Go, Docker\nElastic Beanstalk Features:\n• Automatic capacity provisioning\n• Load balancing\n• Auto Scaling\n• Health monitoring\n• Platform updates\n• Still have full control over resources (not completely abstracted)\nDeployment Options:\n• All at once: Fastest, downtime\n• Rolling: Partial batches, reduced capacity\n• Rolling with additional batch: Maintains full capacity\n• Immutable: New instances, safest\n• Blue/Green: Manual via swap URLs\nBeanstalk vs Others:\n• Lambda: Functions, not full applications\n• EC2 + Auto Scaling: More manual configuration\n• Lightsail: Simpler, less scalable (Lightsail is out of scope for SAA-C03)",
   "module": "Compute",
   "multi": false,
   "why": [
@@ -1885,7 +1886,7 @@ window.QUESTIONS = [
    "Beanstalk vs Others:.",
    "Lambda: Functions, not full applications.",
    "EC2 + Auto Scaling: More manual configuration.",
-   "Lightsail: Simpler, less scalable."
+   "Lightsail: Simpler, less scalable (Lightsail is out of scope for SAA-C03)"
   ],
   "others": []
  },
@@ -1901,7 +1902,7 @@ window.QUESTIONS = [
   "answer": [
    "C"
   ],
-  "explanation": "• On-Demand Capacity Reservations reserve capacity in specific AZ\n• No long-term commitment (can cancel anytime)\n• Charged at On-Demand rates whether used or not\n• Ensures capacity availability when needed\nCapacity Options Comparison:\n| Option | Commitment | Discount | Capacity Guarantee |\n|--------|------------|----------|-------------------|\n| On-Demand | None | None | No guarantee |\n| Reserved | 1-3 years | Up to 72% | Yes (regional or zonal) |\n| Savings Plans | 1-3 years | Up to 72% (EC2 Instance), 66% (Compute) | No |\n| Capacity Reservations | None | None | Yes (zonal) |\n| Spot | None | Up to 90% | No (can be interrupted) |\nUse Case:\n• Disaster recovery (reserve capacity but don't always run)\n• Business-critical events (Black Friday)\n• Regulatory/compliance requirements\nCost Optimization: Combine Capacity Reservation with Savings Plan",
+  "explanation": "• On-Demand Capacity Reservations reserve capacity in specific AZ\n• No long-term commitment (can cancel anytime)\n• Charged at On-Demand rates whether used or not\n• Ensures capacity availability when needed\nCapacity Options Comparison:\n| Option | Commitment | Discount | Capacity Guarantee |\n|--------|------------|----------|-------------------|\n| On-Demand | None | None | No guarantee |\n| Reserved | 1-3 years | Up to 72% | Zonal RIs only (Regional RIs give a discount, no capacity) |\n| Savings Plans | 1-3 years | Up to 72% (EC2 Instance), 66% (Compute) | No |\n| Capacity Reservations | None | None | Yes (zonal) |\n| Spot | None | Up to 90% | No (can be interrupted) |\nUse Case:\n• Disaster recovery (reserve capacity but don't always run)\n• Business-critical events (Black Friday)\n• Regulatory/compliance requirements\nCost Optimization: Combine Capacity Reservation with Savings Plan",
   "module": "Compute",
   "multi": false,
   "why": [
@@ -1912,7 +1913,7 @@ window.QUESTIONS = [
    "| Option | Commitment | Discount | Capacity Guarantee |.",
    "|--------|------------|----------|-------------------|.",
    "| On-Demand | None | None | No guarantee |.",
-   "| Reserved | 1-3 years | Up to 72% | Yes (regional or zonal) |.",
+   "| Reserved | 1-3 years | Up to 72% | Zonal RIs only (Regional RIs give a discount, no capacity) |.",
    "| Savings Plans | 1-3 years | Up to 72% (EC2 Instance), 66% (Compute) | No |.",
    "| Capacity Reservations | None | None | Yes (zonal) |.",
    "| Spot | None | Up to 90% | No (can be interrupted) |.",
@@ -2089,7 +2090,7 @@ window.QUESTIONS = [
   "answer": [
    "C"
   ],
-  "explanation": "• T3/T4g instances are burstable performance instances\n• Baseline CPU performance with credit system\n• Accumulate CPU credits when below baseline\n• Burst above baseline using credits\n• Cost-effective for variable workloads\nT3 CPU Credits:\n• Baseline performance depends on instance size\n• Earn credits when CPU < baseline\n• Spend credits when CPU > baseline\n• Unlimited mode: Can burst beyond credits (additional charges)\nT3 Instance Types:\n• t3.nano: 5% baseline\n• t3.micro: 10% baseline\n• t3.small: 20% baseline\n• t3.medium: 20% baseline\n• t3.large: 30% baseline\nUse Cases:\n• Web servers, dev/test\n• Small databases\n• Code repositories\n• Microservices\nWhen NOT to use T3:\n• Sustained high CPU usage\n• Predictable high performance needs\n• Use C5/M5 for sustained performance",
+  "explanation": "• T3/T4g instances are burstable performance instances\n• Baseline CPU performance with credit system\n• Accumulate CPU credits when below baseline\n• Burst above baseline using credits\n• Cost-effective for variable workloads\nT3 CPU Credits:\n• Baseline performance depends on instance size\n• Earn credits when CPU < baseline\n• Spend credits when CPU > baseline\n• Unlimited mode (default for T3): Can burst beyond credits (surplus credits are charged if average CPU exceeds the baseline over 24 hours)\nT3 Instance Types:\n• t3.nano: 5% baseline\n• t3.micro: 10% baseline\n• t3.small: 20% baseline\n• t3.medium: 20% baseline\n• t3.large: 30% baseline\nUse Cases:\n• Web servers, dev/test\n• Small databases\n• Code repositories\n• Microservices\nWhen NOT to use T3:\n• Sustained high CPU usage\n• Predictable high performance needs\n• Use C5/M5 for sustained performance",
   "module": "Compute",
   "multi": false,
   "why": [
@@ -2102,7 +2103,7 @@ window.QUESTIONS = [
    "Baseline performance depends on instance size.",
    "Earn credits when CPU < baseline.",
    "Spend credits when CPU > baseline.",
-   "Unlimited mode: Can burst beyond credits (additional charges)",
+   "Unlimited mode (default for T3): Can burst beyond credits (surplus credits are charged if average CPU exceeds the baseline over 24 hours)",
    "T3 Instance Types:.",
    "T3.nano: 5% baseline.",
    "T3.micro: 10% baseline.",
@@ -2208,25 +2209,27 @@ window.QUESTIONS = [
   "answer": [
    "C"
   ],
-  "explanation": "• Amazon EC2 for lift-and-shift migrations\n• Run Windows Server, install applications as-is\n• Minimal refactoring required\n• Full control over OS and configuration\nMigration Strategies (6 R's):\n1. Rehost (Lift-and-Shift): Move as-is to EC2\n2. Replatform (Lift-Tinker-Shift): Minor optimizations\n3. Repurchase: Move to SaaS\n4. Refactor/Re-architect: Redesign for cloud-native\n5. Retire: Decommission\n6. Retain: Keep on-premises\nLift-and-Shift Approach:\n• Quick migration\n• Minimal risk\n• Can optimize later\n• Use AWS Application Migration Service (MGN)\nOther Options Not Suitable:\n• Lambda: Requires code changes, event-driven\n• ECS/Fargate: Requires containerization\n• EC2 is best for \"as-is\" Windows applications",
+  "explanation": "• Amazon EC2 for lift-and-shift migrations\n• Run Windows Server, install applications as-is\n• Minimal refactoring required\n• Full control over OS and configuration\nMigration Strategies (7 Rs):\n1. Rehost (Lift-and-Shift): Move as-is to EC2\n2. Relocate: Move servers or VMs to the cloud without major changes, keeping the existing architecture\n3. Replatform (Lift-Tinker-Shift): Minor optimizations\n4. Repurchase: Move to SaaS\n5. Refactor/Re-architect: Redesign for cloud-native\n6. Retire: Decommission\n7. Retain: Keep on-premises\nLift-and-Shift Approach:\n• Quick migration\n• Minimal risk\n• Can optimize later\n• Use AWS Application Migration Service (MGN)\nOther Options Not Suitable:\n• Lambda: Requires code changes, event-driven\n• ECS/Fargate: Requires containerization\n• EC2 is best for \"as-is\" Windows applications",
   "module": "Compute",
   "multi": false,
   "why": [
    "Run Windows Server, install applications as-is.",
    "Minimal refactoring required.",
    "Full control over OS and configuration.",
-   "Migration Strategies (6 R's):.",
+   "Migration Strategies (7 Rs):.",
    "1.",
    "Rehost (Lift-and-Shift): Move as-is to EC2.",
    "2.",
-   "Replatform (Lift-Tinker-Shift): Minor optimizations.",
+   "Relocate: Move servers or VMs to the cloud without major changes, keeping the existing architecture.",
    "3.",
-   "Repurchase: Move to SaaS.",
+   "Replatform (Lift-Tinker-Shift): Minor optimizations.",
    "4.",
-   "Refactor/Re-architect: Redesign for cloud-native.",
+   "Repurchase: Move to SaaS.",
    "5.",
-   "Retire: Decommission.",
+   "Refactor/Re-architect: Redesign for cloud-native.",
    "6.",
+   "Retire: Decommission.",
+   "7.",
    "Retain: Keep on-premises.",
    "Lift-and-Shift Approach:.",
    "Quick migration.",
@@ -2321,14 +2324,14 @@ window.QUESTIONS = [
   "answer": [
    "A"
   ],
-  "explanation": "• AWS Outposts brings native AWS services, infrastructure, and operating models to on-premises data centers\n• Provides a consistent hybrid experience\n• Supports EC2, EBS, RDS, ECS, EKS, S3, and more\n• Dedicated Hosts are for compliance, not hybrid cloud\n• Snowball Edge is for edge computing and data transfer, not full AWS services\n• Direct Connect is for network connectivity, not running AWS services on-premises",
+  "explanation": "• AWS Outposts brings native AWS services, infrastructure, and operating models to on-premises data centers\n• Provides a consistent hybrid experience\n• Supports EC2, EBS, RDS, ECS, EKS, S3, and more\n• Dedicated Hosts are for compliance, not hybrid cloud\n• Snowball Edge is for edge computing and data transfer, not full AWS services (and it has not been available to new customers since November 7, 2025)\n• Direct Connect is for network connectivity, not running AWS services on-premises",
   "module": "Compute",
   "multi": false,
   "why": [
    "Provides a consistent hybrid experience.",
    "Supports EC2, EBS, RDS, ECS, EKS, S3, and more.",
    "Dedicated Hosts are for compliance, not hybrid cloud.",
-   "Snowball Edge is for edge computing and data transfer, not full AWS services.",
+   "Snowball Edge is for edge computing and data transfer, not full AWS services (and it has not been available to new customers since November 7, 2025)",
    "Direct Connect is for network connectivity, not running AWS services on-premises."
   ],
   "others": []
@@ -2392,12 +2395,15 @@ window.QUESTIONS = [
   "answer": [
    "A"
   ],
-  "explanation": "• VMware Cloud on AWS integrates VMware vSphere, NSX, and vSAN with AWS infrastructure\n• Enables seamless migration and hybrid operations\n• Managed by both AWS and VMware\n• Outposts is for running AWS services on-premises\n• Dedicated Hosts are for compliance\n• Snowball Edge is for edge computing",
+  "explanation": "• VMware Cloud on AWS integrates VMware vSphere, NSX, and vSAN with AWS infrastructure\n• Enables seamless migration and hybrid operations\n• Runs on AWS bare-metal infrastructure. Since May 2024 it is sold only by Broadcom and its resellers, not by AWS\n• Amazon Elastic VMware Service (Amazon EVS, launched August 2025) is a newer AWS option for VMware Cloud Foundation workloads; it is not in the SAA-C03 in-scope service list, while VMware Cloud on AWS is\n• Outposts is for running AWS services on-premises\n• Dedicated Hosts are for compliance\n• Snowball Edge is for edge computing",
   "module": "Compute",
   "multi": false,
   "why": [
    "Enables seamless migration and hybrid operations.",
-   "Managed by both AWS and VMware.",
+   "Runs on AWS bare-metal infrastructure.",
+   "Since May 2024 it is sold only by Broadcom and its resellers, not by AWS.",
+   "Amazon Elastic VMware Service (Amazon EVS, launched August 2025) is a newer AWS option for VMware Cloud Foundation workloads.",
+   "It is not in the SAA-C03 in-scope service list, while VMware Cloud on AWS is.",
    "Outposts is for running AWS services on-premises.",
    "Dedicated Hosts are for compliance.",
    "Snowball Edge is for edge computing."
@@ -2476,24 +2482,27 @@ window.QUESTIONS = [
  },
  {
   "id": "03-28",
-  "q": "A financial institution needs a fully managed, immutable, cryptographically verifiable ledger database. Which AWS service should they use?",
+  "q": "A financial institution ran its transaction ledger on Amazon QLDB, which has reached end of support. The team needs a fully managed AWS database for the ledger and its audit history, following AWS migration guidance. Which service should they use?",
   "options": {
-   "A": "Amazon QLDB",
-   "B": "Amazon Aurora",
-   "C": "Amazon RDS",
-   "D": "Amazon DynamoDB"
+   "A": "Amazon Aurora PostgreSQL-Compatible Edition",
+   "B": "Amazon DynamoDB",
+   "C": "Amazon Keyspaces",
+   "D": "Amazon Neptune"
   },
   "answer": [
    "A"
   ],
-  "explanation": "• Amazon QLDB (Quantum Ledger Database) is a fully managed ledger database\n• Provides immutable, cryptographically verifiable transaction log\n• Aurora, RDS, and DynamoDB are not ledger databases\nStatus (November 2026): Amazon QLDB has been discontinued, and AWS now points ledger workloads to Amazon Aurora PostgreSQL. Keep this question for recognising the service in older exam material.",
+  "explanation": "• Amazon QLDB reached end of support on July 31, 2025. AWS published guidance for migrating QLDB ledgers to Amazon Aurora PostgreSQL, using AWS DMS to load the exported data\n• Aurora PostgreSQL stores the ledger as relational tables (or JSON). It does not provide QLDB's built-in cryptographic verification, so add that in the application if it is required\n• DynamoDB, Keyspaces and Neptune are not the AWS-recommended migration target for QLDB ledgers\nNote: Older practice material may still show \"Amazon QLDB\" as the answer for an immutable ledger. QLDB is no longer available, so it is not a valid answer on a current exam.",
   "module": "Compute",
   "multi": false,
   "why": [
-   "Provides immutable, cryptographically verifiable transaction log.",
-   "Aurora, RDS, and DynamoDB are not ledger databases.",
-   "Status (November 2026): Amazon QLDB has been discontinued, and AWS now points ledger workloads to Amazon Aurora PostgreSQL.",
-   "Keep this question for recognising the service in older exam material."
+   "Amazon QLDB reached end of support on July 31, 2025.",
+   "AWS published guidance for migrating QLDB ledgers to Amazon Aurora PostgreSQL, using AWS DMS to load the exported data.",
+   "Aurora PostgreSQL stores the ledger as relational tables (or JSON).",
+   "It does not provide QLDB's built-in cryptographic verification, so add that in the application if it is required.",
+   "DynamoDB, Keyspaces and Neptune are not the AWS-recommended migration target for QLDB ledgers.",
+   "Note: Older practice material may still show \"Amazon QLDB\" as the answer for an immutable ledger.",
+   "QLDB is no longer available, so it is not a valid answer on a current exam."
   ],
   "others": []
  },
@@ -2584,7 +2593,7 @@ window.QUESTIONS = [
   "answer": [
    "D"
   ],
-  "explanation": "• S3 Standard-IA provides immediate access (milliseconds)\n• \"IA\" means Infrequent Access, not slow access\n• Lower storage cost than Standard\n• Retrieval fees apply per GB\n• Minimum storage duration: 30 days\n• Minimum object size: 128 KB\nS3 Retrieval Times:\n• Standard/Standard-IA/One Zone-IA: Milliseconds\n• Intelligent-Tiering: Milliseconds\n• Glacier Instant Retrieval: Milliseconds\n• Glacier Flexible Retrieval: \n• Expedited: 1-5 minutes\n• Standard: 3-5 hours\n• Bulk: 5-12 hours\n• Glacier Deep Archive:\n• Standard: 12 hours\n• Bulk: 48 hours",
+  "explanation": "• S3 Standard-IA provides immediate access (milliseconds)\n• \"IA\" means Infrequent Access, not slow access\n• Lower storage cost than Standard\n• Retrieval fees apply per GB\n• Minimum storage duration: 30 days\n• Minimum object size: 128 KB\nS3 Retrieval Times:\n• Standard/Standard-IA/One Zone-IA: Milliseconds\n• Intelligent-Tiering: Milliseconds\n• Glacier Instant Retrieval: Milliseconds\n• Glacier Flexible Retrieval: \n• Expedited: 1-5 minutes\n• Standard: 3-5 hours\n• Bulk: 5-12 hours\n• Glacier Deep Archive:\n• Standard: within 12 hours\n• Bulk: within 48 hours",
   "module": "Storage",
   "multi": false,
   "why": [
@@ -2603,8 +2612,8 @@ window.QUESTIONS = [
    "Standard: 3-5 hours.",
    "Bulk: 5-12 hours.",
    "Glacier Deep Archive:.",
-   "Standard: 12 hours.",
-   "Bulk: 48 hours."
+   "Standard: within 12 hours.",
+   "Bulk: within 48 hours."
   ],
   "others": []
  },
@@ -2620,7 +2629,7 @@ window.QUESTIONS = [
   "answer": [
    "C"
   ],
-  "explanation": "• S3 Glacier Deep Archive is cheapest S3 storage class\n• Designed for long-term retention (7-10+ years)\n• Retrieval time: 12-48 hours (acceptable for rare access)\n• Lowest cost per GB\n• Perfect for compliance, regulatory archives\nCost Comparison (approximate):\n• Deep Archive: $0.00099/GB/month (cheapest)\n• Glacier Flexible: $0.0036/GB/month\n• Standard-IA: $0.0125/GB/month\n• Standard: $0.023/GB/month\nWhen to Use:\n• Deep Archive: Rarely accessed, 7+ years retention\n• Glacier Flexible: Occasionally accessed archives\n• Standard-IA: Monthly access\n• Standard: Frequent access",
+  "explanation": "• S3 Glacier Deep Archive is cheapest S3 storage class\n• Designed for long-term retention (7-10+ years)\n• Retrieval time: 12-48 hours (acceptable for rare access)\n• Lowest cost per GB\n• Perfect for compliance, regulatory archives\nCost Comparison (approximate, US East (N. Virginia), first tier):\n• Deep Archive: $0.00099/GB/month (cheapest)\n• Glacier Flexible: $0.0036/GB/month\n• Standard-IA: $0.0125/GB/month\n• Standard: $0.023/GB/month\nWhen to Use:\n• Deep Archive: Rarely accessed, 7+ years retention\n• Glacier Flexible: Occasionally accessed archives\n• Standard-IA: Monthly access\n• Standard: Frequent access",
   "module": "Storage",
   "multi": false,
   "why": [
@@ -2628,7 +2637,8 @@ window.QUESTIONS = [
    "Retrieval time: 12-48 hours (acceptable for rare access)",
    "Lowest cost per GB.",
    "Perfect for compliance, regulatory archives.",
-   "Cost Comparison (approximate):.",
+   "Cost Comparison (approximate, US East (N.",
+   "Virginia), first tier):.",
    "Deep Archive: $0.00099/GB/month (cheapest)",
    "Glacier Flexible: $0.0036/GB/month.",
    "Standard-IA: $0.0125/GB/month.",
@@ -2653,12 +2663,12 @@ window.QUESTIONS = [
   "answer": [
    "B"
   ],
-  "explanation": "• CloudFront is AWS's CDN (Content Delivery Network)\n• Caches content at 700+ edge locations globally\n• Reduces latency for users worldwide\n• Reduces load on origin S3 bucket\nCloudFront Benefits:\n• Low latency (content served from nearest edge)\n• High transfer speeds\n• DDoS protection (AWS Shield)\n• SSL/TLS support\n• Reduced S3 data transfer costs\nOther Options:\n• Transfer Acceleration: Speeds up uploads to S3, not downloads\n• Cross-Region Replication: Multi-region redundancy, not CDN\n• Storage class: Doesn't affect delivery performance",
+  "explanation": "• CloudFront is AWS's CDN (Content Delivery Network)\n• Caches content at 750+ points of presence globally\n• Reduces latency for users worldwide\n• Reduces load on origin S3 bucket\nCloudFront Benefits:\n• Low latency (content served from nearest edge)\n• High transfer speeds\n• DDoS protection (AWS Shield)\n• SSL/TLS support\n• Reduced S3 data transfer costs\nOther Options:\n• Transfer Acceleration: Speeds up uploads to S3, not downloads\n• Cross-Region Replication: Multi-region redundancy, not CDN\n• Storage class: Doesn't affect delivery performance",
   "module": "Storage",
   "multi": false,
   "why": [
    "CloudFront is AWS's CDN (Content Delivery Network)",
-   "Caches content at 700+ edge locations globally.",
+   "Caches content at 750+ points of presence globally.",
    "Reduces latency for users worldwide.",
    "Reduces load on origin S3 bucket.",
    "CloudFront Benefits:.",
@@ -2686,20 +2696,18 @@ window.QUESTIONS = [
   "answer": [
    "C"
   ],
-  "explanation": "• EBS Provisioned IOPS SSD (io2/io2 Block Express) for high-performance databases\n• Consistent IOPS performance\n• Up to 256,000 IOPS per volume (io2)\n• Up to 256,000 IOPS (io2 Block Express)\n• 99.999% durability\nEBS Volume Types:\n| Type | Use Case | IOPS | Throughput |\n|------|----------|------|------------|\n| gp3 | General purpose | 80,000 | 2,000 MiB/s |\n| io2 | High-performance databases | 256,000 | 4,000 MiB/s |\n| io2 Block Express | Largest databases | 256,000 | 4,000 MB/s |\n| st1 | Big data, data warehouses | 500 | 500 MB/s |\n| sc1 | Cold storage | 250 | 250 MB/s |\nWhen to Use:\n• io2: Databases needing high, consistent IOPS\n• gp3: Most workloads, cost-effective\n• st1: Throughput-intensive, sequential\n• Instance Store: Temporary, highest performance",
+  "explanation": "• EBS Provisioned IOPS SSD (io2/io2 Block Express) for high-performance databases\n• Consistent IOPS performance\n• Up to 256,000 IOPS and 4,000 MiB/s per volume (all io2 volumes are now io2 Block Express)\n• 99.999% durability\nEBS Volume Types:\n| Type | Use Case | IOPS | Throughput |\n|------|----------|------|------------|\n| gp3 | General purpose | 80,000 | 2,000 MiB/s |\n| io2 | High-performance databases | 256,000 | 4,000 MiB/s |\n| st1 | Big data, data warehouses | 500 | 500 MB/s |\n| sc1 | Cold storage | 250 | 250 MB/s |\nWhen to Use:\n• io2: Databases needing high, consistent IOPS\n• gp3: Most workloads, cost-effective\n• st1: Throughput-intensive, sequential\n• Instance Store: Temporary, highest performance",
   "module": "Storage",
   "multi": false,
   "why": [
    "Consistent IOPS performance.",
-   "Up to 256,000 IOPS per volume (io2)",
-   "Up to 256,000 IOPS (io2 Block Express)",
+   "Up to 256,000 IOPS and 4,000 MiB/s per volume (all io2 volumes are now io2 Block Express)",
    "99.999% durability.",
    "EBS Volume Types:.",
    "| Type | Use Case | IOPS | Throughput |.",
    "|------|----------|------|------------|.",
    "| gp3 | General purpose | 80,000 | 2,000 MiB/s |.",
    "| io2 | High-performance databases | 256,000 | 4,000 MiB/s |.",
-   "| io2 Block Express | Largest databases | 256,000 | 4,000 MB/s |.",
    "| st1 | Big data, data warehouses | 500 | 500 MB/s |.",
    "| sc1 | Cold storage | 250 | 250 MB/s |.",
    "When to Use:.",
@@ -2722,7 +2730,7 @@ window.QUESTIONS = [
   "answer": [
    "C"
   ],
-  "explanation": "• Amazon EFS (Elastic File System) provides:\n• Shared NFS file system\n• Multi-AZ access\n• Automatic scaling\n• Linux-compatible (NFS v4)\n• Concurrent access from 1000s of instances\nStorage Service Comparison:\n| Service | Protocol | Multi-Instance | Multi-AZ | Use Case |\n|---------|----------|----------------|----------|----------|\n| EBS | Block | No (single instance) | No | Databases, boot volumes |\n| EFS | NFS | Yes | Yes | Shared file storage |\n| FSx for Windows | SMB | Yes | Yes | Windows file shares |\n| S3 | HTTP/S | Yes | Yes | Object storage |\nEFS Performance Modes:\n• General Purpose: Low latency, most workloads\n• Max I/O: Higher latency, massive parallel access (previous generation; AWS recommends General Purpose for all file systems)\nEFS Throughput Modes:\n• Bursting: Throughput scales with size\n• Provisioned: Set throughput independent of size",
+  "explanation": "• Amazon EFS (Elastic File System) provides:\n• Shared NFS file system\n• Multi-AZ access\n• Automatic scaling\n• Linux-compatible (NFS v4)\n• Concurrent access from 1000s of instances\nStorage Service Comparison:\n| Service | Protocol | Multi-Instance | Multi-AZ | Use Case |\n|---------|----------|----------------|----------|----------|\n| EBS | Block | No (single instance) | No | Databases, boot volumes |\n| EFS | NFS | Yes | Yes | Shared file storage |\n| FSx for Windows | SMB | Yes | Yes | Windows file shares |\n| S3 | HTTP/S | Yes | Yes | Object storage |\nEFS Performance Modes:\n• General Purpose: Low latency, most workloads\n• Max I/O: Higher latency, massive parallel access (previous generation; AWS recommends General Purpose for all file systems)\nEFS Throughput Modes:\n• Elastic (default, recommended): Scales automatically, pay for data read and written\n• Bursting: Throughput scales with size\n• Provisioned: Set throughput independent of size",
   "module": "Storage",
   "multi": false,
   "why": [
@@ -2743,6 +2751,7 @@ window.QUESTIONS = [
    "Max I/O: Higher latency, massive parallel access (previous generation.",
    "AWS recommends General Purpose for all file systems)",
    "EFS Throughput Modes:.",
+   "Elastic (default, recommended): Scales automatically, pay for data read and written.",
    "Bursting: Throughput scales with size.",
    "Provisioned: Set throughput independent of size."
   ],
@@ -2799,11 +2808,12 @@ window.QUESTIONS = [
   "answer": [
    "B"
   ],
-  "explanation": "• SSE-S3 uses S3-managed encryption keys\n• AWS handles all key management\n• AES-256 encryption\n• No additional cost\n• Simplest encryption option\nS3 Encryption Options:\n| Method | Key Management | Cost | Use Case |\n|--------|----------------|------|----------|\n| SSE-S3 | AWS manages | Free | Simple encryption |\n| SSE-KMS | AWS KMS | KMS API costs | Audit trail, key rotation |\n| SSE-C | Customer provides | Free | Customer controls keys |\n| Client-Side | Customer | Free | Encrypt before upload |\nSSE-KMS Benefits (when needed):\n• Audit trail (CloudTrail)\n• Key rotation\n• Granular permissions\n• Envelope encryption\nFor exam: If question says \"AWS manages keys, simplest\", choose SSE-S3",
+  "explanation": "• SSE-S3 uses S3-managed encryption keys\n• Applied by default to all new objects in every bucket since January 5, 2023\n• AWS handles all key management\n• AES-256 encryption\n• No additional cost\n• Simplest encryption option\nS3 Encryption Options:\n| Method | Key Management | Cost | Use Case |\n|--------|----------------|------|----------|\n| SSE-S3 | AWS manages | Free | Simple encryption |\n| SSE-KMS | AWS KMS | KMS API costs | Audit trail, key rotation |\n| SSE-C | Customer provides | Free | Customer controls keys (disabled by default on new buckets since April 2026) |\n| Client-Side | Customer | Free | Encrypt before upload |\nSSE-KMS Benefits (when needed):\n• Audit trail (CloudTrail)\n• Key rotation\n• Granular permissions\n• Envelope encryption\nFor exam: If question says \"AWS manages keys, simplest\", choose SSE-S3",
   "module": "Storage",
   "multi": false,
   "why": [
    "SSE-S3 uses S3-managed encryption keys.",
+   "Applied by default to all new objects in every bucket since January 5, 2023.",
    "AWS handles all key management.",
    "AES-256 encryption.",
    "No additional cost.",
@@ -2813,7 +2823,7 @@ window.QUESTIONS = [
    "|--------|----------------|------|----------|.",
    "| SSE-S3 | AWS manages | Free | Simple encryption |.",
    "| SSE-KMS | AWS KMS | KMS API costs | Audit trail, key rotation |.",
-   "| SSE-C | Customer provides | Free | Customer controls keys |.",
+   "| SSE-C | Customer provides | Free | Customer controls keys (disabled by default on new buckets since April 2026) |.",
    "| Client-Side | Customer | Free | Encrypt before upload |.",
    "SSE-KMS Benefits (when needed):.",
    "Audit trail (CloudTrail)",
@@ -2836,7 +2846,7 @@ window.QUESTIONS = [
   "answer": [
    "B"
   ],
-  "explanation": "• S3 Cross-Region Replication (CRR) replicates objects across regions\n• Automatic, asynchronous replication\n• Requires versioning enabled on both buckets\n• Use cases: Compliance, disaster recovery, latency reduction\nCRR Requirements:\n1. Versioning enabled on source and destination\n2. Appropriate IAM permissions\n3. Different AWS regions\nCRR vs SRR:\n• CRR: Different regions, disaster recovery, compliance\n• SRR: Same region, log aggregation, replication between accounts\nReplication Options:\n• Replication Time Control (RTC): 99.99% replicated within 15 minutes\n• Delete marker replication: Optional\n• Existing object replication: Manual batch operation",
+  "explanation": "• S3 Cross-Region Replication (CRR) replicates objects across regions\n• Automatic, asynchronous replication\n• Requires versioning enabled on both buckets\n• Use cases: Compliance, disaster recovery, latency reduction\nCRR Requirements:\n1. Versioning enabled on source and destination\n2. Appropriate IAM permissions\n3. Different AWS regions\nCRR vs SRR:\n• CRR: Different regions, disaster recovery, compliance\n• SRR: Same region, log aggregation, replication between accounts\nReplication Options:\n• Replication Time Control (RTC): 99.99% replicated within 15 minutes\n• Delete marker replication: Optional\n• Existing object replication: S3 Batch Replication",
   "module": "Storage",
   "multi": false,
   "why": [
@@ -2856,7 +2866,7 @@ window.QUESTIONS = [
    "Replication Options:.",
    "Replication Time Control (RTC): 99.99% replicated within 15 minutes.",
    "Delete marker replication: Optional.",
-   "Existing object replication: Manual batch operation."
+   "Existing object replication: S3 Batch Replication."
   ],
   "others": []
  },
@@ -3010,17 +3020,17 @@ window.QUESTIONS = [
   "answer": [
    "B"
   ],
-  "explanation": "• EBS Snapshot Archive tier:\n• 75% cheaper than standard snapshots\n• For snapshots stored 90+ days\n• Restore time: 24-72 hours\n• Minimum 90-day storage\nEBS Snapshot Management:\n• Standard: Fast restore (minutes), higher cost\n• Archive: Cheaper, slower restore (24-72 hrs)\n• Automatic archival with lifecycle policies\nEBS Snapshot Features:\n• Incremental backups (only changed blocks)\n• Stored in S3 (managed by AWS)\n• Cross-region copy available\n• Fast Snapshot Restore (FSR) for instant recovery\nUse Cases:\n• Standard: Frequent restores, DR\n• Archive: Compliance, long-term retention",
+  "explanation": "• EBS Snapshot Archive tier:\n• Up to 75% lower storage cost than the standard tier\n• For snapshots stored 90+ days\n• Restore time: up to 72 hours\n• Minimum 90-day storage\nEBS Snapshot Management:\n• Standard: Fast restore (minutes), higher cost\n• Archive: Cheaper, slower restore (up to 72 hours)\n• Automatic archival with lifecycle policies\nEBS Snapshot Features:\n• Incremental backups (only changed blocks)\n• Stored in S3 (managed by AWS)\n• Cross-region copy available\n• Fast Snapshot Restore (FSR) for instant recovery\nUse Cases:\n• Standard: Frequent restores, DR\n• Archive: Compliance, long-term retention",
   "module": "Storage",
   "multi": false,
   "why": [
-   "75% cheaper than standard snapshots.",
+   "Up to 75% lower storage cost than the standard tier.",
    "For snapshots stored 90+ days.",
-   "Restore time: 24-72 hours.",
+   "Restore time: up to 72 hours.",
    "Minimum 90-day storage.",
    "EBS Snapshot Management:.",
    "Standard: Fast restore (minutes), higher cost.",
-   "Archive: Cheaper, slower restore (24-72 hrs)",
+   "Archive: Cheaper, slower restore (up to 72 hours)",
    "Automatic archival with lifecycle policies.",
    "EBS Snapshot Features:.",
    "Incremental backups (only changed blocks)",
@@ -3045,12 +3055,12 @@ window.QUESTIONS = [
   "answer": [
    "A"
   ],
-  "explanation": "• S3 Event Notifications trigger on bucket events\n• Near real-time notifications\n• Destinations: SNS, SQS, Lambda\nS3 Events:\n• Object created (PUT, POST, COPY, CompleteMultipartUpload)\n• Object deleted\n• Object restored from Glacier\n• Replication events\n• Lifecycle transitions\nEvent Notification Setup:\nCommon Patterns:\n• S3 → Lambda: Process uploaded files\n• S3 → SQS: Queue processing\n• S3 → SNS: Multi-subscriber notifications\nAlternative: EventBridge (more advanced filtering)",
+  "explanation": "• S3 Event Notifications trigger on bucket events\n• Near real-time notifications\n• Destinations: SNS, SQS, Lambda, and EventBridge (when enabled on the bucket)\nS3 Events:\n• Object created (PUT, POST, COPY, CompleteMultipartUpload)\n• Object deleted\n• Object restored from Glacier\n• Replication events\n• Lifecycle transitions\nEvent Notification Setup:\nCommon Patterns:\n• S3 → Lambda: Process uploaded files\n• S3 → SQS: Queue processing\n• S3 → SNS: Multi-subscriber notifications\nAlternative: EventBridge (more advanced filtering)",
   "module": "Storage",
   "multi": false,
   "why": [
    "Near real-time notifications.",
-   "Destinations: SNS, SQS, Lambda.",
+   "Destinations: SNS, SQS, Lambda, and EventBridge (when enabled on the bucket)",
    "S3 Events:.",
    "Object created (PUT, POST, COPY, CompleteMultipartUpload)",
    "Object deleted.",
@@ -3224,7 +3234,7 @@ window.QUESTIONS = [
  },
  {
   "id": "04-20",
-  "q": "A company has data in S3 Standard storage. Objects accessed within 30 days should remain in Standard, but older objects should move to S3 Glacier. How can this be automated?",
+  "q": "A company has data in S3 Standard storage. Objects should stay in S3 Standard for 30 days after they are created and then move to S3 Glacier Flexible Retrieval. How can this be automated?",
   "options": {
    "A": "S3 Intelligent-Tiering",
    "B": "S3 Lifecycle Policies",
@@ -3234,10 +3244,11 @@ window.QUESTIONS = [
   "answer": [
    "B"
   ],
-  "explanation": "• S3 Lifecycle Policies automate transitions and expiration\n• Rule-based transitions between storage classes\n• Can filter by prefix or tags\n• No code required\nLifecycle Policy Example:\nLifecycle Actions:\n• Transition: Move to different storage class\n• Expiration: Delete objects\n• NoncurrentVersionTransition: Transition previous versions\n• NoncurrentVersionExpiration: Delete previous versions\n• AbortIncompleteMultipartUpload: Clean up incomplete uploads\nTransition Rules:\n• Standard → Standard-IA (30 days min)\n• Standard → Glacier (0 days min)\n• Can't transition backwards (Glacier → Standard)",
+  "explanation": "• S3 Lifecycle Policies automate transitions and expiration based on object age (days since creation), which matches this requirement\n• Intelligent-Tiering moves objects by access pattern, not by age, and does not move them into the Glacier Flexible Retrieval storage class\n• Rule-based transitions between storage classes\n• Can filter by prefix or tags\n• No code required\nLifecycle Policy Example:\nLifecycle Actions:\n• Transition: Move to different storage class\n• Expiration: Delete objects\n• NoncurrentVersionTransition: Transition previous versions\n• NoncurrentVersionExpiration: Delete previous versions\n• AbortIncompleteMultipartUpload: Clean up incomplete uploads\nTransition Rules:\n• Standard → Standard-IA (30 days min)\n• Standard → Glacier (0 days min)\n• Can't transition backwards (Glacier → Standard)",
   "module": "Storage",
   "multi": false,
   "why": [
+   "Intelligent-Tiering moves objects by access pattern, not by age, and does not move them into the Glacier Flexible Retrieval storage class.",
    "Rule-based transitions between storage classes.",
    "Can filter by prefix or tags.",
    "No code required.",
@@ -3344,7 +3355,7 @@ window.QUESTIONS = [
   "answer": [
    "B"
   ],
-  "explanation": "• Amazon DynamoDB is fully managed NoSQL database\n• Single-digit millisecond latency\n• Scales to 10+ trillion requests/day\n• Automatic scaling\n• Multi-AZ replication built-in\n• Serverless option (on-demand pricing)\nDynamoDB Features:\n• Key-value and document database\n• DynamoDB Streams (change data capture)\n• Global Tables (multi-region replication)\n• DynamoDB Accelerator (DAX) for microsecond latency\n• Point-in-time recovery\n• On-demand and provisioned capacity modes\nWhen to use DynamoDB:\n• Need extreme scale\n• Variable workloads\n• Need sub-10ms latency\n• Key-value or document data model",
+  "explanation": "• Amazon DynamoDB is fully managed NoSQL database\n• Single-digit millisecond latency\n• Scales to 10+ trillion requests/day\n• Automatic scaling\n• Multi-AZ replication built-in\n• Serverless in both capacity modes (on-demand is the default)\nDynamoDB Features:\n• Key-value and document database\n• DynamoDB Streams (change data capture)\n• Global Tables (multi-region replication)\n• DynamoDB Accelerator (DAX) for microsecond latency\n• Point-in-time recovery\n• On-demand and provisioned capacity modes\nWhen to use DynamoDB:\n• Need extreme scale\n• Variable workloads\n• Need sub-10ms latency\n• Key-value or document data model",
   "module": "Database",
   "multi": false,
   "why": [
@@ -3352,7 +3363,7 @@ window.QUESTIONS = [
    "Scales to 10+ trillion requests/day.",
    "Automatic scaling.",
    "Multi-AZ replication built-in.",
-   "Serverless option (on-demand pricing)",
+   "Serverless in both capacity modes (on-demand is the default)",
    "DynamoDB Features:.",
    "Key-value and document database.",
    "DynamoDB Streams (change data capture)",
@@ -3593,16 +3604,17 @@ window.QUESTIONS = [
   "answer": [
    "C"
   ],
-  "explanation": "• DynamoDB Accelerator (DAX):\n• In-memory cache for DynamoDB\n• Microsecond latency (vs millisecond)\n• Fully managed, highly available\n• No application code changes (drop-in replacement)\nDAX Benefits:\n• 10x performance improvement for read-heavy workloads\n• Reduces read load on DynamoDB\n• Eventually consistent reads\n• Write-through cache\nDAX vs ElastiCache:\n• DAX: DynamoDB-specific, easier integration\n• ElastiCache: General purpose, more control\nWhen to use DAX:\n• Read-heavy workloads\n• Need microsecond latency\n• Repeated reads of same items\n• Real-time bidding, gaming",
+  "explanation": "• DynamoDB Accelerator (DAX):\n• In-memory cache for DynamoDB\n• Microsecond latency (vs millisecond)\n• Fully managed, highly available\n• API-compatible with DynamoDB (swap in the DAX client; minimal code changes)\nDAX Benefits:\n• Up to 10x performance improvement for read-heavy workloads\n• Reduces read load on DynamoDB\n• Eventually consistent reads\n• Write-through cache\nDAX vs ElastiCache:\n• DAX: DynamoDB-specific, easier integration\n• ElastiCache: General purpose, more control\nWhen to use DAX:\n• Read-heavy workloads\n• Need microsecond latency\n• Repeated reads of same items\n• Real-time bidding, gaming",
   "module": "Database",
   "multi": false,
   "why": [
    "In-memory cache for DynamoDB.",
    "Microsecond latency (vs millisecond)",
    "Fully managed, highly available.",
-   "No application code changes (drop-in replacement)",
+   "API-compatible with DynamoDB (swap in the DAX client.",
+   "Minimal code changes)",
    "DAX Benefits:.",
-   "10x performance improvement for read-heavy workloads.",
+   "Up to 10x performance improvement for read-heavy workloads.",
    "Reduces read load on DynamoDB.",
    "Eventually consistent reads.",
    "Write-through cache.",
@@ -3697,7 +3709,7 @@ window.QUESTIONS = [
   "answer": [
    "C"
   ],
-  "explanation": "• RDS Automated Backups: Max 35 days retention\n• Manual Snapshots: Retained until explicitly deleted\n• For > 35 days: Use manual snapshots\nRDS Backup Types:\n| Type | Retention | Deleted with DB | Use Case |\n|------|-----------|-----------------|----------|\n| Automated | 1-35 days | Yes | Point-in-time recovery |\n| Manual | Until deleted | No | Long-term retention |\nBest Practice for Long Retention:\n1. Enable automated backups (35 days)\n2. Create manual snapshots for long-term\n3. Use lifecycle policies to copy to S3/Glacier\nAutomated Backup Features:\n• Daily full snapshot\n• Transaction logs every 5 minutes\n• Point-in-time recovery within retention period",
+  "explanation": "• RDS Automated Backups: Max 35 days retention\n• Manual Snapshots: Retained until explicitly deleted\n• For > 35 days: Use manual snapshots\nRDS Backup Types:\n| Type | Retention | Deleted with DB | Use Case |\n|------|-----------|-----------------|----------|\n| Automated | 1-35 days | Yes | Point-in-time recovery |\n| Manual | Until deleted | No | Long-term retention |\nBest Practice for Long Retention:\n1. Enable automated backups (35 days)\n2. Create manual snapshots for long-term\n3. Optionally use AWS Backup for scheduled snapshots with longer retention, or export snapshots to S3\nAutomated Backup Features:\n• Daily full snapshot\n• Transaction logs every 5 minutes\n• Point-in-time recovery within retention period",
   "module": "Database",
   "multi": false,
   "why": [
@@ -3715,7 +3727,7 @@ window.QUESTIONS = [
    "2.",
    "Create manual snapshots for long-term.",
    "3.",
-   "Use lifecycle policies to copy to S3/Glacier.",
+   "Optionally use AWS Backup for scheduled snapshots with longer retention, or export snapshots to S3.",
    "Automated Backup Features:.",
    "Daily full snapshot.",
    "Transaction logs every 5 minutes.",
@@ -3735,16 +3747,15 @@ window.QUESTIONS = [
   "answer": [
    "C"
   ],
-  "explanation": "• Amazon Timestream is purpose-built for time-series data\n• IoT, DevOps, analytics\n• Automatic data lifecycle management\n• Built-in time-series analytics\n• 1000x faster, 1/10th cost vs relational\nTimestream Features:\n• Automatic tiering (memory → magnetic)\n• Built-in time-series functions\n• Serverless, auto-scaling\n• SQL queries\nUse Cases:\n• IoT sensor data\n• Application monitoring\n• DevOps metrics\n• Industrial telemetry\nTimestream vs Alternatives:\n• DynamoDB: General NoSQL, manual TTL\n• Redshift: Data warehouse, not optimized for time-series\n• Timestream: Purpose-built, best for time-series\nStatus: Amazon Timestream for LiveAnalytics closed to new customers on 20 June 2025. AWS recommends Amazon Timestream for InfluxDB for new customers.",
+  "explanation": "• Amazon Timestream is purpose-built for time-series data\n• IoT, DevOps, analytics\n• Automatic data lifecycle management\n• Built-in time-series analytics\nTimestream Features:\n• Automatic tiering (memory → magnetic) in Timestream for LiveAnalytics\n• Built-in time-series functions\n• Serverless, auto-scaling\n• SQL queries\nUse Cases:\n• IoT sensor data\n• Application monitoring\n• DevOps metrics\n• Industrial telemetry\nTimestream vs Alternatives:\n• DynamoDB: General NoSQL, manual TTL\n• Redshift: Data warehouse, not optimized for time-series\n• Timestream: Purpose-built, best for time-series\nStatus: Amazon Timestream for LiveAnalytics closed to new customers on 20 June 2025. AWS recommends Amazon Timestream for InfluxDB for new customers. Timestream is not in the SAA-C03 v1.1 in-scope service list.",
   "module": "Database",
   "multi": false,
   "why": [
    "IoT, DevOps, analytics.",
    "Automatic data lifecycle management.",
    "Built-in time-series analytics.",
-   "1000x faster, 1/10th cost vs relational.",
    "Timestream Features:.",
-   "Automatic tiering (memory → magnetic)",
+   "Automatic tiering (memory → magnetic) in Timestream for LiveAnalytics.",
    "Built-in time-series functions.",
    "Serverless, auto-scaling.",
    "SQL queries.",
@@ -3758,7 +3769,8 @@ window.QUESTIONS = [
    "Redshift: Data warehouse, not optimized for time-series.",
    "Timestream: Purpose-built, best for time-series.",
    "Status: Amazon Timestream for LiveAnalytics closed to new customers on 20 June 2025.",
-   "AWS recommends Amazon Timestream for InfluxDB for new customers."
+   "AWS recommends Amazon Timestream for InfluxDB for new customers.",
+   "Timestream is not in the SAA-C03 v1.1 in-scope service list."
   ],
   "others": []
  },
@@ -3957,20 +3969,21 @@ window.QUESTIONS = [
   "answer": [
    "A"
   ],
-  "explanation": "• Aurora Read Replicas:\n• Up to 15 replicas\n• Low replication lag (< 10ms)\n• Offload read traffic\n• Can have custom endpoints\nAurora Custom Endpoints:\n• Direct specific workloads to specific replicas\n• Example: Analytics queries to larger instances\nReader Endpoint:\n• Load balances across all read replicas\n• Automatic failover if primary fails\nAurora Auto Scaling:\n• Automatically add/remove replicas based on load",
+  "explanation": "• Aurora Read Replicas:\n• Up to 15 replicas\n• Low replication lag (typically tens of milliseconds; shared storage volume)\n• Offload read traffic\n• Can have custom endpoints\nAurora Custom Endpoints:\n• Direct specific workloads to specific replicas\n• Example: Analytics queries to larger instances\nReader Endpoint:\n• Load balances connections across the read replicas\n• (Failover of the writer is handled by the cluster endpoint, which repoints to the promoted replica)\nAurora Auto Scaling:\n• Automatically add/remove replicas based on load",
   "module": "Database",
   "multi": false,
   "why": [
    "Up to 15 replicas.",
-   "Low replication lag (< 10ms)",
+   "Low replication lag (typically tens of milliseconds.",
+   "Shared storage volume)",
    "Offload read traffic.",
    "Can have custom endpoints.",
    "Aurora Custom Endpoints:.",
    "Direct specific workloads to specific replicas.",
    "Example: Analytics queries to larger instances.",
    "Reader Endpoint:.",
-   "Load balances across all read replicas.",
-   "Automatic failover if primary fails.",
+   "Load balances connections across the read replicas.",
+   "(Failover of the writer is handled by the cluster endpoint, which repoints to the promoted replica)",
    "Aurora Auto Scaling:.",
    "Automatically add/remove replicas based on load."
   ],
@@ -4046,14 +4059,15 @@ window.QUESTIONS = [
   "answer": [
    "A"
   ],
-  "explanation": "• Amazon QLDB (Quantum Ledger Database) is a fully managed ledger database\n• Provides immutable, cryptographically verifiable transaction log\n• Aurora, RDS, and DynamoDB are not ledger databases\nStatus (November 2026): Amazon QLDB has been discontinued. Know it as the classic exam answer for an immutable, cryptographically verifiable ledger, but it is no longer available for new workloads.",
+  "explanation": "• Amazon QLDB (Quantum Ledger Database) is a fully managed ledger database\n• Provides immutable, cryptographically verifiable transaction log\n• Aurora, RDS, and DynamoDB are not ledger databases\nStatus (November 2026): Amazon QLDB reached end of support on 31 July 2025 and is not in the SAA-C03 v1.1 in-scope service list. Know it as the classic answer for an immutable, cryptographically verifiable ledger, but it is no longer available; AWS recommends Aurora PostgreSQL for migrations.",
   "module": "Database",
   "multi": false,
   "why": [
    "Provides immutable, cryptographically verifiable transaction log.",
    "Aurora, RDS, and DynamoDB are not ledger databases.",
-   "Status (November 2026): Amazon QLDB has been discontinued.",
-   "Know it as the classic exam answer for an immutable, cryptographically verifiable ledger, but it is no longer available for new workloads."
+   "Status (November 2026): Amazon QLDB reached end of support on 31 July 2025 and is not in the SAA-C03 v1.1 in-scope service list.",
+   "Know it as the classic answer for an immutable, cryptographically verifiable ledger, but it is no longer available.",
+   "AWS recommends Aurora PostgreSQL for migrations."
   ],
   "others": []
  },
@@ -4143,7 +4157,7 @@ window.QUESTIONS = [
   "answer": [
    "B"
   ],
-  "explanation": "• NAT Gateway enables outbound internet access for private subnets\n• Instances remain private (no inbound from internet)\n• Placed in public subnet\n• Route private subnet traffic to NAT Gateway\nNAT Gateway vs NAT Instance:\n| Feature | NAT Gateway | NAT Instance |\n|---------|-------------|--------------|\n| Managed | AWS-managed | Customer-managed |\n| Availability | Highly available (AZ) | Single instance |\n| Bandwidth | 5 Gbps, scales to 100 Gbps | Instance type dependent |\n| Cost | Hourly + data transfer | Instance cost |\n| Maintenance | AWS handles | Customer handles |\nConfiguration:\n1. Create NAT Gateway in public subnet\n2. Update private subnet route table\n3. Route 0.0.0.0/0 to NAT Gateway",
+  "explanation": "• NAT Gateway enables outbound internet access for private subnets\n• Instances remain private (no inbound from internet)\n• Placed in public subnet\n• Route private subnet traffic to NAT Gateway\nNAT Gateway vs NAT Instance:\n| Feature | NAT Gateway | NAT Instance |\n|---------|-------------|--------------|\n| Managed | AWS-managed | Customer-managed |\n| Availability | Highly available (AZ) | Single instance |\n| Bandwidth | 5 Gbps, scales to 100 Gbps | Instance type dependent |\n| Cost | Hourly + per-GB data processed | Instance cost |\n| Maintenance | AWS handles | Customer handles |\nConfiguration:\n1. Create NAT Gateway in public subnet\n2. Update private subnet route table\n3. Route 0.0.0.0/0 to NAT Gateway",
   "module": "Networking",
   "multi": false,
   "why": [
@@ -4156,7 +4170,7 @@ window.QUESTIONS = [
    "| Managed | AWS-managed | Customer-managed |.",
    "| Availability | Highly available (AZ) | Single instance |.",
    "| Bandwidth | 5 Gbps, scales to 100 Gbps | Instance type dependent |.",
-   "| Cost | Hourly + data transfer | Instance cost |.",
+   "| Cost | Hourly + per-GB data processed | Instance cost |.",
    "| Maintenance | AWS handles | Customer handles |.",
    "Configuration:.",
    "1.",
@@ -4279,13 +4293,13 @@ window.QUESTIONS = [
   "answer": [
    "B"
   ],
-  "explanation": "• AWS Transit Gateway is central hub for VPCs\n• Connects multiple VPCs, on-premises networks\n• Simplifies network topology\n• Scalable (up to 5000 VPCs)\nTransit Gateway vs VPC Peering:\n| Feature | Transit Gateway | VPC Peering |\n|---------|----------------|-------------|\n| Topology | Hub-and-spoke | Mesh (1-to-1) |\n| Scalability | Thousands of VPCs | Limited |\n| Routing | Centralized | Per peering |\n| Cost | Higher | Lower (small scale) |\n| Cross-Region | Yes | Yes |\nPeering Limitations:\n• Non-transitive (must peer each VPC)\n• Complex with many VPCs (N*(N-1)/2 connections)",
+  "explanation": "• AWS Transit Gateway is central hub for VPCs\n• Connects multiple VPCs, on-premises networks\n• Simplifies network topology\n• Scalable (up to 5,000 attachments per transit gateway by default)\nTransit Gateway vs VPC Peering:\n| Feature | Transit Gateway | VPC Peering |\n|---------|----------------|-------------|\n| Topology | Hub-and-spoke | Mesh (1-to-1) |\n| Scalability | Thousands of VPCs | Limited |\n| Routing | Centralized | Per peering |\n| Cost | Higher | Lower (small scale) |\n| Cross-Region | Yes | Yes |\nPeering Limitations:\n• Non-transitive (must peer each VPC)\n• Complex with many VPCs (N*(N-1)/2 connections)",
   "module": "Networking",
   "multi": false,
   "why": [
    "Connects multiple VPCs, on-premises networks.",
    "Simplifies network topology.",
-   "Scalable (up to 5000 VPCs)",
+   "Scalable (up to 5,000 attachments per transit gateway by default)",
    "Transit Gateway vs VPC Peering:.",
    "| Feature | Transit Gateway | VPC Peering |.",
    "|---------|----------------|-------------|.",
@@ -4416,7 +4430,7 @@ window.QUESTIONS = [
   "answer": [
    "C"
   ],
-  "explanation": "• Geolocation Routing routes based on user's geographic location\n• Routes by continent, country, or state\n• Use cases: Content localization, compliance, load distribution\nRoute 53 Routing Policies:\n| Policy | Use Case |\n|--------|----------|\n| Simple | Single resource |\n| Weighted | A/B testing, gradual rollout |\n| Latency | Best performance for users |\n| Failover | Active-passive DR |\n| Geolocation | Route by user location |\n| Geoproximity | Route by resource location + bias |\n| Multivalue | Multiple IPs, health checks |\nGeolocation vs Latency:\n• Geolocation: Based on WHERE user is\n• Latency: Based on WHICH region has lowest latency",
+  "explanation": "• Geolocation Routing routes based on user's geographic location\n• Routes by continent, country, or state\n• Use cases: Content localization, compliance, load distribution\nRoute 53 Routing Policies:\n| Policy | Use Case |\n|--------|----------|\n| Simple | Single resource |\n| Weighted | A/B testing, gradual rollout |\n| Latency | Best performance for users |\n| Failover | Active-passive DR |\n| Geolocation | Route by user location |\n| Geoproximity | Route by resource location + bias |\n| IP-based | Route by client IP range |\n| Multivalue | Multiple IPs, health checks |\nGeolocation vs Latency:\n• Geolocation: Based on WHERE user is\n• Latency: Based on WHICH region has lowest latency",
   "module": "Networking",
   "multi": false,
   "why": [
@@ -4431,6 +4445,7 @@ window.QUESTIONS = [
    "| Failover | Active-passive DR |.",
    "| Geolocation | Route by user location |.",
    "| Geoproximity | Route by resource location + bias |.",
+   "| IP-based | Route by client IP range |.",
    "| Multivalue | Multiple IPs, health checks |.",
    "Geolocation vs Latency:.",
    "Geolocation: Based on WHERE user is.",
@@ -4471,7 +4486,7 @@ window.QUESTIONS = [
  },
  {
   "id": "06-12",
-  "q": "A company needs to block specific IP addresses from accessing their application. Which is the MOST appropriate solution?",
+  "q": "A company needs to block specific IP addresses from accessing their application, which runs behind an Application Load Balancer. Which solutions can block these IP addresses? (Choose TWO)",
   "options": {
    "A": "Security Group Deny rules",
    "B": "Network ACL Deny rules",
@@ -4479,11 +4494,12 @@ window.QUESTIONS = [
    "D": "Route 53 DNS filtering"
   },
   "answer": [
-   "B"
+   "B",
+   "C"
   ],
   "explanation": "For network-level blocking:\n• Network ACLs support Deny rules\n• Evaluated before traffic reaches instances\n• Can block IP ranges at subnet level\nFor application-level blocking:\n• AWS WAF with IP set match conditions\n• More flexible filtering\n• Works with CloudFront, ALB, API Gateway\nSecurity Groups limitations:\n• Cannot create Deny rules (only Allow)\n• Cannot block specific IPs\nBest Practice:\n• NACL: Network-level IP blocking\n• WAF: Application-level, geographic blocking, rate limiting",
   "module": "Networking",
-  "multi": false,
+  "multi": true,
   "why": [
    "For network-level blocking:.",
    "Network ACLs support Deny rules.",
@@ -4729,20 +4745,21 @@ window.QUESTIONS = [
   "answer": [
    "B"
   ],
-  "explanation": "• AWS Global Accelerator provides static anycast IPs\n• Routes traffic over AWS global network\n• Deterministic, fast failover\n• Health checks and instant failover\nGlobal Accelerator vs CloudFront:\n| Feature | Global Accelerator | CloudFront |\n|---------|-------------------|------------|\n| Use Case | TCP/UDP apps | HTTP/HTTPS content |\n| Caching | No | Yes |\n| Static IP | Yes (2 anycast) | No |\n| Failover | Instant (< 30s) | DNS-based |\n| Protocol | TCP, UDP | HTTP, HTTPS, WebSocket |\nGlobal Accelerator Benefits:\n• Static IPs (no DNS changes)\n• AWS network routing (better performance)\n• Health-based routing\n• Traffic dials for blue/green deployments\nUse Cases:\n• Gaming (UDP)\n• IoT\n• VoIP\n• Non-HTTP applications",
+  "explanation": "• AWS Global Accelerator provides static anycast IPs\n• Routes traffic over AWS global network\n• Deterministic, fast failover\n• Health checks; unhealthy endpoints removed in under a minute\nGlobal Accelerator vs CloudFront:\n| Feature | Global Accelerator | CloudFront |\n|---------|-------------------|------------|\n| Use Case | TCP/UDP apps | HTTP/HTTPS content |\n| Caching | No | Yes |\n| Static IP | Yes (2 anycast) | No |\n| Failover | Under 1 minute, no DNS caching | Origin failover (origin groups) |\n| Protocol | TCP, UDP | HTTP, HTTPS, WebSocket |\nGlobal Accelerator Benefits:\n• Static IPs (no DNS changes)\n• AWS network routing (better performance)\n• Health-based routing\n• Traffic dials for blue/green deployments\nUse Cases:\n• Gaming (UDP)\n• IoT\n• VoIP\n• Non-HTTP applications",
   "module": "Networking",
   "multi": false,
   "why": [
    "Routes traffic over AWS global network.",
    "Deterministic, fast failover.",
-   "Health checks and instant failover.",
+   "Health checks.",
+   "Unhealthy endpoints removed in under a minute.",
    "Global Accelerator vs CloudFront:.",
    "| Feature | Global Accelerator | CloudFront |.",
    "|---------|-------------------|------------|.",
    "| Use Case | TCP/UDP apps | HTTP/HTTPS content |.",
    "| Caching | No | Yes |.",
    "| Static IP | Yes (2 anycast) | No |.",
-   "| Failover | Instant (< 30s) | DNS-based |.",
+   "| Failover | Under 1 minute, no DNS caching | Origin failover (origin groups) |.",
    "| Protocol | TCP, UDP | HTTP, HTTPS, WebSocket |.",
    "Global Accelerator Benefits:.",
    "Static IPs (no DNS changes)",
@@ -4929,11 +4946,11 @@ window.QUESTIONS = [
   "answer": [
    "B"
   ],
-  "explanation": "• AWS Secrets Manager designed specifically for secrets with built-in rotation\n• Automatic rotation for RDS, DocumentDB, Redshift, Amazon Redshift\n• Lambda-based custom rotation for other services\n• Versioning and immediate rotation\nSecrets Manager Features:\n• Automatic rotation (configurable schedule)\n• Built-in integration with AWS databases\n• Encryption at rest (KMS)\n• Fine-grained access control (IAM)\n• Audit capability (CloudTrail)\n• Cross-region replication\n• Version management\nSecrets Manager vs Parameter Store:\n| Feature | Secrets Manager | Parameter Store (Standard) | Parameter Store (Advanced) |\n|---------|----------------|----------------------------|----------------------------|\n| Automatic Rotation | Yes | No | No |\n| Built-in RDS Integration | Yes | No | No |\n| Cost | $0.40/secret/month + API calls | Free | $0.05/parameter/month |\n| Secret Size | 64 KB | 4 KB | 8 KB |\n| Encryption | Always (KMS) | Optional (KMS) | Optional (KMS) |\n| Use Case | DB credentials, API keys | Configuration, non-rotating secrets | Configuration, larger values |\nRotation Configuration:",
+  "explanation": "• AWS Secrets Manager designed specifically for secrets with built-in rotation\n• Automatic rotation for RDS, Aurora, DocumentDB, Redshift\n• Lambda-based custom rotation for other services\n• Versioning and immediate rotation\nSecrets Manager Features:\n• Automatic rotation (configurable schedule)\n• Built-in integration with AWS databases\n• Encryption at rest (KMS)\n• Fine-grained access control (IAM)\n• Audit capability (CloudTrail)\n• Cross-region replication\n• Version management\nSecrets Manager vs Parameter Store:\n| Feature | Secrets Manager | Parameter Store (Standard) | Parameter Store (Advanced) |\n|---------|----------------|----------------------------|----------------------------|\n| Automatic Rotation | Yes | No | No |\n| Built-in RDS Integration | Yes | No | No |\n| Cost | $0.40/secret/month + API calls | Free | $0.05/parameter/month |\n| Secret Size | 64 KB | 4 KB | 8 KB |\n| Encryption | Always (KMS) | Optional (KMS) | Optional (KMS) |\n| Use Case | DB credentials, API keys | Configuration, non-rotating secrets | Configuration, larger values |\nRotation Configuration:",
   "module": "Security",
   "multi": false,
   "why": [
-   "Automatic rotation for RDS, DocumentDB, Redshift, Amazon Redshift.",
+   "Automatic rotation for RDS, Aurora, DocumentDB, Redshift.",
    "Lambda-based custom rotation for other services.",
    "Versioning and immediate rotation.",
    "Secrets Manager Features:.",
@@ -5797,14 +5814,14 @@ window.QUESTIONS = [
    "C": "Review CloudTrail logs for unauthorized activity",
    "D": "Enable MFA on the account",
    "E": "Create new access keys before deleting old ones",
-   "F": "Check AWS Personal Health Dashboard"
+   "F": "Check AWS Health Dashboard"
   },
   "answer": [
    "B",
    "C",
    "E"
   ],
-  "explanation": "Immediate Response Steps:\n1. Deactivate/Delete Exposed Credentials (B):\n• FIRST: Deactivate keys immediately\n• SECOND: Review activity\n• THIRD: Delete keys after creating new ones\n2. Review CloudTrail Logs (C):\n• Check for unauthorized API calls\n• Identify scope of compromise\n• Document affected resources\n3. Create New Credentials Before Deleting (E):\n• Ensure application continuity\n• Update applications with new keys\n• Then delete compromised keys\nComplete Incident Response Checklist:\nImmediate (Minutes):\n• [ ] Deactivate exposed credentials\n• [ ] Alert security team\n• [ ] Check GuardDuty for findings\nShort-term (Hours):\n• [ ] Review CloudTrail logs (7-90 days)\n• [ ] Identify unauthorized actions\n• [ ] Assess damage (new resources, data access)\n• [ ] Create new credentials\n• [ ] Update applications\n• [ ] Delete old credentials\n• [ ] Revoke temporary credentials (if role assumed)\nMedium-term (Days):\n• [ ] Review IAM policies (reduce permissions)\n• [ ] Enable MFA (not immediate priority but important)\n• [ ] Implement AWS Secrets Manager\n• [ ] Set up CloudWatch alarms for unusual activity\n• [ ] Review security groups, NACLs\n• [ ] Check for backdoors (IAM users, roles)\nLong-term (Weeks):\n• [ ] Implement IAM Identity Center\n• [ ] Enforce MFA organization-wide\n• [ ] Use IAM roles instead of access keys\n• [ ] Implement secrets rotation\n• [ ] Security training\n• [ ] Code repository scanning (git-secrets)\n• [ ] Implement preventive controls\nCloudTrail Investigation Queries:\nGuardDuty Findings to Check:\n• UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration\n• Persistence:IAMUser/UserPermissions\n• PrivilegeEscalation:IAMUser/AdministrativePermissions\n• Impact:IAMUser/MaliciousIPCaller\nWhy Other Options are Wrong:\n• A (Password): Access keys and passwords are separate\n• D (MFA): Important but not immediate priority\n• F (PHD): Doesn't relate to credential exposure\nPrevention Strategies:\n1. Never commit credentials to version control\n2. Use IAM roles for applications\n3. Implement AWS Secrets Manager or Parameter Store\n4. Use git-secrets or git-hound to scan repositories\n5. Enable AWS GuardDuty for detection\n6. Rotate credentials regularly\n7. Use short-lived credentials (STS)\n8. Implement IAM Identity Center for users",
+  "explanation": "Immediate Response Steps:\n1. Deactivate/Delete Exposed Credentials (B):\n• FIRST: Deactivate keys immediately\n• SECOND: Review activity\n• THIRD: Delete keys after creating new ones\n2. Review CloudTrail Logs (C):\n• Check for unauthorized API calls\n• Identify scope of compromise\n• Document affected resources\n3. Create New Credentials Before Deleting (E):\n• Ensure application continuity\n• Update applications with new keys\n• Then delete compromised keys\nComplete Incident Response Checklist:\nImmediate (Minutes):\n• [ ] Deactivate exposed credentials\n• [ ] Alert security team\n• [ ] Check GuardDuty for findings\nShort-term (Hours):\n• [ ] Review CloudTrail logs (7-90 days)\n• [ ] Identify unauthorized actions\n• [ ] Assess damage (new resources, data access)\n• [ ] Create new credentials\n• [ ] Update applications\n• [ ] Delete old credentials\n• [ ] Revoke temporary credentials (if role assumed)\nMedium-term (Days):\n• [ ] Review IAM policies (reduce permissions)\n• [ ] Enable MFA (not immediate priority but important)\n• [ ] Implement AWS Secrets Manager\n• [ ] Set up CloudWatch alarms for unusual activity\n• [ ] Review security groups, NACLs\n• [ ] Check for backdoors (IAM users, roles)\nLong-term (Weeks):\n• [ ] Implement IAM Identity Center\n• [ ] Enforce MFA organization-wide\n• [ ] Use IAM roles instead of access keys\n• [ ] Implement secrets rotation\n• [ ] Security training\n• [ ] Code repository scanning (git-secrets)\n• [ ] Implement preventive controls\nCloudTrail Investigation Queries:\nGuardDuty Findings to Check:\n• UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS\n• Persistence:IAMUser/AnomalousBehavior\n• PrivilegeEscalation:IAMUser/AnomalousBehavior\n• UnauthorizedAccess:IAMUser/MaliciousIPCaller\nWhy Other Options are Wrong:\n• A (Password): Access keys and passwords are separate\n• D (MFA): Important but not immediate priority\n• F (AWS Health Dashboard): Doesn't relate to credential exposure\nPrevention Strategies:\n1. Never commit credentials to version control\n2. Use IAM roles for applications\n3. Implement AWS Secrets Manager or Parameter Store\n4. Use git-secrets or git-hound to scan repositories\n5. Enable AWS GuardDuty for detection\n6. Rotate credentials regularly\n7. Use short-lived credentials (STS)\n8. Implement IAM Identity Center for users",
   "module": "Security",
   "multi": true,
   "why": [
@@ -5854,14 +5871,14 @@ window.QUESTIONS = [
    "[ ] Implement preventive controls.",
    "CloudTrail Investigation Queries:.",
    "GuardDuty Findings to Check:.",
-   "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.",
-   "Persistence:IAMUser/UserPermissions.",
-   "PrivilegeEscalation:IAMUser/AdministrativePermissions.",
-   "Impact:IAMUser/MaliciousIPCaller.",
+   "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS.",
+   "Persistence:IAMUser/AnomalousBehavior.",
+   "PrivilegeEscalation:IAMUser/AnomalousBehavior.",
+   "UnauthorizedAccess:IAMUser/MaliciousIPCaller.",
    "Why Other Options are Wrong:.",
    "A (Password): Access keys and passwords are separate.",
    "D (MFA): Important but not immediate priority.",
-   "F (PHD): Doesn't relate to credential exposure.",
+   "F (AWS Health Dashboard): Doesn't relate to credential exposure.",
    "Prevention Strategies:.",
    "1.",
    "Never commit credentials to version control.",
@@ -5894,7 +5911,7 @@ window.QUESTIONS = [
   "answer": [
    "B"
   ],
-  "explanation": "• AWS Site-to-Site VPN uses IPsec to encrypt data in transit\n• Encryption is built-in and automatic\n• No additional configuration needed for encryption\nConnectivity Options Comparison:\n| Option | Encryption | Speed | Setup | Cost |\n|--------|-----------|-------|-------|------|\n| Site-to-Site VPN | Yes (IPsec) | Up to 1.25 Gbps per tunnel (5 Gbps with Large Bandwidth Tunnels on Transit Gateway/Cloud WAN) | Minutes | Low |\n| Direct Connect | No (but can add) | 1-400 Gbps | Weeks | High |\n| DX + VPN | Yes | 1-100 Gbps | Weeks | High |\n| Internet | HTTPS only | Variable | Immediate | Very low |\nSite-to-Site VPN Features:\n1. Encryption:\n• IPsec tunnel\n• AES-256-GCM or AES-128-GCM encryption\n• SHA-2 hashing\n• DH (Diffie-Hellman) groups\n2. Redundancy:\n• AWS provides 2 VPN tunnels per connection\n• Active/passive or active/active\n• Multi-AZ availability\n3. Dynamic Routing:\n• BGP support\n• Automatic failover\n• Route propagation\nVPN Configuration:\nDirect Connect Encryption:\nOption 1: DX + Public VIF + VPN:\n• VPN over Direct Connect\n• Encrypted but complex\nOption 2: DX + VPN (Separate):\n• Direct Connect for primary (unencrypted)\n• VPN for backup (encrypted)\nOption 3: MACsec (Direct Connect):\n• Layer 2 encryption\n• 10 Gbps, 100 Gbps and 400 Gbps dedicated connections only\n• Not available for all locations\nWhen to Choose:\nSite-to-Site VPN:\n• Need immediate encryption\n• Budget-conscious\n• Bandwidth < 1 Gbps adequate\n• Quick setup required\nDirect Connect:\n• Large data transfers\n• Consistent performance needed\n• Can add VPN for encryption\n• Long-term investment\nBest Practice - Hybrid:\n• Primary: Direct Connect (performance)\n• Backup: VPN (encrypted, failover)\n• Provides both performance and encryption",
+  "explanation": "• AWS Site-to-Site VPN uses IPsec to encrypt data in transit\n• Encryption is built-in and automatic\n• No additional configuration needed for encryption\nConnectivity Options Comparison:\n| Option | Encryption | Speed | Setup | Cost |\n|--------|-----------|-------|-------|------|\n| Site-to-Site VPN | Yes (IPsec) | Up to 1.25 Gbps per tunnel (5 Gbps with Large Bandwidth Tunnels on Transit Gateway/Cloud WAN) | Minutes | Low |\n| Direct Connect | No (but can add, e.g. MACsec or VPN) | 1-400 Gbps (dedicated) | Weeks | High |\n| DX + VPN | Yes | VPN tunnel limits apply (1.25 or 5 Gbps per tunnel) | Weeks | High |\n| Internet | HTTPS only | Variable | Immediate | Very low |\nSite-to-Site VPN Features:\n1. Encryption:\n• IPsec tunnel\n• AES-256-GCM or AES-128-GCM encryption\n• SHA-2 hashing\n• DH (Diffie-Hellman) groups\n2. Redundancy:\n• AWS provides 2 VPN tunnels per connection\n• Active/passive or active/active\n• Multi-AZ availability\n3. Dynamic Routing:\n• BGP support\n• Automatic failover\n• Route propagation\nVPN Configuration:\nDirect Connect Encryption:\nOption 1: DX + Public VIF + VPN:\n• VPN over Direct Connect\n• Encrypted but complex\nOption 2: DX + VPN (Separate):\n• Direct Connect for primary (unencrypted)\n• VPN for backup (encrypted)\nOption 3: MACsec (Direct Connect):\n• Layer 2 encryption\n• 10 Gbps, 100 Gbps and 400 Gbps dedicated connections only\n• Not available for all locations\nWhen to Choose:\nSite-to-Site VPN:\n• Need immediate encryption\n• Budget-conscious\n• Bandwidth < 1 Gbps adequate\n• Quick setup required\nDirect Connect:\n• Large data transfers\n• Consistent performance needed\n• Can add VPN for encryption\n• Long-term investment\nBest Practice - Hybrid:\n• Primary: Direct Connect (performance)\n• Backup: VPN (encrypted, failover)\n• Provides both performance and encryption",
   "module": "Security",
   "multi": false,
   "why": [
@@ -5904,8 +5921,8 @@ window.QUESTIONS = [
    "| Option | Encryption | Speed | Setup | Cost |.",
    "|--------|-----------|-------|-------|------|.",
    "| Site-to-Site VPN | Yes (IPsec) | Up to 1.25 Gbps per tunnel (5 Gbps with Large Bandwidth Tunnels on Transit Gateway/Cloud WAN) | Minutes | Low |.",
-   "| Direct Connect | No (but can add) | 1-400 Gbps | Weeks | High |.",
-   "| DX + VPN | Yes | 1-100 Gbps | Weeks | High |.",
+   "| Direct Connect | No (but can add, e.g. MACsec or VPN) | 1-400 Gbps (dedicated) | Weeks | High |.",
+   "| DX + VPN | Yes | VPN tunnel limits apply (1.25 or 5 Gbps per tunnel) | Weeks | High |.",
    "| Internet | HTTPS only | Variable | Immediate | Very low |.",
    "Site-to-Site VPN Features:.",
    "1.",
@@ -6019,7 +6036,7 @@ window.QUESTIONS = [
   "answer": [
    "B"
   ],
-  "explanation": "• GuardDuty uses ML to detect unusual API activity automatically\n• EventBridge routes findings to automated response\n• Lambda executes remediation actions\n• Fully automated threat detection and response\nAutomated Threat Response Architecture:\nGuardDuty Finding Example:\nEventBridge Rule (routes GuardDuty findings):\nLambda Response Function (Python example):\nCommon GuardDuty Finding Types:\n| Finding Type | Description | Response |\n|--------------|-------------|----------|\n| UnauthorizedAccess:IAMUser/MaliciousIPCaller | API calls from malicious IP | Disable credentials |\n| UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration | Credentials used outside AWS | Rotate credentials |\n| PrivilegeEscalation:IAMUser/AdministrativePermissions | User gained admin permissions | Revoke permissions |\n| Persistence:IAMUser/UserPermissions | User created new access keys | Review and delete |\n| Impact:IAMUser/AnomalousBehavior | Unusual API activity | Investigate |\nComplete Response Playbook:\nDetection (GuardDuty):\n• Continuous monitoring\n• ML-based anomaly detection\n• Threat intelligence feeds\nRouting (EventBridge):\n• Filter by severity\n• Route to appropriate response\nResponse (Lambda):\n• Disable credentials\n• Isolate resources\n• Create forensic snapshots\n• Alert security team\n• Create incident ticket\nInvestigation (Manual):\n• Review CloudTrail logs\n• Analyze scope of compromise\n• Identify affected resources\n• Root cause analysis\nRemediation (Manual/Automated):\n• Rotate credentials\n• Update IAM policies\n• Remove backdoors\n• Apply security patches\n• Update security groups\nPrevention (Long-term):\n• Implement MFA\n• Use IAM roles\n• Enforce least privilege\n• Regular access reviews\n• Security training\nWhy This Combination is Best:\n1. GuardDuty: Intelligent detection (no manual rules)\n2. EventBridge: Flexible routing\n3. Lambda: Automated response (immediate action)\n4. Scalable: No infrastructure\n5. Comprehensive: Covers all AWS API activity\nAlternative (Manual):\n• CloudTrail → CloudWatch Logs → Metric Filters → Alarms → SNS\n• Requires manual pattern definition\n• Less intelligent\n• Manual response",
+  "explanation": "• GuardDuty uses ML to detect unusual API activity automatically\n• EventBridge routes findings to automated response\n• Lambda executes remediation actions\n• Fully automated threat detection and response\nAutomated Threat Response Architecture:\nGuardDuty Finding Example:\nEventBridge Rule (routes GuardDuty findings):\nLambda Response Function (Python example):\nCommon GuardDuty Finding Types:\n| Finding Type | Description | Response |\n|--------------|-------------|----------|\n| UnauthorizedAccess:IAMUser/MaliciousIPCaller | API calls from malicious IP | Disable credentials |\n| UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS | EC2 instance credentials used outside AWS | Rotate credentials |\n| PrivilegeEscalation:IAMUser/AnomalousBehavior | Anomalous API calls that change IAM permissions | Revoke permissions |\n| Persistence:IAMUser/AnomalousBehavior | Anomalous create/modify calls (e.g. CreateAccessKey) | Review and delete |\n| Impact:IAMUser/AnomalousBehavior | Unusual API activity | Investigate |\nComplete Response Playbook:\nDetection (GuardDuty):\n• Continuous monitoring\n• ML-based anomaly detection\n• Threat intelligence feeds\nRouting (EventBridge):\n• Filter by severity\n• Route to appropriate response\nResponse (Lambda):\n• Disable credentials\n• Isolate resources\n• Create forensic snapshots\n• Alert security team\n• Create incident ticket\nInvestigation (Manual):\n• Review CloudTrail logs\n• Analyze scope of compromise\n• Identify affected resources\n• Root cause analysis\nRemediation (Manual/Automated):\n• Rotate credentials\n• Update IAM policies\n• Remove backdoors\n• Apply security patches\n• Update security groups\nPrevention (Long-term):\n• Implement MFA\n• Use IAM roles\n• Enforce least privilege\n• Regular access reviews\n• Security training\nWhy This Combination is Best:\n1. GuardDuty: Intelligent detection (no manual rules)\n2. EventBridge: Flexible routing\n3. Lambda: Automated response (immediate action)\n4. Scalable: No infrastructure\n5. Comprehensive: Covers all AWS API activity\nAlternative (Manual):\n• CloudTrail → CloudWatch Logs → Metric Filters → Alarms → SNS\n• Requires manual pattern definition\n• Less intelligent\n• Manual response",
   "module": "Security",
   "multi": false,
   "why": [
@@ -6035,9 +6052,9 @@ window.QUESTIONS = [
    "| Finding Type | Description | Response |.",
    "|--------------|-------------|----------|.",
    "| UnauthorizedAccess:IAMUser/MaliciousIPCaller | API calls from malicious IP | Disable credentials |.",
-   "| UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration | Credentials used outside AWS | Rotate credentials |.",
-   "| PrivilegeEscalation:IAMUser/AdministrativePermissions | User gained admin permissions | Revoke permissions |.",
-   "| Persistence:IAMUser/UserPermissions | User created new access keys | Review and delete |.",
+   "| UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS | EC2 instance credentials used outside AWS | Rotate credentials |.",
+   "| PrivilegeEscalation:IAMUser/AnomalousBehavior | Anomalous API calls that change IAM permissions | Revoke permissions |.",
+   "| Persistence:IAMUser/AnomalousBehavior | Anomalous create/modify calls (e.g. CreateAccessKey) | Review and delete |.",
    "| Impact:IAMUser/AnomalousBehavior | Unusual API activity | Investigate |.",
    "Complete Response Playbook:.",
    "Detection (GuardDuty):.",
@@ -6364,7 +6381,7 @@ window.QUESTIONS = [
   "answer": [
    "C"
   ],
-  "explanation": "• Amazon Kinesis Data Streams designed for real-time streaming data\n• Handles massive data ingestion from thousands of producers\n• Multiple consumers can read same data stream\n• Data retention (24 hours to 365 days)\n• Ordered records per shard\nKinesis Data Streams Architecture:\nKinesis Key Concepts:\n1. Shards:\n• Throughput unit\n• 1 MB/s write, 2 MB/s read per shard\n• 1,000 records/s write per shard\n• Ordered within shard\n2. Records:\n• Partition key (determines shard)\n• Sequence number (order within shard)\n• Data blob (1 MiB by default, configurable up to 10 MiB per stream)\n3. Consumers:\n• Multiple consumers can read same stream\n• Enhanced fan-out (dedicated 2 MB/s per consumer)\n• Shared throughput mode (2 MB/s total)\nKinesis Features:\n| Feature | Description |\n|---------|-------------|\n| Retention | 24 hours default, up to 365 days |\n| Ordering | Per partition key/shard |\n| Replay | Can reprocess data |\n| Scaling | Add/remove shards |\n| Encryption | At rest (KMS), in transit (HTTPS) |\nCapacity Planning:\nKinesis Producer (Python):\nKinesis Consumer (Lambda):\nKinesis Family:\n| Service | Use Case |\n|---------|----------|\n| Data Streams | Custom real-time processing |\n| Data Firehose | Load to S3, Redshift, ES (easier) |\n| Data Analytics (SQL version discontinued; now Managed Service for Apache Flink) | Analytics on streaming data |\n| Video Streams | Video ingestion and processing |\nKinesis vs SQS:\n| Feature | Kinesis | SQS |\n|---------|---------|-----|\n| Ordering | Per shard | FIFO queue only |\n| Multiple Consumers | Yes | No (fanout via SNS) |\n| Retention | Up to 365 days | Up to 14 days |\n| Replay | Yes | No |\n| Use Case | Streaming, analytics | Decoupling, buffering |\nWhen to Use Kinesis:\n• Real-time analytics\n• Log and event data collection\n• IoT data ingestion\n• Multiple consumers need same data\n• Need to replay data\n• Streaming ETL",
+  "explanation": "• Amazon Kinesis Data Streams designed for real-time streaming data\n• Handles massive data ingestion from thousands of producers\n• Multiple consumers can read same data stream\n• Data retention (24 hours to 365 days)\n• Ordered records per shard\nKinesis Data Streams Architecture:\nKinesis Key Concepts:\n1. Shards:\n• Throughput unit\n• 1 MB/s write, 2 MB/s read per shard\n• 1,000 records/s write per shard\n• Ordered within shard\n2. Records:\n• Partition key (determines shard)\n• Sequence number (order within shard)\n• Data blob (1 MiB by default, configurable up to 10 MiB per stream)\n3. Consumers:\n• Multiple consumers can read same stream\n• Enhanced fan-out (dedicated 2 MB/s per consumer)\n• Shared throughput mode (2 MB/s total)\nKinesis Features:\n| Feature | Description |\n|---------|-------------|\n| Retention | 24 hours default, up to 365 days |\n| Ordering | Per partition key/shard |\n| Replay | Can reprocess data |\n| Scaling | Add/remove shards |\n| Encryption | At rest (KMS), in transit (HTTPS) |\nCapacity Planning:\nKinesis Producer (Python):\nKinesis Consumer (Lambda):\nKinesis Family:\n| Service | Use Case |\n|---------|----------|\n| Data Streams | Custom real-time processing |\n| Data Firehose | Load to S3, Redshift, OpenSearch (easier) |\n| Data Analytics (SQL version discontinued; now Managed Service for Apache Flink) | Analytics on streaming data |\n| Video Streams | Video ingestion and processing |\nKinesis vs SQS:\n| Feature | Kinesis | SQS |\n|---------|---------|-----|\n| Ordering | Per shard | FIFO queue only |\n| Multiple Consumers | Yes | No (fanout via SNS) |\n| Retention | Up to 365 days | Up to 14 days |\n| Replay | Yes | No |\n| Use Case | Streaming, analytics | Decoupling, buffering |\nWhen to Use Kinesis:\n• Real-time analytics\n• Log and event data collection\n• IoT data ingestion\n• Multiple consumers need same data\n• Need to replay data\n• Streaming ETL",
   "module": "Application Integration",
   "multi": false,
   "why": [
@@ -6405,7 +6422,7 @@ window.QUESTIONS = [
    "| Service | Use Case |.",
    "|---------|----------|.",
    "| Data Streams | Custom real-time processing |.",
-   "| Data Firehose | Load to S3, Redshift, ES (easier) |.",
+   "| Data Firehose | Load to S3, Redshift, OpenSearch (easier) |.",
    "| Data Analytics (SQL version discontinued.",
    "Now Managed Service for Apache Flink) | Analytics on streaming data |.",
    "| Video Streams | Video ingestion and processing |.",
@@ -6583,24 +6600,24 @@ window.QUESTIONS = [
  },
  {
   "id": "08-6",
-  "q": "An application needs to load streaming data into S3, Redshift, and OpenSearch with minimal code. Which service is MOST appropriate?",
+  "q": "An application needs to load streaming data into S3, Redshift, and Amazon OpenSearch Service with minimal code. Which service is MOST appropriate?",
   "options": {
    "A": "Amazon Kinesis Data Streams with custom consumers",
-   "B": "Amazon Kinesis Data Firehose",
+   "B": "Amazon Data Firehose (formerly Kinesis Data Firehose)",
    "C": "AWS Lambda triggered by Kinesis",
    "D": "Amazon SQS with Lambda consumers"
   },
   "answer": [
    "B"
   ],
-  "explanation": "• Amazon Kinesis Data Firehose is fully managed service for loading streaming data\n• No code required (vs Data Streams which needs custom consumers)\n• Automatic scaling\n• Built-in data transformation (Lambda)\n• Direct delivery to S3, Redshift, OpenSearch, HTTP endpoints\nKinesis Data Firehose Architecture:\nFirehose Features:\n1. Automatic Scaling:\n• No capacity planning\n• Scales to gigabytes per second\n• Pay for data volume\n2. Buffering:\n• Buffer by size (1-128 MB)\n• Buffer by time (0-900 seconds; 0 = zero buffering)\n• Delivers when either threshold met\n3. Data Transformation:\n• Lambda function processes each record\n• Format conversion (JSON to Parquet/ORC)\n• Compression (GZIP, ZIP, Snappy)\n4. Backup:\n• Backup source data to S3\n• Failed records to separate S3 prefix\nFirehose Delivery Configuration:\nData Transformation Example (Lambda):\nDelivery Destinations:\n1. Amazon S3:\n• Object storage\n• Data lake\n• Archive\n• Partitioning by time\n2. Amazon Redshift:\n• Data warehouse\n• Analytics\n• Data via S3 COPY command\n3. Amazon OpenSearch Service:\n• Search and analytics\n• Log analysis\n• Real-time dashboards\n4. Splunk:\n• Security monitoring\n• Operational intelligence\n5. HTTP Endpoints:\n• Custom destinations\n• Third-party services\nFirehose vs Data Streams:\n| Feature | Data Firehose | Data Streams |\n|---------|---------------|--------------|\n| Management | Fully managed | Manage shards |\n| Destinations | Built-in (S3, Redshift, ES) | Custom code |\n| Scaling | Automatic | Manual shard management |\n| Retention | No retention | 24h to 365 days |\n| Consumers | One (delivery) | Multiple possible |\n| Use Case | Load to destinations | Custom processing |\nCost Comparison:\nWhen to Use Firehose:\n• Load data to S3, Redshift, ES, Splunk\n• Don't need multiple consumers\n• Want fully managed solution\n• Near real-time (seconds with zero buffering, up to 900 seconds with buffering)\n• Simple transformations\nWhen to Use Data Streams:\n• Need real-time processing (< 1 second)\n• Multiple consumers\n• Custom processing logic\n• Need to replay data\n• Order matters within shard\nReal-World Examples:\n1. Clickstream Analytics:\n2. Log Aggregation:\n3. Data Lake:\nBest Practices:\n1. Use buffering to optimize cost (batch writes)\n2. Enable S3 backup for source records\n3. Use compression (GZIP) to reduce storage costs\n4. Convert to columnar formats (Parquet/ORC) for analytics\n5. Partition S3 data by time for better query performance\n6. Monitor delivery to CloudWatch",
+  "explanation": "• Amazon Data Firehose (formerly Kinesis Data Firehose) is a fully managed service for loading streaming data\n• No code required (vs Data Streams which needs custom consumers)\n• Automatic scaling\n• Built-in data transformation (Lambda)\n• Direct delivery to S3, Redshift, Amazon OpenSearch Service, HTTP endpoints\nKinesis Data Firehose Architecture:\nFirehose Features:\n1. Automatic Scaling:\n• No capacity planning\n• Scales to gigabytes per second\n• Pay for data volume\n2. Buffering:\n• Buffer by size (1-128 MB)\n• Buffer by time (0-900 seconds; 0 = zero buffering)\n• Delivers when either threshold met\n3. Data Transformation:\n• Lambda function processes each record\n• Format conversion (JSON to Parquet/ORC)\n• Compression (GZIP, ZIP, Snappy)\n4. Backup:\n• Backup source data to S3\n• Failed records to separate S3 prefix\nFirehose Delivery Configuration:\nData Transformation Example (Lambda):\nDelivery Destinations:\n1. Amazon S3:\n• Object storage\n• Data lake\n• Archive\n• Partitioning by time\n2. Amazon Redshift:\n• Data warehouse\n• Analytics\n• Data via S3 COPY command\n3. Amazon OpenSearch Service:\n• Search and analytics\n• Log analysis\n• Real-time dashboards\n4. Splunk:\n• Security monitoring\n• Operational intelligence\n5. HTTP Endpoints:\n• Custom destinations\n• Third-party services\nFirehose vs Data Streams:\n| Feature | Data Firehose | Data Streams |\n|---------|---------------|--------------|\n| Management | Fully managed | Manage shards |\n| Destinations | Built-in (S3, Redshift, OpenSearch) | Custom code |\n| Scaling | Automatic | Manual shard management |\n| Retention | No retention | 24h to 365 days |\n| Consumers | One (delivery) | Multiple possible |\n| Use Case | Load to destinations | Custom processing |\nCost Comparison:\nWhen to Use Firehose:\n• Load data to S3, Redshift, OpenSearch, Splunk\n• Don't need multiple consumers\n• Want fully managed solution\n• Near real-time (seconds with zero buffering, up to 900 seconds with buffering)\n• Simple transformations\nWhen to Use Data Streams:\n• Need real-time processing (< 1 second)\n• Multiple consumers\n• Custom processing logic\n• Need to replay data\n• Order matters within shard\nReal-World Examples:\n1. Clickstream Analytics:\n2. Log Aggregation:\n3. Data Lake:\nBest Practices:\n1. Use buffering to optimize cost (batch writes)\n2. Enable S3 backup for source records\n3. Use compression (GZIP) to reduce storage costs\n4. Convert to columnar formats (Parquet/ORC) for analytics\n5. Partition S3 data by time for better query performance\n6. Monitor delivery to CloudWatch",
   "module": "Application Integration",
   "multi": false,
   "why": [
    "No code required (vs Data Streams which needs custom consumers)",
    "Automatic scaling.",
    "Built-in data transformation (Lambda)",
-   "Direct delivery to S3, Redshift, OpenSearch, HTTP endpoints.",
+   "Direct delivery to S3, Redshift, Amazon OpenSearch Service, HTTP endpoints.",
    "Kinesis Data Firehose Architecture:.",
    "Firehose Features:.",
    "1.",
@@ -6654,14 +6671,14 @@ window.QUESTIONS = [
    "| Feature | Data Firehose | Data Streams |.",
    "|---------|---------------|--------------|.",
    "| Management | Fully managed | Manage shards |.",
-   "| Destinations | Built-in (S3, Redshift, ES) | Custom code |.",
+   "| Destinations | Built-in (S3, Redshift, OpenSearch) | Custom code |.",
    "| Scaling | Automatic | Manual shard management |.",
    "| Retention | No retention | 24h to 365 days |.",
    "| Consumers | One (delivery) | Multiple possible |.",
    "| Use Case | Load to destinations | Custom processing |.",
    "Cost Comparison:.",
    "When to Use Firehose:.",
-   "Load data to S3, Redshift, ES, Splunk.",
+   "Load data to S3, Redshift, OpenSearch, Splunk.",
    "Don't need multiple consumers.",
    "Want fully managed solution.",
    "Near real-time (seconds with zero buffering, up to 900 seconds with buffering)",
@@ -6707,12 +6724,12 @@ window.QUESTIONS = [
   "answer": [
    "C"
   ],
-  "explanation": "• Amazon EventBridge is serverless event bus for application and AWS service events\n• Content-based routing using event patterns\n• 100+ AWS service integrations as event sources\n• 20+ AWS services as targets\nEventBridge Architecture:\nEventBridge Components:\n1. Events:\n2. Event Rules (pattern matching):\n3. Event Buses:\n• Default: AWS service events\n• Custom: Application events\n• Partner: SaaS provider events\n4. Targets:\n• Multiple targets per rule (up to 5)\n• Input transformation\n• Retry policies\nReal-World Examples:",
+  "explanation": "• Amazon EventBridge is serverless event bus for application and AWS service events\n• Content-based routing using event patterns\n• 90+ AWS services as event sources\n• 20+ AWS services as targets\nEventBridge Architecture:\nEventBridge Components:\n1. Events:\n2. Event Rules (pattern matching):\n3. Event Buses:\n• Default: AWS service events\n• Custom: Application events\n• Partner: SaaS provider events\n4. Targets:\n• Multiple targets per rule (up to 5)\n• Input transformation\n• Retry policies\nReal-World Examples:",
   "module": "Application Integration",
   "multi": false,
   "why": [
    "Content-based routing using event patterns.",
-   "100+ AWS service integrations as event sources.",
+   "90+ AWS services as event sources.",
    "20+ AWS services as targets.",
    "EventBridge Architecture:.",
    "EventBridge Components:.",
@@ -6746,7 +6763,7 @@ window.QUESTIONS = [
   "answer": [
    "C"
   ],
-  "explanation": "• Amazon MQ is managed message broker for Apache ActiveMQ and RabbitMQ\n• JMS, AMQP, MQTT, OpenWire, STOMP protocols\n• Minimal code changes for lift-and-shift\n• Compatible with existing messaging APIs\nAmazon MQ vs SQS/SNS:\n| Feature | Amazon MQ | SQS/SNS |\n|---------|-----------|---------|\n| Protocols | JMS, AMQP, MQTT, STOMP | AWS API only |\n| Migration | Minimal code changes | Requires code changes |\n| Use Case | Legacy app migration | Cloud-native apps |\n| Scaling | Limited | Highly scalable |\n| Management | Managed broker | Fully serverless |\n| Cost | Instance-based | Pay per use |\nAmazon MQ Deployment:\nAmazon MQ Features:\n1. Broker Engines:\n• ActiveMQ: JMS, OpenWire, STOMP, MQTT, WSS\n• RabbitMQ: AMQP 0-9-1, MQTT, STOMP\n2. High Availability:\n• Active/Standby deployment (Multi-AZ)\n• Automatic failover\n• Durable message storage\n3. Network Connectivity:\n• VPC deployment\n• Private connectivity\n• Security groups\n4. Authentication:\n• Simple authentication\n• LDAP integration\nMigration Strategy:\nBefore (On-Premises):\nAfter (Amazon MQ) - Minimal changes:\nWhen to Use Amazon MQ:\n• Migrating from on-premises message brokers\n• Existing applications using JMS, AMQP\n• Need protocol compatibility\n• Complex message routing\n• Message selectors and filters\nWhen to Use SQS/SNS:\n• Cloud-native applications\n• Need massive scale\n• Serverless architecture\n• Cost optimization\n• Can rewrite code\nAmazon MQ Configuration:\nCost Comparison:\nAmazon MQ:\n• Instance costs (hourly)\n• Storage costs (EBS/EFS)\n• Data transfer\nSQS/SNS:\n• Per request\n• No instance costs\n• Generally cheaper at scale\nBest Practices:\n1. Use Multi-AZ for production\n2. Configure automatic minor version upgrades\n3. Enable CloudWatch logging\n4. Use VPC endpoints for secure access\n5. Implement message selectors for filtering\n6. Monitor broker metrics",
+  "explanation": "• Amazon MQ is managed message broker for Apache ActiveMQ and RabbitMQ\n• JMS, AMQP, MQTT, OpenWire, STOMP protocols\n• Minimal code changes for lift-and-shift\n• Compatible with existing messaging APIs\nAmazon MQ vs SQS/SNS:\n| Feature | Amazon MQ | SQS/SNS |\n|---------|-----------|---------|\n| Protocols | JMS, AMQP, MQTT, STOMP | AWS API only |\n| Migration | Minimal code changes | Requires code changes |\n| Use Case | Legacy app migration | Cloud-native apps |\n| Scaling | Limited | Highly scalable |\n| Management | Managed broker | Fully serverless |\n| Cost | Instance-based | Pay per use |\nAmazon MQ Deployment:\nAmazon MQ Features:\n1. Broker Engines:\n• ActiveMQ: JMS, OpenWire, AMQP, STOMP, MQTT, WSS\n• RabbitMQ: AMQP 0-9-1, AMQP 1.0, JMS (via the RabbitMQ JMS client)\n2. High Availability:\n• Active/Standby deployment (Multi-AZ)\n• Automatic failover\n• Durable message storage\n3. Network Connectivity:\n• VPC deployment\n• Private connectivity\n• Security groups\n4. Authentication:\n• Simple authentication\n• LDAP integration\nMigration Strategy:\nBefore (On-Premises):\nAfter (Amazon MQ) - Minimal changes:\nWhen to Use Amazon MQ:\n• Migrating from on-premises message brokers\n• Existing applications using JMS, AMQP\n• Need protocol compatibility\n• Complex message routing\n• Message selectors and filters\nWhen to Use SQS/SNS:\n• Cloud-native applications\n• Need massive scale\n• Serverless architecture\n• Cost optimization\n• Can rewrite code\nAmazon MQ Configuration:\nCost Comparison:\nAmazon MQ:\n• Instance costs (hourly)\n• Storage costs (EBS/EFS)\n• Data transfer\nSQS/SNS:\n• Per request\n• No instance costs\n• Generally cheaper at scale\nBest Practices:\n1. Use Multi-AZ for production\n2. Configure automatic minor version upgrades\n3. Enable CloudWatch logging\n4. Use VPC endpoints for secure access\n5. Implement message selectors for filtering\n6. Monitor broker metrics",
   "module": "Application Integration",
   "multi": false,
   "why": [
@@ -6767,8 +6784,8 @@ window.QUESTIONS = [
    "Amazon MQ Features:.",
    "1.",
    "Broker Engines:.",
-   "ActiveMQ: JMS, OpenWire, STOMP, MQTT, WSS.",
-   "RabbitMQ: AMQP 0-9-1, MQTT, STOMP.",
+   "ActiveMQ: JMS, OpenWire, AMQP, STOMP, MQTT, WSS.",
+   "RabbitMQ: AMQP 0-9-1, AMQP 1.0, JMS (via the RabbitMQ JMS client)",
    "2.",
    "High Availability:.",
    "Active/Standby deployment (Multi-AZ)",
@@ -6989,7 +7006,7 @@ window.QUESTIONS = [
   "options": {
    "A": "Amazon AppFlow",
    "B": "AWS Glue",
-   "C": "Amazon Kinesis Data Firehose",
+   "C": "Amazon Data Firehose",
    "D": "AWS DataSync"
   },
   "answer": [
@@ -7437,7 +7454,7 @@ window.QUESTIONS = [
    "A": "Keep logs in CloudWatch Logs with 10-year retention",
    "B": "Export logs to S3, then transition to S3 Glacier Deep Archive",
    "C": "Export logs to S3, then use S3 Intelligent-Tiering",
-   "D": "Stream logs to Kinesis Data Firehose and store in Redshift"
+   "D": "Stream logs to Amazon Data Firehose and store in Redshift"
   },
   "answer": [
    "B"
@@ -7480,7 +7497,7 @@ window.QUESTIONS = [
  },
  {
   "id": "09-12",
-  "q": "A company wants to automatically remediate non-compliant resources. For example, when an S3 bucket is created without encryption, it should be automatically encrypted. Which solution accomplishes this?",
+  "q": "A company wants to automatically remediate non-compliant resources. For example, when an S3 bucket is found to allow public read access, the public access should be removed automatically. Which solution accomplishes this?",
   "options": {
    "A": "AWS Config Rules with automatic remediation using SSM Automation Documents",
    "B": "CloudWatch Events with Lambda functions",
@@ -7490,12 +7507,12 @@ window.QUESTIONS = [
   "answer": [
    "A"
   ],
-  "explanation": "• Config Rules evaluate compliance\n• Automatic remediation uses SSM Automation Documents\n• Can trigger remediation when resources become non-compliant\n• CloudWatch Events could work but Config is purpose-built for compliance\n• CloudTrail only tracks changes, doesn't remediate\n• State Manager maintains EC2 configuration, not S3",
+  "explanation": "• Config Rules evaluate compliance\n• Automatic remediation uses SSM Automation Documents (for example, the `s3-bucket-public-read-prohibited` rule with the `AWS-DisableS3BucketPublicReadWrite` runbook)\n• Can trigger remediation when resources become non-compliant\n• CloudWatch Events could work but Config is purpose-built for compliance\n• CloudTrail only tracks changes, doesn't remediate\n• State Manager maintains EC2 configuration, not S3",
   "module": "Monitoring",
   "multi": false,
   "why": [
    "Config Rules evaluate compliance.",
-   "Automatic remediation uses SSM Automation Documents.",
+   "Automatic remediation uses SSM Automation Documents (for example, the `s3-bucket-public-read-prohibited` rule with the `AWS-DisableS3BucketPublicReadWrite` runbook)",
    "Can trigger remediation when resources become non-compliant.",
    "CloudWatch Events could work but Config is purpose-built for compliance.",
    "CloudTrail only tracks changes, doesn't remediate.",
@@ -7614,13 +7631,13 @@ window.QUESTIONS = [
   "answer": [
    "B"
   ],
-  "explanation": "• CloudWatch Logs Subscriptions enable real-time processing\n• Can send to Kinesis Data Streams for real-time analytics\n• Also supports Kinesis Data Firehose and Lambda\n• S3 export is not real-time (batch process)\n• Logs Insights is for ad-hoc queries, not streaming",
+  "explanation": "• CloudWatch Logs Subscriptions enable real-time processing\n• Can send to Kinesis Data Streams for real-time analytics\n• Also supports Amazon Data Firehose, Lambda, and OpenSearch Service\n• S3 export is not real-time (batch process)\n• Logs Insights is for ad-hoc queries, not streaming",
   "module": "Monitoring",
   "multi": false,
   "why": [
    "CloudWatch Logs Subscriptions enable real-time processing.",
    "Can send to Kinesis Data Streams for real-time analytics.",
-   "Also supports Kinesis Data Firehose and Lambda.",
+   "Also supports Amazon Data Firehose, Lambda, and OpenSearch Service.",
    "S3 export is not real-time (batch process)",
    "Logs Insights is for ad-hoc queries, not streaming."
   ],
@@ -7790,14 +7807,14 @@ window.QUESTIONS = [
   "answer": [
    "C"
   ],
-  "explanation": "• This is a heterogeneous migration (different database engines)\n• SCT converts schemas, stored procedures, and functions\n• DMS migrates the actual data with minimal downtime\n• DMS alone doesn't convert schemas for heterogeneous migrations\n• SCT alone doesn't migrate data\n• DataSync is for file systems, not databases",
+  "explanation": "• This is a heterogeneous migration (different database engines)\n• SCT converts schemas, stored procedures, and functions\n• DMS migrates the actual data with minimal downtime\n• DMS data migration alone doesn't convert schemas for heterogeneous migrations (DMS Schema Conversion, built on the SCT engine, is the managed alternative to the SCT desktop tool)\n• SCT alone doesn't migrate data\n• DataSync is for file systems, not databases",
   "module": "Migration",
   "multi": false,
   "why": [
    "This is a heterogeneous migration (different database engines)",
    "SCT converts schemas, stored procedures, and functions.",
    "DMS migrates the actual data with minimal downtime.",
-   "DMS alone doesn't convert schemas for heterogeneous migrations.",
+   "DMS data migration alone doesn't convert schemas for heterogeneous migrations (DMS Schema Conversion, built on the SCT engine, is the managed alternative to the SCT desktop tool)",
    "SCT alone doesn't migrate data.",
    "DataSync is for file systems, not databases."
   ],
@@ -7882,7 +7899,7 @@ window.QUESTIONS = [
  },
  {
   "id": "10-7",
-  "q": "An organization wants to track the progress of migrating 200 applications across multiple AWS accounts and regions. Which service provides centralized visibility?",
+  "q": "An organization wants to track the progress of migrating 200 applications into multiple AWS Regions. Which service provides centralized visibility?",
   "options": {
    "A": "AWS CloudWatch",
    "B": "AWS Migration Hub",
@@ -7892,13 +7909,13 @@ window.QUESTIONS = [
   "answer": [
    "B"
   ],
-  "explanation": "• Migration Hub provides centralized tracking of migrations\n• Aggregates progress from multiple migration tools\n• Supports multi-account and multi-region tracking\n• Integrates with DMS, Application Migration Service, etc.\n• CloudWatch monitors resources, not migrations\n• Systems Manager manages infrastructure\n• Config tracks configuration compliance\n• Status (November 2026): Migration Hub has been closed to new customers since 7 Nov 2025; AWS Transform offers similar tracking",
+  "explanation": "• Migration Hub provides centralized tracking of migrations\n• Aggregates progress from multiple migration tools\n• Tracks migrations into any AWS Region from a single home Region\n• Integrates with DMS, Application Migration Service, etc.\n• CloudWatch monitors resources, not migrations\n• Systems Manager manages infrastructure\n• Config tracks configuration compliance\n• Status (November 2026): Migration Hub has been closed to new customers since 7 Nov 2025; AWS Transform offers similar tracking",
   "module": "Migration",
   "multi": false,
   "why": [
    "Migration Hub provides centralized tracking of migrations.",
    "Aggregates progress from multiple migration tools.",
-   "Supports multi-account and multi-region tracking.",
+   "Tracks migrations into any AWS Region from a single home Region.",
    "Integrates with DMS, Application Migration Service, etc.",
    "CloudWatch monitors resources, not migrations.",
    "Systems Manager manages infrastructure.",
@@ -8185,7 +8202,7 @@ window.QUESTIONS = [
  },
  {
   "id": "10-18",
-  "q": "A company is planning a large-scale migration to AWS and needs to assess their current environment, plan the migration, and track progress. Which AWS service provides this comprehensive approach?",
+  "q": "A company is planning a large-scale migration to AWS and needs to assess their current environment, plan the migration, and track progress. Which AWS service or services provide this comprehensive approach?",
   "options": {
    "A": "AWS Migration Hub",
    "B": "AWS Application Discovery Service",
@@ -8374,7 +8391,7 @@ window.QUESTIONS = [
   "answer": [
    "B"
   ],
-  "explanation": "• Partitioning allows queries to scan only relevant data\n• WHERE clause with partition keys limits scan to specific partitions\n• Dramatically reduces data scanned and costs\n• Example: WHERE year='2024' AND month='01'\n• S3 Select reduces transfer but doesn't work with Athena\n• Intelligent-Tiering is for storage costs\n• Workgroups organize queries but don't optimize scans",
+  "explanation": "• Partitioning allows queries to scan only relevant data\n• WHERE clause with partition keys limits scan to specific partitions\n• Dramatically reduces data scanned and costs\n• Example: WHERE year='2024' AND month='01'\n• S3 Select filters a single object, not a table of partitioned data, and is no longer available to new customers\n• Intelligent-Tiering is for storage costs\n• Workgroups organize queries but don't optimize scans",
   "module": "Analytics",
   "multi": false,
   "why": [
@@ -8382,7 +8399,7 @@ window.QUESTIONS = [
    "WHERE clause with partition keys limits scan to specific partitions.",
    "Dramatically reduces data scanned and costs.",
    "Example: WHERE year='2024' AND month='01'",
-   "S3 Select reduces transfer but doesn't work with Athena.",
+   "S3 Select filters a single object, not a table of partitioned data, and is no longer available to new customers.",
    "Intelligent-Tiering is for storage costs.",
    "Workgroups organize queries but don't optimize scans."
   ],
@@ -8478,12 +8495,13 @@ window.QUESTIONS = [
   "answer": [
    "B"
   ],
-  "explanation": "• EventBridge (formerly CloudWatch Events) can trigger on S3 events\n• S3 PutObject events can invoke Glue Crawler\n• Automated schema discovery when new data arrives\n• Manual running isn't automatic\n• Config tracks configuration, doesn't trigger workflows\n• Glue supports multiple trigger types",
+  "explanation": "• An EventBridge rule matching S3 PutObject events can target a Glue workflow whose EVENT trigger starts the crawler\n• (Turn on Amazon EventBridge notifications on the bucket to get Object Created events; matching the PutObject API call itself needs a CloudTrail trail with data events)\n• Automated schema discovery when new data arrives\n• Manual running isn't automatic\n• Config tracks configuration, doesn't trigger workflows\n• Glue supports multiple trigger types",
   "module": "Analytics",
   "multi": false,
   "why": [
-   "EventBridge (formerly CloudWatch Events) can trigger on S3 events.",
-   "S3 PutObject events can invoke Glue Crawler.",
+   "An EventBridge rule matching S3 PutObject events can target a Glue workflow whose EVENT trigger starts the crawler.",
+   "(Turn on Amazon EventBridge notifications on the bucket to get Object Created events.",
+   "Matching the PutObject API call itself needs a CloudTrail trail with data events)",
    "Automated schema discovery when new data arrives.",
    "Manual running isn't automatic.",
    "Config tracks configuration, doesn't trigger workflows.",
@@ -8598,7 +8616,7 @@ window.QUESTIONS = [
  },
  {
   "id": "11-14",
-  "q": "A company collects application logs in CloudWatch Logs and wants to analyze them using SQL queries. What is the MOST cost-effective solution?",
+  "q": "A company collects application logs in CloudWatch Logs. The logs must be kept for 7 years and are analyzed only occasionally using SQL queries. What is the MOST cost-effective solution?",
   "options": {
    "A": "Keep logs in CloudWatch and use Logs Insights",
    "B": "Export logs to S3 and query with Athena",
@@ -8608,7 +8626,7 @@ window.QUESTIONS = [
   "answer": [
    "B"
   ],
-  "explanation": "• CloudWatch Logs storage is expensive for long-term retention\n• Export to S3 significantly reduces storage costs\n• Athena queries S3 data with SQL ($5/TB scanned)\n• Most cost-effective for infrequent analysis\n• Logs Insights is good for recent logs\n• Kinesis adds streaming costs\n• Redshift requires cluster costs",
+  "explanation": "• CloudWatch Logs storage is expensive for long-term retention\n• Export to S3 significantly reduces storage costs\n• Athena queries S3 data with SQL ($5/TB scanned)\n• Most cost-effective for infrequent analysis\n• Logs Insights is good for recent logs, but long-term retention in CloudWatch Logs costs more than S3\n• Kinesis adds streaming costs\n• Redshift requires cluster costs",
   "module": "Analytics",
   "multi": false,
   "why": [
@@ -8616,7 +8634,7 @@ window.QUESTIONS = [
    "Export to S3 significantly reduces storage costs.",
    "Athena queries S3 data with SQL ($5/TB scanned)",
    "Most cost-effective for infrequent analysis.",
-   "Logs Insights is good for recent logs.",
+   "Logs Insights is good for recent logs, but long-term retention in CloudWatch Logs costs more than S3.",
    "Kinesis adds streaming costs.",
    "Redshift requires cluster costs."
   ],
@@ -9101,16 +9119,16 @@ window.QUESTIONS = [
   "answer": [
    "C"
   ],
-  "explanation": "• EventBridge is an event bus for routing events\n• Supports multiple sources including AWS services and custom apps\n• Content-based filtering and routing\n• Built-in integration with 90+ AWS services\n• SQS is for point-to-point messaging\n• SNS is for pub/sub but limited filtering\n• Step Functions is for workflow orchestration",
+  "explanation": "• EventBridge is an event bus for routing events\n• Supports multiple sources including AWS services and custom apps\n• Content-based filtering and routing\n• Ingests events from over 200 AWS services, plus SaaS partners\n• SQS is for point-to-point messaging\n• SNS is pub/sub with message filtering, but has no built-in event bus for AWS service and SaaS events\n• Step Functions is for workflow orchestration",
   "module": "Architecture Patterns",
   "multi": false,
   "why": [
    "EventBridge is an event bus for routing events.",
    "Supports multiple sources including AWS services and custom apps.",
    "Content-based filtering and routing.",
-   "Built-in integration with 90+ AWS services.",
+   "Ingests events from over 200 AWS services, plus SaaS partners.",
    "SQS is for point-to-point messaging.",
-   "SNS is for pub/sub but limited filtering.",
+   "SNS is pub/sub with message filtering, but has no built-in event bus for AWS service and SaaS events.",
    "Step Functions is for workflow orchestration."
   ],
   "others": []
@@ -9177,11 +9195,11 @@ window.QUESTIONS = [
   "answer": [
    "B"
   ],
-  "explanation": "• CloudFront is a CDN with 700+ edge locations globally\n• Caches content close to users worldwide\n• S3 origin for static content\n• Lowest latency for global distribution\n• EC2 requires management and doesn't cache at edge\n• CRR helps availability but doesn't reduce latency\n• ALB doesn't provide edge caching",
+  "explanation": "• CloudFront is a CDN with 750+ Points of Presence globally\n• Caches content close to users worldwide\n• S3 origin for static content\n• Lowest latency for global distribution\n• EC2 requires management and doesn't cache at edge\n• CRR helps availability but doesn't reduce latency\n• ALB doesn't provide edge caching",
   "module": "Architecture Patterns",
   "multi": false,
   "why": [
-   "CloudFront is a CDN with 700+ edge locations globally.",
+   "CloudFront is a CDN with 750+ Points of Presence globally.",
    "Caches content close to users worldwide.",
    "S3 origin for static content.",
    "Lowest latency for global distribution.",
@@ -9203,11 +9221,12 @@ window.QUESTIONS = [
   "answer": [
    "C"
   ],
-  "explanation": "• Presentation tier (web servers) needs internet access - public subnet\n• Application tier doesn't need direct internet access - private subnet\n• Database tier must be isolated - private subnet\n• Follows defense-in-depth security principle\n• Application tier accesses internet via NAT Gateway\n• Database has no internet access\n• Minimizes attack surface",
+  "explanation": "• Presentation tier is internet-facing - public subnet (best practice: only the ALB is public; web servers can sit in private subnets behind it)\n• Application tier doesn't need direct internet access - private subnet\n• Database tier must be isolated - private subnet\n• Follows defense-in-depth security principle\n• Application tier accesses internet via NAT Gateway\n• Database has no internet access\n• Minimizes attack surface",
   "module": "Architecture Patterns",
   "multi": false,
   "why": [
-   "Presentation tier (web servers) needs internet access - public subnet.",
+   "Presentation tier is internet-facing - public subnet (best practice: only the ALB is public.",
+   "Web servers can sit in private subnets behind it)",
    "Application tier doesn't need direct internet access - private subnet.",
    "Database tier must be isolated - private subnet.",
    "Follows defense-in-depth security principle.",
@@ -9361,7 +9380,7 @@ window.QUESTIONS = [
  },
  {
   "id": "12-16",
-  "q": "A company needs to ensure their web application can handle a sudden 10x traffic increase during product launches. Which architectural pattern should be implemented?",
+  "q": "A company needs to ensure their web application can handle sudden traffic spikes that occur at unpredictable times. Which architectural pattern should be implemented?",
   "options": {
    "A": "Static capacity with manual scaling",
    "B": "Auto Scaling with target tracking based on CPU utilization",
@@ -9371,14 +9390,14 @@ window.QUESTIONS = [
   "answer": [
    "D"
   ],
-  "explanation": "• Serverless scales automatically without pre-warming\n• Lambda scales to thousands of concurrent executions\n• DynamoDB on-demand scales with traffic\n• No capacity planning required\n• Option A doesn't scale\n• Option B has lag time for scaling\n• Option C requires predicting launch time\n• Serverless handles unpredictable spikes best",
+  "explanation": "• Serverless scales automatically with no capacity planning\n• Lambda adds up to 1,000 execution environments every 10 seconds per function (up to the account concurrency limit)\n• DynamoDB on-demand instantly handles up to double the previous peak; for larger planned jumps, pre-warm (warm throughput)\n• Option A doesn't scale\n• Option B has lag time for scaling\n• Option C requires knowing when spikes will happen\n• Serverless handles unpredictable spikes best",
   "module": "Architecture Patterns",
   "multi": false,
   "why": [
-   "Serverless scales automatically without pre-warming.",
-   "Lambda scales to thousands of concurrent executions.",
-   "DynamoDB on-demand scales with traffic.",
-   "No capacity planning required.",
+   "Serverless scales automatically with no capacity planning.",
+   "Lambda adds up to 1,000 execution environments every 10 seconds per function (up to the account concurrency limit)",
+   "DynamoDB on-demand instantly handles up to double the previous peak.",
+   "For larger planned jumps, pre-warm (warm throughput)",
    "Serverless handles unpredictable spikes best."
   ],
   "others": [
@@ -9398,7 +9417,7 @@ window.QUESTIONS = [
     "l": [
      "C"
     ],
-    "t": "Requires predicting launch time."
+    "t": "Requires knowing when spikes will happen."
    }
   ]
  },
@@ -9667,14 +9686,15 @@ window.QUESTIONS = [
   "answer": [
    "D"
   ],
-  "explanation": "• Cost Explorer provides right-sizing recommendations\n• Trusted Advisor also provides underutilized instance recommendations\n• Both analyze CloudWatch metrics (CPU, memory, network)\n• Both suggest smaller instance types and estimate savings\n• Budgets sets spending limits but doesn't analyze utilization\n• Using both tools provides comprehensive insights",
+  "explanation": "• Cost Explorer provides right-sizing recommendations\n• Trusted Advisor also provides underutilized instance recommendations\n• Cost Explorer right-sizing analyzes CloudWatch metrics (memory only if the CloudWatch agent publishes it)\n• Trusted Advisor's low-utilization check flags instances with 10% or less daily CPU and 5 MB or less network I/O on at least 4 of the last 14 days\n• AWS Compute Optimizer is the purpose-built right-sizing service (not listed)\n• Budgets sets spending limits but doesn't analyze utilization\n• Using both tools provides comprehensive insights",
   "module": "Cost Optimization",
   "multi": false,
   "why": [
    "Cost Explorer provides right-sizing recommendations.",
    "Trusted Advisor also provides underutilized instance recommendations.",
-   "Both analyze CloudWatch metrics (CPU, memory, network)",
-   "Both suggest smaller instance types and estimate savings.",
+   "Cost Explorer right-sizing analyzes CloudWatch metrics (memory only if the CloudWatch agent publishes it)",
+   "Trusted Advisor's low-utilization check flags instances with 10% or less daily CPU and 5 MB or less network I/O on at least 4 of the last 14 days.",
+   "AWS Compute Optimizer is the purpose-built right-sizing service (not listed)",
    "Budgets sets spending limits but doesn't analyze utilization.",
    "Using both tools provides comprehensive insights."
   ],
@@ -9743,13 +9763,13 @@ window.QUESTIONS = [
   "answer": [
    "B"
   ],
-  "explanation": "• S3 Intelligent-Tiering automatically moves objects between access tiers\n• Optimizes costs without manual intervention\n• Monitoring fee: $0.0025/1000 objects\n• No retrieval fees for Frequent/Infrequent tiers\n• S3 Standard wastes money on infrequently accessed data\n• Manual management is operationally intensive\n• Glacier has retrieval delays for frequent access",
+  "explanation": "• S3 Intelligent-Tiering automatically moves objects between access tiers\n• Optimizes costs without manual intervention\n• Monitoring fee: $0.0025/1000 objects\n• No retrieval fees in any Intelligent-Tiering access tier\n• S3 Standard wastes money on infrequently accessed data\n• Manual management is operationally intensive\n• Glacier has retrieval delays for frequent access",
   "module": "Cost Optimization",
   "multi": false,
   "why": [
    "Optimizes costs without manual intervention.",
    "Monitoring fee: $0.0025/1000 objects.",
-   "No retrieval fees for Frequent/Infrequent tiers.",
+   "No retrieval fees in any Intelligent-Tiering access tier.",
    "S3 Standard wastes money on infrequently accessed data.",
    "Manual management is operationally intensive.",
    "Glacier has retrieval delays for frequent access."
@@ -9768,7 +9788,7 @@ window.QUESTIONS = [
   "answer": [
    "B"
   ],
-  "explanation": "• Cost Explorer provides cost forecasting up to 18 months\n• Based on historical usage patterns\n• Interactive graphs showing predictions\n• 80% confidence interval\n• Budgets sets alerts but doesn't forecast\n• Trusted Advisor provides recommendations\n• Cost and Usage Report is for detailed analysis",
+  "explanation": "• Cost Explorer provides cost forecasting up to 18 months\n• Based on historical usage patterns\n• Interactive graphs showing predictions\n• 80% confidence interval\n• Budgets can alert on forecasted spend against a budget, but it does not produce a cost forecast you can explore\n• Trusted Advisor provides recommendations\n• Cost and Usage Report is for detailed analysis",
   "module": "Cost Optimization",
   "multi": false,
   "why": [
@@ -9776,7 +9796,7 @@ window.QUESTIONS = [
    "Based on historical usage patterns.",
    "Interactive graphs showing predictions.",
    "80% confidence interval.",
-   "Budgets sets alerts but doesn't forecast.",
+   "Budgets can alert on forecasted spend against a budget, but it does not produce a cost forecast you can explore.",
    "Trusted Advisor provides recommendations.",
    "Cost and Usage Report is for detailed analysis."
   ],
@@ -9871,13 +9891,13 @@ window.QUESTIONS = [
   "answer": [
    "B"
   ],
-  "explanation": "• Lambda charges based on GB-seconds (memory × duration)\n• Allocating 3008 MB when only 512 MB is used wastes money\n• Reducing to 512 MB reduces costs ~6x\n• Right-sizing memory is critical for Lambda cost optimization\n• Increasing memory increases costs\n• EC2 adds operational overhead\n• Current configuration is wasteful\nCalculation: 3008 MB vs 512 MB = 5.86x cost reduction",
+  "explanation": "• Lambda charges based on GB-seconds (memory × duration)\n• Allocating 3008 MB when only 512 MB is used wastes money\n• Reducing to 512 MB reduces cost per invocation ~6x if duration stays the same (CPU scales with memory, so test the new setting)\n• Right-sizing memory is critical for Lambda cost optimization\n• Increasing memory increases costs\n• EC2 adds operational overhead\n• Current configuration is wasteful\nCalculation: 3008 MB vs 512 MB = 5.86x cost reduction",
   "module": "Cost Optimization",
   "multi": false,
   "why": [
    "Lambda charges based on GB-seconds (memory × duration)",
    "Allocating 3008 MB when only 512 MB is used wastes money.",
-   "Reducing to 512 MB reduces costs ~6x.",
+   "Reducing to 512 MB reduces cost per invocation ~6x if duration stays the same (CPU scales with memory, so test the new setting)",
    "Right-sizing memory is critical for Lambda cost optimization.",
    "Increasing memory increases costs.",
    "EC2 adds operational overhead.",
@@ -9950,7 +9970,7 @@ window.QUESTIONS = [
   "answer": [
    "B"
   ],
-  "explanation": "• AWS Budgets creates custom cost and usage budgets\n• Set thresholds (80%, 100%) for alerts\n• Sends SNS notifications when thresholds are exceeded\n• Can set monthly, quarterly, or annual budgets\n• Cost Explorer analyzes costs but doesn't alert\n• CloudWatch monitors resources, not costs\n• Trusted Advisor provides recommendations",
+  "explanation": "• AWS Budgets creates custom cost and usage budgets\n• Set thresholds (80%, 100%) for alerts\n• Sends SNS notifications when thresholds are exceeded\n• Can set monthly, quarterly, or annual budgets\n• Cost Explorer analyzes costs but doesn't alert\n• CloudWatch billing alarms can watch total estimated charges, but Budgets is purpose-built for percentage thresholds, forecasted alerts and filters\n• Trusted Advisor provides recommendations",
   "module": "Cost Optimization",
   "multi": false,
   "why": [
@@ -9958,7 +9978,7 @@ window.QUESTIONS = [
    "Sends SNS notifications when thresholds are exceeded.",
    "Can set monthly, quarterly, or annual budgets.",
    "Cost Explorer analyzes costs but doesn't alert.",
-   "CloudWatch monitors resources, not costs.",
+   "CloudWatch billing alarms can watch total estimated charges, but Budgets is purpose-built for percentage thresholds, forecasted alerts and filters.",
    "Trusted Advisor provides recommendations."
   ],
   "others": []
@@ -9975,14 +9995,14 @@ window.QUESTIONS = [
   "answer": [
    "B"
   ],
-  "explanation": "• Convertible RIs can change instance family, OS, and tenancy\n• Provides flexibility for changing requirements\n• Standard RIs cannot change instance family\n• Standard RIs can only change instance size within same family\n• Trade-off: Convertible RIs have lower discount (66% vs 72%)",
+  "explanation": "• Convertible RIs can be exchanged for a different instance family, OS, and tenancy\n• Provides flexibility for changing requirements\n• Standard RIs cannot change instance family\n• Standard RIs can be modified (for example AZ, scope, or size within the same family) but not exchanged\n• Trade-off: Convertible RIs have lower discount (66% vs 72%)",
   "module": "Cost Optimization",
   "multi": false,
   "why": [
-   "Convertible RIs can change instance family, OS, and tenancy.",
+   "Convertible RIs can be exchanged for a different instance family, OS, and tenancy.",
    "Provides flexibility for changing requirements.",
    "Standard RIs cannot change instance family.",
-   "Standard RIs can only change instance size within same family.",
+   "Standard RIs can be modified (for example AZ, scope, or size within the same family) but not exchanged.",
    "Trade-off: Convertible RIs have lower discount (66% vs 72%)"
   ],
   "others": []
@@ -9999,12 +10019,12 @@ window.QUESTIONS = [
   "answer": [
    "B"
   ],
-  "explanation": "• GP3 allows independent provisioning of IOPS\n• Reduce from 16,000 to 3,000 IOPS to reduce costs\n• Still provides required performance\n• GP2 IOPS scale with volume size (less flexible)\n• Magnetic storage has unpredictable performance\n• Current configuration over-provisions by 5x",
+  "explanation": "• GP3 allows independent provisioning of IOPS\n• Reduce from 16,000 to 3,000 IOPS to reduce costs (3,000 IOPS is the gp3 baseline included in the storage price)\n• Still provides required performance\n• GP2 IOPS scale with volume size (less flexible)\n• Magnetic storage has unpredictable performance\n• Current configuration over-provisions by 5x",
   "module": "Cost Optimization",
   "multi": false,
   "why": [
    "GP3 allows independent provisioning of IOPS.",
-   "Reduce from 16,000 to 3,000 IOPS to reduce costs.",
+   "Reduce from 16,000 to 3,000 IOPS to reduce costs (3,000 IOPS is the gp3 baseline included in the storage price)",
    "Still provides required performance.",
    "GP2 IOPS scale with volume size (less flexible)",
    "Magnetic storage has unpredictable performance.",
@@ -10075,11 +10095,12 @@ window.QUESTIONS = [
   "answer": [
    "B"
   ],
-  "explanation": "Cooldown periods suppress scaling actions to let metrics stabilize after a scaling event.",
+  "explanation": "With simple scaling policies, the group waits for the cooldown period (default 300 seconds) after a scaling activity before any further simple-scaling activity can start, so a firing alarm has no effect until the cooldown ends. Target tracking and step scaling policies do not wait for cooldowns (they use instance warmup), and AWS recommends them over simple scaling.",
   "module": "Compute",
   "multi": false,
   "why": [
-   "Cooldown periods suppress scaling actions to let metrics stabilize after a scaling event."
+   "With simple scaling policies, the group waits for the cooldown period (default 300 seconds) after a scaling activity before any further simple-scaling activity can start, so a firing alarm has no effect until the cooldown ends.",
+   "Target tracking and step scaling policies do not wait for cooldowns (they use instance warmup), and AWS recommends them over simple scaling."
   ],
   "others": []
  },
@@ -10219,11 +10240,13 @@ window.QUESTIONS = [
   "answer": [
    "B"
   ],
-  "explanation": "Multi-AZ maintains synchronous standby for automatic failover, not for reads.",
+  "explanation": "A Multi-AZ DB instance deployment keeps a synchronous standby in another AZ for automatic failover; the standby cannot serve reads. (A Multi-AZ DB cluster deployment, available for RDS for MySQL and PostgreSQL, adds two readable standbys.)",
   "module": "Database",
   "multi": false,
   "why": [
-   "Multi-AZ maintains synchronous standby for automatic failover, not for reads."
+   "A Multi-AZ DB instance deployment keeps a synchronous standby in another AZ for automatic failover.",
+   "The standby cannot serve reads.",
+   "(A Multi-AZ DB cluster deployment, available for RDS for MySQL and PostgreSQL, adds two readable standbys.)"
   ],
   "others": []
  },
@@ -10242,11 +10265,12 @@ window.QUESTIONS = [
    "C",
    "E"
   ],
-  "explanation": "Lambda runtime needs all three to create log groups, streams, and write events.",
+  "explanation": "The AWSLambdaBasicExecutionRole managed policy grants exactly these three actions. Lambda uses them to create the log group (`/aws/lambda/<function-name>`) and log streams and to write log events.",
   "module": "Application Integration",
   "multi": true,
   "why": [
-   "Lambda runtime needs all three to create log groups, streams, and write events."
+   "The AWSLambdaBasicExecutionRole managed policy grants exactly these three actions.",
+   "Lambda uses them to create the log group (`/aws/lambda/<function-name>`) and log streams and to write log events."
   ],
   "others": []
  },
@@ -10270,24 +10294,37 @@ window.QUESTIONS = [
  },
  {
   "id": "14-11",
-  "q": "How do you restrict S3 bucket access to specific IAM roles only?",
+  "q": "How do you restrict an S3 bucket so that only specific IAM roles can access it, even if other principals in the account have IAM policies that allow S3 access?",
   "options": {
-   "A": "Bucket policy with explicit deny for all except listed roles",
-   "B": "Bucket policy with explicit deny for all users except listed",
-   "C": "Bucket policy allowing only specific role; users assume role",
-   "D": "Bucket policy with NotPrincipal"
+   "A": "Bucket policy with an explicit Deny for all principals whose aws:PrincipalArn is not one of the listed roles",
+   "B": "Bucket policy that only Allows the listed roles, with no Deny statement",
+   "C": "IAM identity policies attached to the listed roles that allow S3 access",
+   "D": "Bucket policy with a Deny statement that uses NotPrincipal to exempt the listed roles"
   },
   "answer": [
-   "C"
+   "A"
   ],
-  "explanation": "Grant bucket access to a role; users authenticate then assume that role.",
+  "explanation": "An explicit Deny overrides any Allow, so a bucket policy that denies every principal except the listed role ARNs (condition on `aws:PrincipalArn`) is what actually restricts access. An Allow-only bucket policy (B) or role policies (C) do not stop other principals whose own IAM policies grant S3 access. AWS recommends the `aws:PrincipalArn` condition instead of `NotPrincipal` with Deny (D), which also denies principals that have a permissions boundary.",
   "module": "Security",
   "multi": false,
   "why": [
-   "Grant bucket access to a role.",
-   "Users authenticate then assume that role."
+   "An explicit Deny overrides any Allow, so a bucket policy that denies every principal except the listed role ARNs (condition on `aws:PrincipalArn`) is what actually restricts access."
   ],
-  "others": []
+  "others": [
+   {
+    "l": [
+     "B",
+     "C"
+    ],
+    "t": "An Allow-only bucket policy (B) or role policies (C) do not stop other principals whose own IAM policies grant S3 access."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "AWS recommends the `aws:PrincipalArn` condition instead of `NotPrincipal` with Deny (D), which also denies principals that have a permissions boundary."
+   }
+  ]
  },
  {
   "id": "14-12",
@@ -10323,10 +10360,12 @@ window.QUESTIONS = [
    "A",
    "C"
   ],
-  "explanation": "CloudWatch metrics and Trusted Advisor checks identify low-utilization instances.",
+  "explanation": "CloudWatch metrics and Trusted Advisor checks identify low-utilization instances. AWS Compute Optimizer (not listed) is the purpose-built right-sizing service.",
   "module": "Cost Optimization",
   "multi": true,
-  "why": [],
+  "why": [
+   "AWS Compute Optimizer (not listed) is the purpose-built right-sizing service."
+  ],
   "others": []
  },
  {
@@ -10361,11 +10400,12 @@ window.QUESTIONS = [
   "answer": [
    "D"
   ],
-  "explanation": "Step Functions orchestrates with visual console, priority via separate entry points.",
+  "explanation": "Step Functions provides visual workflows with native Lambda and DynamoDB integrations, and AWS recommends it over Amazon SWF for new applications. Priorities can be handled with separate state machines or separate queues (SQS has no message priority).",
   "module": "Architecture Patterns",
   "multi": false,
   "why": [
-   "Step Functions orchestrates with visual console, priority via separate entry points."
+   "Step Functions provides visual workflows with native Lambda and DynamoDB integrations, and AWS recommends it over Amazon SWF for new applications.",
+   "Priorities can be handled with separate state machines or separate queues (SQS has no message priority)."
   ],
   "others": []
  }
