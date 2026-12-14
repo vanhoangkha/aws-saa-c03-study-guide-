@@ -236,7 +236,7 @@ Need compute?
 
 Pages this module was checked against (November 2026). The full list is in [docs/REFERENCES.md](../docs/REFERENCES.md).
 
-- [Savings Plans and Reserved Instances (Cost Optimization whitepaper)](https://docs.aws.amazon.com/whitepapers/latest/cost-optimization-reservation-models/savings-plans.html)
+- [Savings Plans types](https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html)
 - [Sell Reserved Instances in the RI Marketplace](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ri-market-general.html)
 - [EC2 placement strategies](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-strategies.html)
 - [EC2 instance network bandwidth](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-network-bandwidth.html)
@@ -250,5 +250,5 @@ Pages this module was checked against (November 2026). The full list is in [docs
 - [ALB target group attributes (cross-zone load balancing)](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html)
 - [Amazon EKS extended support pricing](https://aws.amazon.com/blogs/containers/amazon-eks-extended-support-for-kubernetes-versions-pricing/)
 - [The 7 Rs migration strategies](https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html)
-- [Migrate an Amazon QLDB ledger to Amazon Aurora PostgreSQL](https://aws.amazon.com/blogs/database/migrate-an-amazon-qldb-ledger-to-amazon-aurora-postgresql/)
+- [Migrate an Amazon QLDB ledger to Amazon Aurora PostgreSQL](https://aws.amazon.com/blogs/database/category/database/amazon-quantum-ledger-database/)
 

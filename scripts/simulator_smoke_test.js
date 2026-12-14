@@ -30,6 +30,21 @@ test("full exam, weak-area drill and Compute practice", async (t) => {
     return el;
   };
   const click = selector => get(selector).click();
+  const questions = dom.window.QUESTIONS;
+  const cited = questions.filter(q => q.sources?.length);
+  assert.equal(cited.length, questions.length);
+  const revised = questions.find(q => q.revision > 1);
+  assert.equal(dom.window.reviewQuestion(revised.id), undefined);
+  assert.equal(dom.window.reviewQuestion(revised.id, revised.revision), revised);
+  const original = questions.find(q => !q.revision);
+  assert.equal(dom.window.reviewQuestion(original.id), original);
+  for (const question of cited) {
+    const view = document.createElement("div");
+    view.innerHTML = dom.window.explHtml(question);
+    const links = [...view.querySelectorAll("a")];
+    assert.equal(links.length, question.sources.length, question.id);
+    links.forEach((link, i) => assert.equal(link.href, question.sources[i]));
+  }
   assert.ok(get("[data-m=weak]").disabled);
   click("[data-m=full]");
   assert.equal(dom.window.eval("S.qs.length"), 65);

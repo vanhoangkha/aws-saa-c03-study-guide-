@@ -6,39 +6,25 @@
 
 ---
 
-### Question 1
-A company needs a relational database with automatic scaling, high availability across multiple AZs, and automatic failover. They want minimal database administration. Which service should be used?
+### Question 1 <!-- revision: 2 -->
+A team needs a MySQL-compatible cluster that automatically adjusts compute capacity within a configured range. It wants a managed writer and a failover reader in a different Availability Zone. Which option fits?
 
-A. Amazon RDS MySQL  
-B. Amazon Aurora  
-C. Amazon DynamoDB  
-D. Amazon Redshift  
+A. Amazon RDS MySQL
+
+B. Amazon Aurora MySQL with Serverless v2 writer and reader instances
+
+C. Amazon DynamoDB
+
+D. Amazon Redshift
 
 <details>
 <summary>Show Answer</summary>
 
 **Answer: B**
 
-**Explanation:**
-- **Amazon Aurora** provides:
-  - MySQL/PostgreSQL compatibility
-  - 5x performance of MySQL, 3x of PostgreSQL
-  - Automatic scaling (storage up to 256 TiB on current versions)
-  - Multi-AZ by design (6 copies across 3 AZs)
-  - Automatic failover (< 30 seconds)
-  - Serverless option available
+**Explanation:** Aurora Serverless v2 adjusts compute capacity within a configured range. Deploy an appropriate reader in another Availability Zone for failover. Automatic storage growth alone does not meet the compute requirement.
 
-**Aurora vs RDS**:
-- **Aurora**: Better performance, auto-scaling storage, faster replication
-- **RDS**: Standard MySQL/PostgreSQL, simpler
-
-**Aurora Features**:
-- Up to 15 read replicas
-- Continuous backup to S3
-- Point-in-time recovery
-- Backtrack (rewind database)
-
-**References:** Amazon Aurora, RDS vs Aurora
+**References:** [AWS 1](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.how-it-works.html)
 </details>
 
 ---
@@ -79,6 +65,8 @@ D. Amazon DocumentDB
 - Key-value or document data model
 
 **References:** Amazon DynamoDB, NoSQL Databases
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TroubleshootingLatency.html)
 </details>
 
 ---
@@ -118,6 +106,8 @@ D. Amazon S3
 **Common Pattern**: Application → ElastiCache → RDS (cache-aside)
 
 **References:** Amazon ElastiCache, Caching Strategies
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html)
 </details>
 
 ---
@@ -162,6 +152,8 @@ D. Amazon Aurora
 - Reporting
 
 **References:** Amazon Redshift, Data Warehousing
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/redshift/)
 </details>
 
 ---
@@ -202,6 +194,8 @@ D. Amazon Neptune
 - Need managed service
 
 **References:** Amazon DocumentDB, MongoDB on AWS
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/documentdb/latest/devguide/compatibility.html)
 </details>
 
 ---
@@ -240,6 +234,8 @@ D. Amazon DocumentDB
 - Graph databases optimize for relationship queries
 
 **References:** Amazon Neptune, Graph Databases
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/neptune/latest/userguide/)
 </details>
 
 ---
@@ -281,6 +277,8 @@ D. RDS Cross-Region Replication
 - Software patching (planned)
 
 **References:** RDS Multi-AZ, High Availability
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.Failover.html)
 </details>
 
 ---
@@ -323,86 +321,54 @@ D. DynamoDB Accelerator (DAX)
 - Can now query by email
 
 **References:** DynamoDB Indexes, GSI vs LSI
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-indexes-general.html)
 </details>
 
 ---
 
-### Question 9
-A company wants to achieve microsecond latency for DynamoDB read operations. Which feature should be enabled?
+### Question 9 <!-- revision: 2 -->
+A DynamoDB application repeatedly reads the same items. It accepts eventual consistency and needs microsecond response times for cache hits. Which service fits?
 
-A. DynamoDB Streams  
-B. DynamoDB Global Tables  
-C. DynamoDB Accelerator (DAX)  
-D. DynamoDB Auto Scaling  
+A. DynamoDB Streams
+
+B. DynamoDB Global Tables
+
+C. DynamoDB Accelerator (DAX)
+
+D. DynamoDB Auto Scaling
 
 <details>
 <summary>Show Answer</summary>
 
 **Answer: C**
 
-**Explanation:**
-- **DynamoDB Accelerator (DAX)**:
-  - In-memory cache for DynamoDB
-  - Microsecond latency (vs millisecond)
-  - Fully managed, highly available
-  - API-compatible with DynamoDB (swap in the DAX client; minimal code changes)
+**Explanation:** DAX provides an in-memory cache for DynamoDB. Cache misses require a database read. Strongly consistent requests pass through to DynamoDB, so a cache hit cannot be assumed for them.
 
-**DAX Benefits**:
-- Up to 10x performance improvement for read-heavy workloads
-- Reduces read load on DynamoDB
-- Eventually consistent reads
-- Write-through cache
-
-**DAX vs ElastiCache**:
-- **DAX**: DynamoDB-specific, easier integration
-- **ElastiCache**: General purpose, more control
-
-**When to use DAX**:
-- Read-heavy workloads
-- Need microsecond latency
-- Repeated reads of same items
-- Real-time bidding, gaming
-
-**References:** DynamoDB Accelerator (DAX), Caching
+**References:** [AWS 1](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html)
 </details>
 
 ---
 
-### Question 10
-An RDS database needs to handle increased read traffic. Write traffic is low. What is the MOST cost-effective solution?
+### Question 10 <!-- revision: 2 -->
+An RDS for MySQL application can route read-only SQL to another endpoint and tolerate replication lag. It needs more read capacity without changes to its caching logic or primary instance size. Which option fits?
 
-A. Upgrade to larger instance  
-B. Enable RDS Multi-AZ  
-C. Create RDS Read Replicas  
-D. Use ElastiCache  
+A. Upgrade to larger instance
+
+B. Add a standby in a Multi-AZ DB instance deployment.
+
+C. Create RDS Read Replicas
+
+D. Use ElastiCache
 
 <details>
 <summary>Show Answer</summary>
 
 **Answer: C**
 
-**Explanation:**
-- **RDS Read Replicas**:
-  - Asynchronous replication
-  - Offload read traffic from primary
-  - Up to 15 replicas (Aurora)
-  - Same region or cross-region
-  - Can be promoted to standalone
+**Explanation:** Send eligible queries to read replicas and keep writes on the primary. A traditional Multi-AZ DB instance standby supports failover but cannot serve read traffic. A cache would require application changes.
 
-**Read Replica Use Cases**:
-- Read-heavy workloads
-- Reporting/analytics (separate from production)
-- Cross-region disaster recovery (promotion)
-- Read scaling
-
-**Benefits**:
-- Cost-effective scaling for reads
-- No impact on primary instance
-- Can use different instance types
-
-**Replication Lag**: Monitor with CloudWatch metric
-
-**References:** RDS Read Replicas, Read Scaling
+**References:** [AWS 1](https://docs.aws.amazon.com/AmazonRDS/latest/gettingstartedguide/scaling-ha.html) [AWS 2](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html)
 </details>
 
 ---
@@ -440,6 +406,8 @@ D. AWS Database Migration Service
 - Reduce latency for global users
 
 **References:** DynamoDB Global Tables, Multi-Region
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html)
 </details>
 
 ---
@@ -480,49 +448,31 @@ D. RDS Cross-Region Replication
 - Point-in-time recovery within retention period
 
 **References:** RDS Backups, Backup Retention
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AmazonRDS/latest/gettingstartedguide/managing-backup-restore.html)
 </details>
 
 ---
 
-### Question 13
-An application needs time-series data storage for IoT sensor data with automatic data retention policies. Which database is MOST appropriate?
+### Question 13 <!-- revision: 2 -->
+An existing Amazon Timestream for LiveAnalytics customer wants to store sensor readings in memory for recent queries and move older records to the magnetic store automatically. Which option provides these retention settings?
 
-A. Amazon DynamoDB  
-B. Amazon RDS  
-C. Amazon Timestream  
-D. Amazon Redshift  
+A. Amazon DynamoDB
+
+B. Amazon RDS
+
+C. Amazon Timestream for LiveAnalytics
+
+D. Amazon Redshift
 
 <details>
 <summary>Show Answer</summary>
 
 **Answer: C**
 
-**Explanation:**
-- **Amazon Timestream** is purpose-built for time-series data
-  - IoT, DevOps, analytics
-  - Automatic data lifecycle management
-  - Built-in time-series analytics
+**Explanation:** Timestream for LiveAnalytics uses separate retention settings for memory and magnetic storage. AWS closed access to new customers on June 20, 2025. For a new deployment, evaluate alternatives such as Timestream for InfluxDB against the workload requirements.
 
-**Timestream Features**:
-- Automatic tiering (memory → magnetic) in Timestream for LiveAnalytics
-- Built-in time-series functions
-- Serverless, auto-scaling
-- SQL queries
-
-**Use Cases**:
-- IoT sensor data
-- Application monitoring
-- DevOps metrics
-- Industrial telemetry
-
-**Timestream vs Alternatives**:
-- **DynamoDB**: General NoSQL, manual TTL
-- **Redshift**: Data warehouse, not optimized for time-series
-- **Timestream**: Purpose-built, best for time-series
-
-**Status**: Amazon Timestream for LiveAnalytics closed to new customers on 20 June 2025. AWS recommends Amazon Timestream for InfluxDB for new customers. Timestream is not in the SAA-C03 v1.1 in-scope service list.
-
-**References:** Amazon Timestream, Time-Series Databases
+**References:** [AWS 1](https://docs.aws.amazon.com/timestream/latest/developerguide/AmazonTimestreamForLiveAnalytics-availability-change.html)
 </details>
 
 ---
@@ -565,43 +515,31 @@ D. Manual export/import
 5. Cutover when ready
 
 **References:** AWS Database Migration Service, Database Migration
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Task.CDC.html)
 </details>
 
 ---
 
-### Question 15
-An application uses RDS MySQL. The company wants to encrypt an existing unencrypted database. What is the correct approach?
+### Question 15 <!-- revision: 2 -->
+An unencrypted RDS for MySQL DB instance must be migrated to an encrypted instance using snapshots. Which sequence works?
 
-A. Enable encryption on the existing database  
-B. Create encrypted snapshot, restore to new encrypted instance  
-C. Use AWS KMS to encrypt in-place  
-D. Export data and re-import to encrypted instance  
+A. Enable encryption on the existing database
+
+B. Create a snapshot, encrypt its copy and restore the copy to a new DB instance.
+
+C. Use AWS KMS to encrypt in-place
+
+D. Export data and re-import to encrypted instance
 
 <details>
 <summary>Show Answer</summary>
 
 **Answer: B**
 
-**Explanation:**
-- **Cannot encrypt existing RDS instance directly**
-- Must create encrypted copy
+**Explanation:** Take a snapshot of the original DB instance, enable encryption when copying the snapshot, then restore the encrypted copy to a new instance. Plan how to reconcile writes after the snapshot and switch the application endpoint.
 
-**Encryption Process**:
-1. Create snapshot of unencrypted DB
-2. Copy snapshot with encryption enabled
-3. Restore encrypted snapshot to new DB instance
-4. Update application endpoint
-5. Delete old instance
-
-**RDS Encryption**:
-- Uses AWS KMS for key management
-- Encrypts data at rest (storage, backups, snapshots, read replicas)
-- Cannot disable encryption once enabled
-- Minimal performance impact
-
-**Alternative**: Use AWS DMS to migrate with encryption enabled
-
-**References:** RDS Encryption, Encrypting Existing Databases
+**References:** [AWS 1](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html)
 </details>
 
 ---
@@ -642,6 +580,8 @@ D. Auto Scaling
 **Can switch** from provisioned to on-demand up to 4 times in a rolling 24-hour window, and from on-demand to provisioned at any time
 
 **References:** DynamoDB Capacity Modes, On-Demand vs Provisioned
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html)
 </details>
 
 ---
@@ -679,6 +619,8 @@ D. DynamoDB Global Tables
 **Cost**: 2x the cost of standard reads/writes
 
 **References:** DynamoDB Transactions, ACID Compliance
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transactions.html)
 </details>
 
 ---
@@ -719,6 +661,8 @@ D. CloudWatch Events
 **Common Pattern**: DynamoDB Streams → Lambda → Process changes
 
 **References:** DynamoDB Streams, Change Data Capture
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.Lambda.html)
 </details>
 
 ---
@@ -755,6 +699,8 @@ D. RDS Read Replicas
 - Automatically add/remove replicas based on load
 
 **References:** Aurora Read Replicas, Aurora Endpoints
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Endpoints.Reader.html)
 </details>
 
 ---
@@ -795,6 +741,8 @@ Both are suitable for serverless applications:
 - **Serverless apps** → Both work
 
 **References:** Aurora Serverless, DynamoDB On-Demand, Serverless Databases
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.how-it-works.html) [AWS 2](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html)
 </details>
 
 ---
@@ -819,31 +767,31 @@ D. Amazon Aurora
 - RDS and Aurora are relational databases
 
 **References:** Amazon Keyspaces, Managed Cassandra
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/keyspaces/latest/devguide/)
 </details>
 
 ---
 
-### Question 22
-A financial institution needs a fully managed, immutable, cryptographically verifiable ledger database for recording transactions. Which AWS service should they use?
+### Question 22 <!-- revision: 2 -->
+A team is replacing a legacy ledger. Its new application needs a managed PostgreSQL-compatible relational database in an Aurora cluster. The application implements its own audit verification. Which engine should it use?
 
-A. Amazon QLDB  
-B. Amazon Aurora  
-C. Amazon RDS  
-D. Amazon DynamoDB  
+A. Amazon Aurora MySQL-Compatible Edition
+
+B. Amazon Aurora PostgreSQL-Compatible Edition
+
+C. Amazon Neptune
+
+D. Amazon DynamoDB
 
 <details>
 <summary>Show Answer</summary>
 
-**Answer: A**
+**Answer: B**
 
-**Explanation:**
-- Amazon QLDB (Quantum Ledger Database) is a fully managed ledger database
-- Provides immutable, cryptographically verifiable transaction log
-- Aurora, RDS, and DynamoDB are not ledger databases
+**Explanation:** Aurora PostgreSQL-Compatible Edition supports PostgreSQL applications. Relational storage alone does not supply the cryptographic verification of a ledger. Design and test audit verification separately.
 
-**Status (November 2026)**: Amazon QLDB reached end of support on 31 July 2025 and is not in the SAA-C03 v1.1 in-scope service list. Know it as the classic answer for an immutable, cryptographically verifiable ledger, but it is no longer available; AWS recommends Aurora PostgreSQL for migrations.
-
-**References:** Amazon QLDB, Ledger Database
+**References:** [AWS 1](https://docs.aws.amazon.com/rds/latest/auroraextendedcontent/aurora-faq.html)
 </details>
 
 ---
@@ -866,6 +814,7 @@ D. Convert the cluster to Aurora Serverless v2 with Aurora Standard storage
 - AWS recommends it when I/O spending is 25% or more of total Aurora spending
 - The change is a configuration setting with no code changes; replicas and Serverless v2 still pay per I/O under Aurora Standard, and DynamoDB requires a rewrite
 
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html)
 </details>
 
 ---
@@ -888,6 +837,7 @@ D. Export snapshots to S3 and query them with Redshift Spectrum
 - There is no pipeline to build, schedule or monitor
 - The other options add latency (hourly, every 15 minutes, snapshot-based) and operational work
 
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/zero-etl.html)
 </details>
 
 ---

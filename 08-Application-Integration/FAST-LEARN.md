@@ -33,7 +33,7 @@ APP WORKFLOW? → SWF (legacy, use Step Functions)
 | Feature | Standard | FIFO |
 |---------|----------|------|
 | **Order** | Best-effort | Guaranteed |
-| **Duplicates** | Possible | Exactly-once |
+| **Duplicates** | Possible | Send deduplication for 5 minutes. Consumers must handle redelivery. |
 | **Throughput** | Unlimited | 300 msg/s (batch: 3,000) |
 | **Use Case** | High throughput | Order matters |
 | **Naming** | Any name | Must end in .fifo |

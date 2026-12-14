@@ -17,16 +17,22 @@
 
 ## Auto Scaling & High Availability
 
-### Question 1
-An Auto Scaling group isn't responding to CloudWatch alarms despite the alarm firing. What's the most likely cause?
+### Question 1 <!-- revision: 2 -->
+An EC2 Auto Scaling group uses a simple scaling policy. It has room to grow and just completed a scaling activity. Its alarm still requests more capacity. What can temporarily delay another simple scaling action?
 
 **Options:**
+
 A. Wrong CloudWatch metric configured
+
 B. The Auto Scaling group is in cooldown period (correct)
+
 C. Minimum size of ASG is 0
+
 D. Desired size of ASG is 0
 
-**Explanation:** With simple scaling policies, the group waits for the cooldown period (default 300 seconds) after a scaling activity before any further simple-scaling activity can start, so a firing alarm has no effect until the cooldown ends. Target tracking and step scaling policies do not wait for cooldowns (they use instance warmup), and AWS recommends them over simple scaling.
+**Explanation:** Simple scaling normally waits for a cooldown after a scaling activity. Target tracking and step scaling can scale out without waiting for a simple scaling cooldown. The policy type matters.
+
+**References:** [AWS 1](https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scaling-cooldowns.html)
 
 ---
 
@@ -40,6 +46,8 @@ C. Put instance in Standby, upgrade, return to InService (correct)
 D. Use lifecycle hooks
 
 **Explanation:** Standby detaches from load balancing while retaining in ASG, preventing replacement.
+
+**References:** [AWS 1](https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-enter-exit-standby.html)
 
 ---
 
@@ -56,33 +64,47 @@ D. Configure bucket policy
 
 **Explanation:** Object Lock enforces WORM with retention periods and legal holds. It requires versioning and can be enabled on new or existing buckets.
 
+**References:** [AWS 1](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-configure.html)
+
 ---
 
-### Question 4
-After deleting an S3 object (no versioning), what do you see immediately in a list-objects call?
+### Question 4 <!-- revision: 2 -->
+A DELETE request succeeds for an existing key in an unversioned S3 bucket. There are no concurrent writes. What will a subsequent LIST of the same prefix show?
 
 **Options:**
+
 A. Object still appears
-B. Object is deleted (correct)
+
+B. The deleted key is absent. (correct)
+
 C. May appear or not depending on consistency
+
 D. Object has a delete marker
 
-**Explanation:** S3 provides strong consistency; object disappears immediately after successful delete.
+**Explanation:** S3 provides strong consistency for LIST operations after a successful delete. The deleted key will be absent. Delete markers apply to versioned objects.
+
+**References:** [AWS 1](https://aws.amazon.com/s3/consistency/)
 
 ---
 
 ## Networking
 
-### Question 5
-What VPC feature provides private connectivity to S3 and DynamoDB without cost?
+### Question 5 <!-- revision: 2 -->
+Which endpoint type lets resources in a VPC reach S3 and DynamoDB in the same Region without an additional endpoint charge?
 
 **Options:**
+
 A. NAT Gateway
+
 B. VPC Peering
+
 C. Gateway Endpoints (correct)
+
 D. Interface Endpoints
 
-**Explanation:** Gateway endpoints for S3/DynamoDB are free and route-table based.
+**Explanation:** Gateway endpoints add routes to selected route tables for the supported service. There is no additional charge for the gateway endpoint itself. Normal service charges still apply.
+
+**References:** [AWS 1](https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html)
 
 ---
 
@@ -97,51 +119,74 @@ D. Cross-zone LB disabled
 
 **Explanation:** ALB must be in public subnets with 0.0.0.0/0 → IGW route.
 
+**References:** [AWS 1](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html)
+
 ---
 
 ## Databases
 
-### Question 7
-Your read-heavy app hits 100% CPU on RDS. What helps scale reads? (Choose 3)
+### Question 7 <!-- revision: 2 -->
+An RDS for MySQL application can route read-only queries to a different database endpoint and tolerate replication lag. Which option scales SQL reads without adding application-side caching or partitioning the schema?
 
 **Options:**
-A. Add Read Replicas (correct)
-B. Enable Storage Auto Scaling
-C. Use SQS to throttle
-D. Use ElastiCache (correct)
-E. Shard across multiple RDS instances (correct)
-F. Enable Multi-AZ
 
-**Explanation:** Read replicas, caching, and sharding all reduce read load on primary.
+A. Add Read Replicas (correct)
+
+B. Enable Storage Auto Scaling
+
+C. Use SQS to throttle
+
+D. Use ElastiCache
+
+E. Shard across multiple RDS instances
+
+F. Add a standby to a Multi-AZ DB instance deployment.
+
+**Explanation:** Read replicas can serve read-only SQL separately from the primary. Storage autoscaling adds disk capacity. A Multi-AZ DB instance standby is reserved for failover. Sharding would require changing how the application distributes data.
+
+**References:** [AWS 1](https://docs.aws.amazon.com/AmazonRDS/latest/gettingstartedguide/scaling-ha.html) [AWS 2](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html)
 
 ---
 
-### Question 8
-Multi-AZ RDS deployment provides:
+### Question 8 <!-- revision: 2 -->
+What does the standby in an RDS Multi-AZ DB instance deployment provide?
 
 **Options:**
+
 A. Read scaling
+
 B. Automatic failover for high availability (correct)
+
 C. Cross-region disaster recovery
+
 D. Cost optimization
 
-**Explanation:** A Multi-AZ DB instance deployment keeps a synchronous standby in another AZ for automatic failover; the standby cannot serve reads. (A Multi-AZ DB cluster deployment, available for RDS for MySQL and PostgreSQL, adds two readable standbys.)
+**Explanation:** The synchronous standby supports automatic failover. It does not serve application reads. A Multi-AZ DB cluster has different read capabilities.
+
+**References:** [AWS 1](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html)
 
 ---
 
 ## Serverless & Containers
 
-### Question 9
-Lambda needs to write CloudWatch Logs. Which permissions required? (Choose 3)
+### Question 9 <!-- revision: 2 -->
+A Lambda function must create its default CloudWatch Logs group, create a log stream and write log events. Which permissions must its execution role include? (Choose THREE)
 
 **Options:**
+
 A. logs:CreateLogGroup (correct)
+
 B. logs:GetLogEvents
+
 C. logs:CreateLogStream (correct)
+
 D. logs:DescribeLogStreams
+
 E. logs:PutLogEvents (correct)
 
-**Explanation:** The AWSLambdaBasicExecutionRole managed policy grants exactly these three actions. Lambda uses them to create the log group (`/aws/lambda/<function-name>`) and log streams and to write log events.
+**Explanation:** CreateLogGroup creates the group, CreateLogStream creates a stream and PutLogEvents writes entries. Reading log events and listing streams are separate operations.
+
+**References:** [AWS 1](https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs.html)
 
 ---
 
@@ -155,6 +200,8 @@ C. awsvpc (correct)
 D. Default
 
 **Explanation:** awsvpc gives each task its own ENI, enabling task-level security groups.
+
+**References:** [AWS 1](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/security-network.html)
 
 ---
 
@@ -171,6 +218,8 @@ D. Bucket policy with a Deny statement that uses NotPrincipal to exempt the list
 
 **Explanation:** An explicit Deny overrides any Allow, so a bucket policy that denies every principal except the listed role ARNs (condition on `aws:PrincipalArn`) is what actually restricts access. An Allow-only bucket policy (B) or role policies (C) do not stop other principals whose own IAM policies grant S3 access. AWS recommends the `aws:PrincipalArn` condition instead of `NotPrincipal` with Deny (D), which also denies principals that have a permissions boundary.
 
+**References:** [AWS 1](https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html)
+
 ---
 
 ### Question 12
@@ -183,6 +232,8 @@ C. CloudFront signed cookies (correct)
 D. CloudFront geo restrictions
 
 **Explanation:** Signed cookies grant access to multiple objects without changing URLs.
+
+**References:** [AWS 1](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-choosing-signed-urls-cookies.html)
 
 ---
 
@@ -200,6 +251,8 @@ E. Config
 
 **Explanation:** CloudWatch metrics and Trusted Advisor checks identify low-utilization instances. AWS Compute Optimizer (not listed) is the purpose-built right-sizing service.
 
+**References:** [AWS 1](https://docs.aws.amazon.com/awssupport/latest/user/get-started-with-aws-trusted-advisor.html)
+
 ---
 
 ### Question 14
@@ -213,20 +266,28 @@ D. Site-to-Site VPN to Transit Gateway
 
 **Explanation:** Client VPN provides user-level auth, pay-as-you-go pricing, minimal setup.
 
+**References:** [AWS 1](https://docs.aws.amazon.com/vpn/latest/clientvpn-user/)
+
 ---
 
 ## Architecture Patterns
 
-### Question 15
-Serverless media processing pipeline with visual workflow and priority queues?
+### Question 15 <!-- revision: 2 -->
+A team wants a visual state machine to coordinate Lambda tasks, branch on processing results and write metadata to DynamoDB. Which pipeline uses a managed workflow service with these integrations?
 
 **Options:**
+
 A. S3 → Lambda → SQS → DynamoDB
+
 B. S3 → Lambda → SWF → DynamoDB
+
 C. S3 → Lambda → process → DynamoDB
+
 D. S3 → Lambda → Step Functions → DynamoDB (correct)
 
-**Explanation:** Step Functions provides visual workflows with native Lambda and DynamoDB integrations, and AWS recommends it over Amazon SWF for new applications. Priorities can be handled with separate state machines or separate queues (SQS has no message priority).
+**Explanation:** Step Functions models tasks and decisions in a state machine. It can invoke Lambda and write to DynamoDB. SQS buffers messages but does not describe a branching workflow.
+
+**References:** [AWS 1](https://docs.aws.amazon.com/step-functions/latest/dg/workflow-studio.html)
 
 ---
 

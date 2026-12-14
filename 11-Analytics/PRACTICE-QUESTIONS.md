@@ -29,6 +29,8 @@ D. AWS Glue
 - Glue is for ETL, not querying
 
 **References:** Amazon Athena, Serverless Analytics
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/us_en/athena/latest/ug/using-athena-sql.html)
 </details>
 
 ---
@@ -56,6 +58,8 @@ D. Enable S3 versioning
 - S3 versioning doesn't affect query performance
 
 **References:** Athena Performance Optimization, Columnar Formats
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/athena/latest/ug/performance-tuning-s3-throttling-optimizing-your-tables.html)
 </details>
 
 ---
@@ -82,6 +86,8 @@ D. AWS DataSync
 - DataSync is for file transfers
 
 **References:** Kinesis Data Streams, Real-Time Processing
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/streams/latest/dev/introduction.html)
 </details>
 
 ---
@@ -110,6 +116,8 @@ D. AWS IoT Core with custom application
 - Custom application requires maintenance
 
 **References:** Kinesis Data Firehose, Serverless Data Loading
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/firehose/latest/dev/basic-deliver.html)
 </details>
 
 ---
@@ -137,6 +145,8 @@ D. Use Athena workgroups
 - Workgroups organize queries but don't optimize scans
 
 **References:** Athena Partitioning, Query Optimization
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/athena/latest/ug/performance-tuning-s3-throttling-optimizing-your-tables.html)
 </details>
 
 ---
@@ -164,6 +174,8 @@ D. AWS Glue
 - Glue is for ETL jobs
 
 **References:** Amazon Managed Service for Apache Flink, Stream Processing
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/managed-flink/latest/java/what-is.html)
 </details>
 
 ---
@@ -191,6 +203,8 @@ D. Amazon Kinesis
 - Kinesis is for streaming, not batch processing
 
 **References:** Amazon EMR, Big Data Processing
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-spark.html)
 </details>
 
 ---
@@ -217,32 +231,31 @@ D. Use EMR to process and load data
 - EC2 and EMR add operational overhead
 
 **References:** Kinesis Data Firehose, Redshift Integration
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/firehose/latest/dev/basic-deliver.html)
 </details>
 
 ---
 
-### Question 9
-An organization uses AWS Glue Crawlers to discover schemas for data in S3. The crawler should run automatically whenever new data arrives. How can this be configured?
+### Question 9 <!-- revision: 2 -->
+New files arrive in S3. A team wants an event to start an AWS Glue workflow that runs a crawler without waiting for a periodic schedule. What should it configure?
 
-A. Manually run the crawler daily  
-B. Use EventBridge to trigger the crawler on S3 PutObject events  
-C. Use AWS Config to detect changes  
-D. Crawlers cannot be triggered automatically  
+A. Manually run the crawler daily
+
+B. Route S3 object creation events through EventBridge to a Glue workflow with an event trigger.
+
+C. Use AWS Config to detect changes
+
+D. Crawlers cannot be triggered automatically
 
 <details>
 <summary>Show Answer</summary>
 
 **Answer: B**
 
-**Explanation:**
-- An EventBridge rule matching S3 PutObject events can target a Glue workflow whose EVENT trigger starts the crawler
-- (Turn on Amazon EventBridge notifications on the bucket to get Object Created events; matching the PutObject API call itself needs a CloudTrail trail with data events)
-- Automated schema discovery when new data arrives
-- Manual running isn't automatic
-- Config tracks configuration, doesn't trigger workflows
-- Glue supports multiple trigger types
+**Explanation:** Configure an EventBridge rule to deliver matching events to a Glue workflow with an event start trigger. Add the crawler to the workflow and grant the event delivery permissions. Account for duplicate events in the workflow design.
 
-**References:** AWS Glue, EventBridge Integration
+**References:** [AWS 1](https://docs.aws.amazon.com/glue/latest/dg/workflows_overview.html)
 </details>
 
 ---
@@ -272,6 +285,8 @@ D. Use Kinesis Data Firehose instead
 **Calculation:** 4 shards × 1,000 records/sec = 4,000 records/sec < 5,000 needed
 
 **References:** Kinesis Data Streams, Shard Capacity
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/streams/latest/dev/service-sizes-and-limits.html)
 </details>
 
 ---
@@ -299,6 +314,8 @@ D. Amazon Kinesis Data Analytics
 - Kinesis analyzes streaming data
 
 **References:** Amazon QuickSight, Business Intelligence
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/quick/latest/userguide/example-create-a-dashboard.html)
 </details>
 
 ---
@@ -326,6 +343,8 @@ D. Kinesis cannot retain data beyond 24 hours
 - Extended retention is a supported feature
 
 **References:** Kinesis Data Streams, Data Retention
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/streams/latest/dev/kinesis-extended-retention.html)
 </details>
 
 ---
@@ -354,6 +373,8 @@ D. Amazon Athena
 - Athena queries, doesn't transform
 
 **References:** AWS Glue, ETL Pipeline
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/glue/latest/dg/how-it-works.html)
 </details>
 
 ---
@@ -381,6 +402,8 @@ D. Load logs into Redshift
 - Redshift requires cluster costs
 
 **References:** CloudWatch Logs Export, Athena Cost Optimization
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/S3Export.html)
 </details>
 
 ---
@@ -407,6 +430,8 @@ D. Transform data before sending to Firehose
 - Transforming before Firehose is possible but not optimal
 
 **References:** Kinesis Data Firehose, Data Transformation
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/firehose/latest/dev/data-transformation.html)
 </details>
 
 ---
@@ -434,6 +459,8 @@ D. Use smaller file sizes (1-10 MB)
 - Very small files slow down queries
 
 **References:** Athena Performance, File Size Optimization
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/athena/latest/ug/performance-tuning-s3-throttling-optimizing-your-tables.html)
 </details>
 
 ---
@@ -460,6 +487,8 @@ D. Use Athena workgroups only
 - Glue Catalog permissions are the primary control
 
 **References:** Athena Security, Glue Catalog Permissions
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/athena/latest/ug/s3-permissions.html)
 </details>
 
 ---
@@ -487,6 +516,8 @@ D. Use multiple shards with round-robin distribution
 - Round-robin breaks ordering
 
 **References:** Kinesis Data Streams, Ordering Guarantees
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/kinesis/latest/APIReference/API_PutRecord.html)
 </details>
 
 ---
@@ -514,32 +545,31 @@ D. Use custom EC2 instances to collect logs
 - EC2 instances add operational overhead
 
 **References:** VPC Flow Logs, Kinesis Data Firehose
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/firehose/latest/dev/basic-deliver.html)
 </details>
 
 ---
 
-### Question 20
-An Athena workgroup is configured with a data usage control of 1 TB per day. A user's query would scan 1.5 TB of data. What happens?
+### Question 20 <!-- revision: 2 -->
+An Athena workgroup has a daily aggregate data usage alert at 1 TB. There is no per-query limit or automated remediation. A query needs to scan 1.5 TB. What does this control do?
 
-A. The query runs and scans 1.5 TB  
-B. The query is rejected  
-C. The query runs but only scans 1 TB  
-D. The user receives a warning but query proceeds  
+A. The query can finish and the workgroup threshold can trigger an alert.
+
+B. The query is rejected
+
+C. The query runs but only scans 1 TB
+
+D. The workgroup automatically disables future queries.
 
 <details>
 <summary>Show Answer</summary>
 
 **Answer: A**
 
-**Explanation:**
-- A daily limit is a workgroup-wide data usage control
-- Workgroup-wide limits don't stop queries: when the aggregate is breached they trigger an action (SNS alarm, Lambda function, or disabling the workgroup)
-- The query runs and is billed for the 1.5 TB it scans
-- Only a per-query data usage control cancels a query, and it does so once the query passes the limit
-- Athena never limits a scan to a partial amount (C)
-- The alarm goes to the SNS topic you configure, not to the user as a warning (D)
+**Explanation:** A workgroup aggregate threshold can generate a notification but does not cancel running queries. A separate per-query limit cancels a query that exceeds it. Charges can still apply for data already scanned.
 
-**References:** Athena Workgroups, Cost Controls
+**References:** [AWS 1](https://docs.aws.amazon.com/athena/latest/ug/workgroups-setting-control-limits-cloudwatch.html)
 </details>
 
 ---
@@ -566,6 +596,8 @@ D. Amazon Redshift Data Sharing
 - Redshift Data Sharing is for sharing data between Redshift clusters
 
 **References:** AWS Data Exchange, Data Sharing
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/data-exchange/latest/userguide/what-is.html)
 </details>
 
 ---
@@ -592,6 +624,8 @@ D. Amazon Athena
 - Athena is for querying, not access management
 
 **References:** AWS Lake Formation, Data Lake Security
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/lake-formation/latest/dg/viewing-permissions.html)
 </details>
 
 ---
@@ -618,6 +652,8 @@ D. AWS Glue
 - Glue is for ETL, not search/visualization
 
 **References:** Amazon OpenSearch Service, Log Analytics
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html)
 </details>
 
 ---
@@ -644,6 +680,8 @@ D. AWS Glue Streaming
 - Glue Streaming is for ETL, not Kafka management
 
 **References:** Amazon MSK, Streaming Data
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/msk/)
 </details>
 
 ---
@@ -666,6 +704,7 @@ D. Amazon SageMaker AI with a custom OCR model
 - Rekognition analyzes images and video and can read short text in photos, but it does not understand forms or tables
 - Comprehend analyzes text that has already been extracted, and a custom SageMaker AI model needs far more effort
 
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/textract/latest/dg/how-it-works-tables.html)
 </details>
 
 ---
@@ -688,6 +727,7 @@ D. Amazon Translate
 - Macie discovers sensitive data in S3 buckets, not in text flowing through an application
 - Translate changes the language, and a profiling job does not redact free text
 
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/comprehend/latest/dg/how-pii.html)
 </details>
 
 ---

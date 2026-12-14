@@ -28,6 +28,8 @@ D. Deploy using AWS Local Zones
 - Local Zones are for ultra-low latency but don't provide the same fault tolerance
 
 **References:** AWS Global Infrastructure, Well-Architected Framework - Reliability Pillar
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html)
 </details>
 
 ---
@@ -54,6 +56,8 @@ D. Multiple EC2 instances in different Regions
 - Option D is cost-ineffective and complex to manage
 
 **References:** CloudFront, Edge Locations, Global Infrastructure
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html)
 </details>
 
 ---
@@ -79,32 +83,31 @@ D. Configuration of security groups
 - Customers choose whether to encrypt, patch OS, and configure security
 
 **References:** AWS Shared Responsibility Model
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/wellarchitected/latest/framework/shared-responsibility.html)
 </details>
 
 ---
 
-### Question 4
-A startup company wants to deploy an application without managing servers, operating systems, or runtime environments. Which AWS service category best fits this requirement?
+### Question 4 <!-- revision: 2 -->
+A startup deploys a complete web application to a provider-managed platform. The provider maintains the operating system and runtime. The team supplies application code rather than individual event handlers. Which traditional cloud service model applies?
 
-A. Infrastructure as a Service (IaaS)  
-B. Platform as a Service (PaaS)  
-C. Software as a Service (SaaS)  
-D. Function as a Service (FaaS)  
+A. Infrastructure as a Service (IaaS)
+
+B. Platform as a Service (PaaS)
+
+C. Software as a Service (SaaS)
+
+D. On-premises hosting
 
 <details>
 <summary>Show Answer</summary>
 
 **Answer: B**
 
-**Explanation:**
-- PaaS services (like Elastic Beanstalk) abstract infrastructure management
-- Users deploy code without managing servers or OS
-- IaaS (like EC2) requires managing virtual machines
-- SaaS is fully managed applications (like Amazon WorkSpaces or Amazon Connect)
-- FaaS (like Lambda) is event-driven, not for full applications typically
-- PaaS is the best fit for deploying applications without infrastructure management
+**Explanation:** Platform as a Service lets the team deploy applications while the provider operates the platform. Infrastructure as a Service leaves more system management to the customer. Software as a Service supplies a finished application.
 
-**References:** AWS Service Categories, Cloud Computing Models
+**References:** [AWS 1](https://aws.amazon.com/types-of-cloud-computing/)
 </details>
 
 ---
@@ -131,6 +134,8 @@ D. Enable AWS CloudTrail
 - Primary control: select Region and don't configure cross-region services
 
 **References:** AWS Regions, Data Sovereignty, Compliance
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html)
 </details>
 
 ---
@@ -156,6 +161,8 @@ D. Performance Efficiency
 - Performance Efficiency focuses on using resources efficiently
 
 **References:** AWS Well-Architected Framework - Reliability Pillar
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/wellarchitected/2024-06-27/framework/rel-dp.html)
 </details>
 
 ---
@@ -181,6 +188,8 @@ D. AWS Cost and Usage Report
 - For estimation BEFORE deployment, Pricing Calculator is correct
 
 **References:** AWS Pricing Tools, Cost Management
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/pricing-calculator/)
 </details>
 
 ---
@@ -206,32 +215,31 @@ D. AWS Wavelength Zone
 - Regular Regions/AZs may not meet ultra-low latency requirements
 
 **References:** AWS Local Zones, Global Infrastructure
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/local-zones/latest/ug/how-local-zones-work.html)
 </details>
 
 ---
 
-### Question 9
-Which AWS service provides a unified interface to manage multiple AWS accounts within an organization?
+### Question 9 <!-- revision: 2 -->
+A company needs to group AWS accounts into organizational units and consolidate their bills. Which service provides these account structures directly?
 
-A. AWS IAM  
-B. AWS Organizations  
-C. AWS Control Tower  
-D. AWS Systems Manager  
+A. AWS IAM
+
+B. AWS Organizations
+
+C. AWS Control Tower
+
+D. AWS Systems Manager
 
 <details>
 <summary>Show Answer</summary>
 
 **Answer: B**
 
-**Explanation:**
-- AWS Organizations centrally manages multiple AWS accounts
-- Provides consolidated billing, account creation, and policy management
-- IAM manages permissions within an account
-- Control Tower sets up multi-account environments (uses Organizations underneath)
-- Systems Manager manages AWS resources, not accounts
-- Direct answer for multi-account management: Organizations
+**Explanation:** AWS Organizations groups accounts under a common management account and supports consolidated billing. Control Tower can use these structures to govern a landing zone.
 
-**References:** AWS Organizations, Account Management
+**References:** [AWS 1](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html)
 </details>
 
 ---
@@ -257,32 +265,31 @@ D. Implement feedback loops
 - Option D relates to Operational Excellence pillar
 
 **References:** AWS Well-Architected Framework - Security Pillar Design Principles
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/security.html)
 </details>
 
 ---
 
-### Question 11
-A company wants to use AWS CLI to manage resources but wants to avoid embedding long-term credentials in their scripts. What is the BEST practice?
+### Question 11 <!-- revision: 2 -->
+An EC2 instance runs an AWS CLI script that reads objects from one S3 prefix. How should the script authenticate without storing long-term credentials?
 
-A. Use root account credentials  
-B. Create an IAM user and store credentials in the script  
-C. Use IAM roles with temporary security credentials  
-D. Use access keys without secret keys  
+A. Use root account credentials
+
+B. Create an IAM user and store credentials in the script
+
+C. Use IAM roles with temporary security credentials
+
+D. Use access keys without secret keys
 
 <details>
 <summary>Show Answer</summary>
 
 **Answer: C**
 
-**Explanation:**
-- IAM roles provide temporary security credentials via AWS STS
-- Credentials rotate automatically, enhancing security
-- Never use root account credentials for daily tasks
-- Never hardcode credentials in scripts
-- Access keys always require secret keys
-- Best practice: IAM roles with temporary credentials
+**Explanation:** Attach an IAM role through an instance profile and grant only the required S3 actions. The CLI can obtain temporary role credentials automatically. Storing an IAM user key in the script creates a separate secret to distribute and rotate.
 
-**References:** IAM Best Practices, AWS CLI Security
+**References:** [AWS 1](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html)
 </details>
 
 ---
@@ -309,6 +316,8 @@ E. Automatic failover between Regions
 - E is incorrect: Failover is NOT automatic, requires architecture design
 
 **References:** AWS Regions, Global Infrastructure Benefits
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html)
 </details>
 
 ---
@@ -335,6 +344,8 @@ D. Rely on AWS Support to handle all failures
 - Proper approach: graceful degradation, automatic recovery
 
 **References:** AWS Well-Architected Framework - Reliability Pillar
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/wellarchitected/2024-06-27/framework/rel-dp.html)
 </details>
 
 ---
@@ -359,6 +370,8 @@ D. Edge Locations are the same as Availability Zones
 - Used for content delivery AND edge computing (Lambda@Edge, CloudFront Functions)
 
 **References:** AWS Global Infrastructure - Edge Locations
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html)
 </details>
 
 ---
@@ -385,6 +398,8 @@ D. AWS Trusted Advisor
 - For threshold alerts: AWS Budgets
 
 **References:** AWS Budgets, Cost Management
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-best-practices.html)
 </details>
 
 ---
@@ -409,6 +424,8 @@ D. Third-party vendors
 - Customer patches OS, applications, data encryption
 
 **References:** AWS Shared Responsibility Model - EC2
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/wellarchitected/latest/framework/shared-responsibility.html)
 </details>
 
 ---
@@ -435,32 +452,31 @@ D. AWS Direct Connect
 - For 5G mobile: Wavelength
 
 **References:** AWS Wavelength, Edge Computing
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/wavelength/)
 </details>
 
 ---
 
-### Question 18
-Which pillar of the AWS Well-Architected Framework includes the principle "Stop guessing your capacity needs"?
+### Question 18 <!-- revision: 2 -->
+A team replaces fixed capacity forecasts with automatic scaling based on observed demand. Which Well-Architected pillar includes this design principle?
 
-A. Cost Optimization  
-B. Performance Efficiency  
-C. Reliability  
-D. Operational Excellence  
+A. Cost Optimization
+
+B. Performance Efficiency
+
+C. Reliability
+
+D. Operational Excellence
 
 <details>
 <summary>Show Answer</summary>
 
 **Answer: C**
 
-**Explanation:**
-- "Stop guessing capacity" is a design principle of the Reliability pillar
-- Resource saturation is a common cause of failure; monitor demand and automate adding or removing resources (Auto Scaling)
-- The other Reliability principles: automatically recover from failure, test recovery procedures, scale horizontally, manage change through automation
-- Performance Efficiency focuses on selecting and using resources efficiently
-- Cost Optimization focuses on eliminating waste
-- Operational Excellence focuses on running/monitoring
+**Explanation:** The Reliability pillar recommends monitoring demand and adjusting capacity before saturation causes failures. Scaling can also affect cost, but this question asks which pillar defines the principle.
 
-**References:** AWS Well-Architected Framework - Reliability Pillar
+**References:** [AWS 1](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/design-principles.html)
 </details>
 
 ---
@@ -487,6 +503,8 @@ D. AWS Resource Groups
 - Resource Groups organize resources, not billing
 
 **References:** AWS Organizations, Consolidated Billing
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html)
 </details>
 
 ---
@@ -513,6 +531,8 @@ D. To reduce data transfer costs
 - Core purpose: resilience and availability
 
 **References:** AWS Availability Zones, High Availability Architecture
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html)
 </details>
 
 ---
@@ -540,6 +560,8 @@ D. AWS Systems Manager
 - Systems Manager (D) is for operations, not multi-account management
 
 **References:** AWS Organizations, Multi-Account Strategy
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html)
 </details>
 
 ---
@@ -584,6 +606,8 @@ D. Use AWS Firewall Manager to block region access
 ```
 
 **References:** Service Control Policies, AWS Organizations, Region Restrictions
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html)
 </details>
 
 ---
@@ -617,6 +641,8 @@ D. SCPs can only be applied to individual accounts, not OUs
 - Yes: Inherited down the hierarchy
 
 **References:** Service Control Policies, Permission Boundaries
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html)
 </details>
 
 ---
@@ -662,6 +688,8 @@ D. AWS Service Catalog
 - Experienced AWS team
 
 **References:** AWS Control Tower, Landing Zone, Multi-Account Governance
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/controltower/latest/controlreference/control-behavior.html)
 </details>
 
 ---
@@ -704,6 +732,8 @@ D. AWS PrivateLink
 - Prefix lists
 
 **References:** AWS Resource Access Manager, VPC Subnet Sharing, Centralized Networking
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/ram/latest/userguide/getting-started-sharing.html)
 </details>
 
 ---
@@ -738,6 +768,8 @@ D. SCPs enable cost savings automatically
 - Reserved Instance sharing
 
 **References:** AWS Organizations, Consolidated Billing, Volume Pricing
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html)
 </details>
 
 ---
@@ -781,6 +813,8 @@ D. Organizational Lock
 - Restrict root user actions
 
 **References:** Service Control Policies, Organization Governance
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html)
 </details>
 
 ---

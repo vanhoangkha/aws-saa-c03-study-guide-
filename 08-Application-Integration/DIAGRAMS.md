@@ -17,7 +17,7 @@ graph TB
     subgraph FIFO_Queue_Group["FIFO Queue"]
         FIFO["SQS FIFO Queue<br/>name.fifo"]
         
-        FIFO_Features["Features:<br/>300 API calls/sec per action<br/>3,000 msg/sec with batching<br/>High throughput mode: much higher<br/>Exactly-once processing<br/>Strict ordering<br/>Deduplication"]
+        FIFO_Features["Features:<br/>300 API calls/sec per action<br/>3,000 msg/sec with batching<br/>High throughput mode: much higher<br/>Ordering per message group<br/>5-minute send deduplication"]
         
         FIFO_Use["Use Cases:<br/>• Banking transactions<br/>• Order processing<br/>• Strict ordering required<br/>• No duplicates allowed"]
     end
@@ -40,15 +40,15 @@ sequenceDiagram
     participant Consumer2 as Consumer 2
     
     Producer->>SQS: SendMessage
-    SQS->>SQS: Store message (retention: 4 days default(
+    SQS->>SQS: Store message (retention: 4 days default)
     
     Consumer1->>SQS: ReceiveMessage
     SQS->>Consumer1: Return message
-    SQS->>SQS: Start Visibility Timeout (30s default(
+    SQS->>SQS: Start Visibility Timeout (30s default)
     Note over SQS: Message invisible to other consumers
     
     Consumer2->>SQS: ReceiveMessage
-    SQS->>Consumer2: No messages (invisible(
+    SQS->>Consumer2: No messages (invisible)
     
     alt Processing Success
         Consumer1->>Consumer1: Process message
@@ -115,21 +115,21 @@ sequenceDiagram
     participant Consumer
     participant SQS as SQS Queue
     
-    Note over Consumer,SQS: Short Polling (ReceiveMessageWaitTimeSeconds = 0(
+    Note over Consumer,SQS: Short Polling (ReceiveMessageWaitTimeSeconds = 0)
     
     loop Every second
         Consumer->>SQS: ReceiveMessage
-        SQS->>Consumer: Empty response (if no messages(
+        SQS->>Consumer: Empty response (if no messages)
         Note over Consumer: API call cost incurred
     end
     
-    Note over Consumer,SQS: Long Polling (ReceiveMessageWaitTimeSeconds = 1-20(
+    Note over Consumer,SQS: Long Polling (ReceiveMessageWaitTimeSeconds = 1-20)
     
-    Consumer->>SQS: ReceiveMessage (wait up to 20s(
+    Consumer->>SQS: ReceiveMessage (wait up to 20s)
     Note over SQS: Wait for messages to arrive
     
     alt Messages arrive within wait time
-        SQS->>Consumer: Return messages (1-10 messages(
+        SQS->>Consumer: Return messages (1-10 messages)
     else No messages within wait time
         SQS->>Consumer: Empty response after 20s
     end

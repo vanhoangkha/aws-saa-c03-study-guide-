@@ -153,7 +153,7 @@ sequenceDiagram
     participant RDS as RDS Instance
     participant AutoBackup as Automated Backups
     participant Snapshot as Manual Snapshots
-    participant S3 as S3 (Behind the scenes(
+    participant S3 as S3 (Behind the scenes)
     participant Restore as New RDS Instance
     
     Note over RDS,S3: Automated Backups
@@ -171,7 +171,7 @@ sequenceDiagram
     
     RDS->>Snapshot: User triggers snapshot
     Snapshot->>S3: Store snapshot
-    Note over Snapshot: Retention: Forever (until manually deleted(
+    Note over Snapshot: Retention: Forever (until manually deleted)
     
     Note over RDS,S3: Point-in-Time Recovery
     
@@ -508,7 +508,7 @@ sequenceDiagram
     DDB->>Stream: Create Stream Record
     Note over Stream: Record contains:<br/>• New image<br/>• Old image<br/>• Keys only<br/>• New and old images
     
-    Stream->>Lambda: Trigger Lambda (Event Source Mapping(
+    Stream->>Lambda: Trigger Lambda (Event Source Mapping)
     Note over Lambda: Process stream record<br/>Batch processing
     
     Lambda->>Target: Send to SES/SNS/S3/etc

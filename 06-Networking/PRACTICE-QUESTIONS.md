@@ -33,6 +33,8 @@ D. Amazon Route 53
 - **NAT Gateway**: Outbound internet for private subnets
 
 **References:** Amazon VPC, VPC Fundamentals
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html)
 </details>
 
 ---
@@ -72,40 +74,31 @@ D. VPC Peering
 3. Route 0.0.0.0/0 to NAT Gateway
 
 **References:** NAT Gateway, Private Subnet Internet Access
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html)
 </details>
 
 ---
 
-### Question 3
-A company has a VPC with CIDR 10.0.0.0/16. They want to divide it into subnets. How many IP addresses are available in a /24 subnet?
+### Question 3 <!-- revision: 2 -->
+A company creates a standard IPv4 /24 subnet inside 10.0.0.0/16 in Amazon VPC. How many addresses can it assign to resources?
 
-A. 128  
-B. 256  
-C. 251  
-D. 254  
+A. 128
+
+B. 256
+
+C. 251
+
+D. 254
 
 <details>
 <summary>Show Answer</summary>
 
 **Answer: C**
 
-**Explanation:**
-- **/24 subnet** has 256 total IP addresses (2^8)
-- **AWS reserves 5 IP addresses** in each subnet:
-  - .0: Network address
-  - .1: VPC router
-  - .2: DNS server
-  - .3: Future use
-  - .255: Broadcast
+**Explanation:** A /24 has 256 addresses. AWS reserves the first four addresses and the last address in this subnet, leaving 251 assignable addresses.
 
-- **Available**: 256 - 5 = **251 IP addresses**
-
-**CIDR Calculations**:
-- /16: 65,536 IPs (65,531 usable)
-- /24: 256 IPs (251 usable)
-- /28: 16 IPs (11 usable)
-
-**References:** VPC CIDR, Subnet Sizing
+**References:** [AWS 1](https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html)
 </details>
 
 ---
@@ -143,6 +136,8 @@ D. VPN Connection
 - Policy control
 
 **References:** VPC Endpoints, Private Connectivity
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html)
 </details>
 
 ---
@@ -184,6 +179,8 @@ D. VPC Peering
 - Compliance requirements
 
 **References:** AWS Direct Connect, Hybrid Connectivity
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/directconnect/latest/UserGuide/WorkingWithConnections.html)
 </details>
 
 ---
@@ -222,39 +219,31 @@ D. Internet Gateway
 - Complex with many VPCs (N*(N-1)/2 connections)
 
 **References:** AWS Transit Gateway, VPC Connectivity
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/transit-gateway.html)
 </details>
 
 ---
 
-### Question 7
-An application needs to resolve domain names. Where should the DNS server be configured in a VPC?
+### Question 7 <!-- revision: 2 -->
+An IPv4 VPC has primary CIDR 10.20.0.0/16 and a subnet 10.20.8.0/24. DNS support is enabled. Which address within the primary CIDR reaches the built-in Route 53 Resolver?
 
-A. Custom DNS server on EC2  
-B. Use AWS-provided DNS at .2 address  
-C. Use Route 53 Resolver  
-D. Both B and C  
+A. 10.20.8.2
+
+B. 10.20.0.2
+
+C. 10.20.0.1
+
+D. 10.20.8.1
 
 <details>
 <summary>Show Answer</summary>
 
-**Answer: D**
+**Answer: B**
 
-**Explanation:**
-- **VPC DNS** is available at base IP + 2 (e.g., 10.0.0.2)
-- **Route 53 Resolver** provides DNS resolution
-  - Resolves AWS resources
-  - Forwards to on-premises DNS
-  - Inbound/outbound endpoints
+**Explanation:** AmazonProvidedDNS and Route 53 Resolver refer to the same built-in resolver. The VPC address is the primary network base plus two. Using the subnet base instead gives the wrong address. The resolver is also reachable at 169.254.169.253.
 
-**DNS Options**:
-- **AWS-provided DNS**: Default, automatic
-- **Route 53 Resolver**: Advanced, hybrid scenarios
-- **Custom DNS**: Full control, more management
-
-**enableDnsHostnames**: EC2 instances get public DNS names
-**enableDnsSupport**: Amazon-provided DNS enabled
-
-**References:** VPC DNS, Route 53 Resolver
+**References:** [AWS 1](https://docs.aws.amazon.com/vpc/latest/userguide/AmazonDNS-concepts.html)
 </details>
 
 ---
@@ -296,6 +285,8 @@ E. Network ACLs
 - **GuardDuty**: Threat detection, not prevention
 
 **References:** AWS Shield, AWS WAF, DDoS Protection
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/waf-or-shield.html)
 </details>
 
 ---
@@ -331,46 +322,31 @@ D. Disable health checks
 - Consider application startup time
 
 **References:** ELB Health Checks, Health Check Configuration
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html)
 </details>
 
 ---
 
-### Question 10
-A company wants to route traffic based on the geographic location of users. Which Route 53 routing policy should be used?
+### Question 10 <!-- revision: 2 -->
+A site needs different DNS responses for visitors in specific countries, regardless of which endpoint has lower latency. Which Route 53 policy fits?
 
-A. Simple Routing  
-B. Weighted Routing  
-C. Geolocation Routing  
-D. Latency-based Routing  
+A. Simple Routing
+
+B. Weighted Routing
+
+C. Geolocation Routing
+
+D. Latency-based Routing
 
 <details>
 <summary>Show Answer</summary>
 
 **Answer: C**
 
-**Explanation:**
-- **Geolocation Routing** routes based on user's geographic location
-- Routes by continent, country, or state
-- Use cases: Content localization, compliance, load distribution
+**Explanation:** Geolocation routing can select records by country. Configure a default record for unmatched locations. Latency-based routing chooses by network performance and cannot enforce the same country mapping.
 
-**Route 53 Routing Policies**:
-
-| Policy | Use Case |
-|--------|----------|
-| **Simple** | Single resource |
-| **Weighted** | A/B testing, gradual rollout |
-| **Latency** | Best performance for users |
-| **Failover** | Active-passive DR |
-| **Geolocation** | Route by user location |
-| **Geoproximity** | Route by resource location + bias |
-| **IP-based** | Route by client IP range |
-| **Multivalue** | Multiple IPs, health checks |
-
-**Geolocation vs Latency**:
-- **Geolocation**: Based on WHERE user is
-- **Latency**: Based on WHICH region has lowest latency
-
-**References:** Route 53 Routing Policies, Geolocation Routing
+**References:** [AWS 1](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-geo.html)
 </details>
 
 ---
@@ -405,6 +381,8 @@ D. Allow all traffic outbound
 | **Evaluation** | All rules | Ordered rules |
 
 **References:** Security Groups, Stateful Firewalls
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html)
 </details>
 
 ---
@@ -443,6 +421,8 @@ D. Route 53 DNS filtering
 - **WAF**: Application-level, geographic blocking, rate limiting
 
 **References:** Network ACLs, AWS WAF, IP Blocking
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/prescriptive-guidance/latest/robust-network-design-control-tower/nacl.html)
 </details>
 
 ---
@@ -484,6 +464,8 @@ D. VPN Connection
 - Need transitive routing
 
 **References:** VPC Peering, VPC Connectivity
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/vpc/latest/peering/working-with-vpc-peering.html)
 </details>
 
 ---
@@ -519,6 +501,8 @@ D. Health Checks
 - True stateless architecture
 
 **References:** Sticky Sessions, Session Persistence
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html)
 </details>
 
 ---
@@ -554,6 +538,8 @@ D. S3 bucket name matching domain
 - Can use wildcard (*.example.com)
 
 **References:** CloudFront Custom Domains, ACM with CloudFront
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cnames-and-https-requirements.html)
 </details>
 
 ---
@@ -590,44 +576,31 @@ D. Both B and C (Maximum redundancy)
 - Protection against location/connection failures
 
 **References:** Direct Connect High Availability, Hybrid Network HA
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/directconnect/latest/UserGuide/disaster-recovery-resiliency.html)
 </details>
 
 ---
 
-### Question 17
-An application needs to resolve private DNS names between on-premises network and AWS VPC. What should be configured?
+### Question 17 <!-- revision: 2 -->
+On-premises DNS servers need to forward queries to AWS for a private hosted zone associated with a VPC. Which AWS resource should receive the forwarded queries?
 
-A. VPC Peering  
-B. Route 53 Private Hosted Zone  
-C. Route 53 Resolver Endpoints  
-D. AWS PrivateLink  
+A. VPC Peering
+
+B. Route 53 Private Hosted Zone
+
+C. Route 53 Resolver inbound endpoint
+
+D. AWS PrivateLink
 
 <details>
 <summary>Show Answer</summary>
 
 **Answer: C**
 
-**Explanation:**
-- **Route 53 Resolver Endpoints** enable DNS resolution between on-premises and AWS
-- **Inbound Endpoints**: On-premises queries AWS resources
-- **Outbound Endpoints**: AWS queries on-premises resources
+**Explanation:** Create an inbound Route 53 Resolver endpoint and configure conditional forwarding on the local DNS servers to its IP addresses. An outbound endpoint handles the opposite direction. A private hosted zone alone does not establish this forwarding path.
 
-**Endpoint Types**:
-- **Inbound**: On-premises → AWS VPC
-- **Outbound**: AWS VPC → On-premises (with forwarding rules)
-
-**Configuration**:
-1. Create inbound/outbound endpoints in VPC
-2. Configure forwarding rules
-3. Update on-premises DNS to forward to inbound endpoint
-4. Create rules to forward to on-premises DNS
-
-**Use Cases**:
-- Hybrid cloud DNS resolution
-- Migrate workloads with DNS dependencies
-- Unified naming across environments
-
-**References:** Route 53 Resolver, Hybrid DNS
+**References:** [AWS 1](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-overview-forward-network-to-vpc.html)
 </details>
 
 ---
@@ -669,6 +642,8 @@ D. VPN Connection
 - Marketplace applications
 
 **References:** AWS PrivateLink, VPC Endpoint Services
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/vpc/latest/userguide/endpoint-services-overview.html)
 </details>
 
 ---
@@ -715,6 +690,8 @@ D. Elastic Load Balancing
 - Non-HTTP applications
 
 **References:** AWS Global Accelerator, Global Traffic Management
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/global-accelerator/latest/dg/introduction-components.html)
 </details>
 
 ---
@@ -758,6 +735,8 @@ D. NACLs don't support rate limiting, use WAF
 4. ElastiCache for session/data
 
 **References:** AWS WAF Rate Limiting, DDoS Protection
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-rate-based-caveats.html)
 </details>
 
 ---
@@ -784,6 +763,8 @@ D. AWS Direct Connect
 - Direct Connect is for dedicated network connectivity
 
 **References:** AWS Wavelength, Edge Computing
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/wavelength/)
 </details>
 
 ---
@@ -806,6 +787,7 @@ D. Move the application to an S3 static website endpoint
 - The ALB stays internal, so it has no public endpoint at all
 - A prefix list restricts access but the ALB is still internet-facing; an NLB with Elastic IPs is public; a static website cannot run the application
 
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-vpc-origins.html)
 </details>
 
 ---
@@ -828,6 +810,7 @@ D. Site-to-Site VPN connections between VPCs
 - Auth policies use IAM to control which services can call which
 - VPC peering and Transit Gateway routing do not work with overlapping CIDRs and need route management; VPNs between VPCs add even more overhead
 
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/vpc-lattice/latest/ug/service-networks.html)
 </details>
 
 ---

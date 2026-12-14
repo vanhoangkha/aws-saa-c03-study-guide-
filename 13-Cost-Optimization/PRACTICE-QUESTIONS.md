@@ -29,6 +29,8 @@ D. Spot Instances
 - 1-year RI provides lower discount than 3-year
 
 **References:** Reserved Instances, Cost Optimization
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts-reserved-instances-application.html)
 </details>
 
 ---
@@ -56,6 +58,8 @@ D. Dedicated Hosts
 - Dedicated Hosts are most expensive
 
 **References:** Spot Instances, Fault-Tolerant Workloads
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/how-spot-instances-work.html)
 </details>
 
 ---
@@ -85,6 +89,8 @@ D. Use S3 Intelligent-Tiering for all data
 **Savings:** 500 TB × ($0.023 - $0.00099) × 12 months = ~$132,000/year
 
 **References:** S3 Lifecycle Policies, S3 Glacier Deep Archive
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html)
 </details>
 
 ---
@@ -112,6 +118,8 @@ D. On-Demand Instances
 - On-Demand provides no discount
 
 **References:** Compute Savings Plans, Flexible Pricing
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html)
 </details>
 
 ---
@@ -139,6 +147,8 @@ D. Both B and C
 - Using both tools provides comprehensive insights
 
 **References:** Cost Explorer, Trusted Advisor, Right-Sizing
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/awssupport/latest/user/compute-optimizer-with-trusted-advisor.html)
 </details>
 
 ---
@@ -167,6 +177,8 @@ D. Manually stop instances daily
 **Savings:** Running 45/168 hours = 73% time savings
 
 **References:** Instance Scheduler, Cost Optimization
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/solutions/latest/instance-scheduler-on-aws/solution-overview.html)
 </details>
 
 ---
@@ -193,6 +205,8 @@ D. AWS Marketplace
 - Marketplace is for purchasing software
 
 **References:** AWS Organizations, Consolidated Billing
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html)
 </details>
 
 ---
@@ -220,6 +234,8 @@ D. S3 Glacier for all objects
 - Glacier has retrieval delays for frequent access
 
 **References:** S3 Intelligent-Tiering, Unknown Access Patterns
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html)
 </details>
 
 ---
@@ -247,6 +263,8 @@ D. AWS Cost and Usage Report
 - Cost and Usage Report is for detailed analysis
 
 **References:** Cost Explorer, Cost Forecasting
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/cost-management/latest/userguide/ce-forecast.html)
 </details>
 
 ---
@@ -273,34 +291,31 @@ D. Convertible RI, 1-year, Partial Upfront
 - Partial/No Upfront have lower discounts
 
 **References:** Reserved Instances, Discount Maximization
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts-reserved-instances-application.html)
 </details>
 
 ---
 
-### Question 11
-An RDS database runs continuously but only needs Multi-AZ during business hours for high availability. How can costs be optimized?
+### Question 11 <!-- revision: 2 -->
+An application requires automatic database failover to another Availability Zone at all hours. It has no read-scaling requirement. Which RDS configuration provides a single synchronous standby without additional readable replicas?
 
-A. This is not possible; Multi-AZ cannot be toggled  
-B. Disable Multi-AZ outside business hours, re-enable during business hours  
-C. Use Aurora Serverless  
-D. Use read replicas instead of Multi-AZ  
+A. Single-AZ DB instance
+
+B. Multi-AZ DB instance deployment
+
+C. Multi-AZ DB cluster with two readable standbys
+
+D. Single-AZ instance with a manual snapshot schedule
 
 <details>
 <summary>Show Answer</summary>
 
 **Answer: B**
 
-**Explanation:**
-- Multi-AZ can be enabled/disabled (converting to Multi-AZ causes no downtime, though latency can rise while the standby syncs)
-- For non-production databases, can disable outside business hours
-- Reduces costs by ~50% when disabled
-- Can be scripted/automated with Lambda
-- Aurora Serverless has different use case
-- Read replicas don't provide automatic failover
+**Explanation:** An RDS Multi-AZ DB instance deployment maintains one standby for failover. That standby does not serve reads. A Multi-AZ DB cluster has two readable standbys. Disabling redundancy overnight would violate the availability requirement.
 
-**Note:** This is only suitable for non-production workloads
-
-**References:** RDS Multi-AZ, Cost Optimization
+**References:** [AWS 1](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html)
 </details>
 
 ---
@@ -328,35 +343,31 @@ D. Create separate VPCs for each department
 - VPCs don't enable cost tracking
 
 **References:** Cost Allocation Tags, Cost Tracking
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-allocation-tags-timeline.html)
 </details>
 
 ---
 
-### Question 13
-A Lambda function is configured with 3008 MB memory but only uses 512 MB. The function runs 10 million times per month. What should be done to optimize costs?
+### Question 13 <!-- revision: 2 -->
+A Lambda function configured with 3,008 MB reports peak memory usage near 512 MB. It has a strict latency objective. What should the team do before lowering its memory setting?
 
-A. Increase memory to 10 GB  
-B. Reduce memory allocation to 512 MB  
-C. Switch to EC2  
-D. Keep current configuration  
+A. Increase memory to 10 GB
+
+B. Benchmark several memory settings and compare latency and cost per successful request.
+
+C. Switch to EC2
+
+D. Keep current configuration
 
 <details>
 <summary>Show Answer</summary>
 
 **Answer: B**
 
-**Explanation:**
-- Lambda charges based on GB-seconds (memory × duration)
-- Allocating 3008 MB when only 512 MB is used wastes money
-- Reducing to 512 MB reduces cost per invocation ~6x if duration stays the same (CPU scales with memory, so test the new setting)
-- Right-sizing memory is critical for Lambda cost optimization
-- Increasing memory increases costs
-- EC2 adds operational overhead
-- Current configuration is wasteful
+**Explanation:** CPU capacity changes with configured memory. A lower setting can increase duration or cause memory failures. Compare execution time, errors and cost per successful invocation under representative load, then choose a configuration that meets the latency target.
 
-**Calculation:** 3008 MB vs 512 MB = 5.86x cost reduction
-
-**References:** Lambda Pricing, Right-Sizing
+**References:** [AWS 1](https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-configuration.html)
 </details>
 
 ---
@@ -384,6 +395,8 @@ D. Savings Plans recommendations
 - Savings Plans recommendations compare to RIs
 
 **References:** Reserved Instance Utilization, Cost Explorer
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/cost-management/latest/userguide/ce-default-reports.html)
 </details>
 
 ---
@@ -411,6 +424,8 @@ D. Use larger EC2 instances
 - Instance size doesn't affect transfer costs
 
 **References:** CloudFront, Data Transfer Costs
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html)
 </details>
 
 ---
@@ -438,57 +453,54 @@ D. AWS Trusted Advisor
 - Trusted Advisor provides recommendations
 
 **References:** AWS Budgets, Cost Alerts
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-best-practices.html)
 </details>
 
 ---
 
-### Question 17
-A company has a mix of Convertible and Standard Reserved Instances. They want to change instance families due to application changes. Which RIs can be modified?
+### Question 17 <!-- revision: 2 -->
+A company wants to exchange an EC2 Reserved Instance for one in a different instance family under the EC2 exchange rules. Which offering supports this operation?
 
-A. Only Standard RIs  
-B. Only Convertible RIs  
-C. Both can be modified  
-D. Neither can be modified  
+A. Only Standard RIs
+
+B. Only Convertible RIs
+
+C. Both Standard and Convertible RIs
+
+D. Neither offering
 
 <details>
 <summary>Show Answer</summary>
 
 **Answer: B**
 
-**Explanation:**
-- Convertible RIs can be exchanged for a different instance family, OS, and tenancy
-- Provides flexibility for changing requirements
-- Standard RIs cannot change instance family
-- Standard RIs can be modified (for example AZ, scope, or size within the same family) but not exchanged
-- Trade-off: Convertible RIs have lower discount (66% vs 72%)
+**Explanation:** A Convertible Reserved Instance can be exchanged for another eligible configuration, including a different instance family, subject to exchange requirements. Modifying attributes of a reservation and exchanging the reservation are distinct operations.
 
-**References:** Reserved Instances, Convertible vs Standard
+**References:** [AWS 1](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ri-convertible-exchange.html)
 </details>
 
 ---
 
-### Question 18
-A database requires 3000 IOPS consistently. Currently using GP3 with 16,000 IOPS provisioned. What should be done to optimize costs?
+### Question 18 <!-- revision: 2 -->
+A database on EC2 uses an EBS gp3 volume provisioned for 16,000 IOPS. Tests confirm that 3,000 IOPS and baseline throughput meet peak requirements. What lowers IOPS cost without changing volume type?
 
-A. Switch to GP2  
-B. Reduce provisioned IOPS to 3000 on GP3  
-C. Switch to Magnetic storage  
-D. Keep current configuration  
+A. Switch to GP2
+
+B. Reduce provisioned IOPS to 3000 on GP3
+
+C. Switch to Magnetic storage
+
+D. Keep current configuration
 
 <details>
 <summary>Show Answer</summary>
 
 **Answer: B**
 
-**Explanation:**
-- GP3 allows independent provisioning of IOPS
-- Reduce from 16,000 to 3,000 IOPS to reduce costs (3,000 IOPS is the gp3 baseline included in the storage price)
-- Still provides required performance
-- GP2 IOPS scale with volume size (less flexible)
-- Magnetic storage has unpredictable performance
-- Current configuration over-provisions by 5x
+**Explanation:** A gp3 volume includes 3,000 baseline IOPS. Reducing the configured IOPS to that level avoids charges for additional IOPS. Validate both IOPS and throughput requirements before changing the volume.
 
-**References:** EBS GP3, Cost Optimization
+**References:** [AWS 1](https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html)
 </details>
 
 ---
@@ -515,6 +527,8 @@ D. AWS Budgets
 - Budgets sets limits but doesn't identify waste
 
 **References:** Trusted Advisor, Resource Cleanup
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/awssupport/latest/user/compute-optimizer-with-trusted-advisor.html)
 </details>
 
 ---
@@ -542,6 +556,8 @@ D. Manual scaling with CloudWatch alarms
 - Manual scaling is slow and error-prone
 
 **References:** Auto Scaling, Spot Instances, Cost Optimization
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/how-spot-instances-work.html)
 </details>
 
 ---

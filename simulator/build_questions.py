@@ -23,6 +23,10 @@ def stem_of(text):
     s = re.split(r"^\*\*Options:\*\*|^[A-F][\.\)] ", text, flags=re.M)[0]
     return re.sub(r"\n---\s*$", "", s).strip()
 
+def sources(text):
+    return re.findall(r"\[AWS \d+\]\((https://(?:docs\.)?aws\.amazon\.com/[^\s)]+)\)", text)
+
+
 def module_parse(path):
     mod = re.sub(r"^\d+-", "", path.parent.name).replace("-", " ")
     out, skipped = [], []
@@ -34,9 +38,11 @@ def module_parse(path):
         ans = re.findall(r"[A-F]", am.group(1)) if am else []
         if not ans or len(opts) < 2 or not all(a in opts for a in ans):
             skipped.append((mod, n)); continue
-        em = re.search(r"\*\*Explanation:?\*\*:?\s*(.*?)(?=\n\*\*(?:Key Points|References|Memory|Exam)|\n</details>|\Z)", body, re.S)
+        em = re.search(r"\*\*Explanation:?\*\*:?\s*(.*?)(?=\n\*\*(?:Key Points|References|Memory|Exam|AWS reading)|\n</details>|\Z)", body, re.S)
         out.append(dict(id=f"{path.parent.name[:2]}-{n}", q=stem_of(body.split("<details>")[0]), options=opts, answer=ans,
                         explanation=clean_expl(em.group(1)) if em else "", module=mod, multi=len(ans) > 1))
+        if links := sources(body):
+            out[-1]["sources"] = links
     return out, skipped
 
 CAT = {"Auto Scaling & High Availability": "Compute", "Storage & Data Management": "Storage", "Databases": "Database",
@@ -53,19 +59,34 @@ def practice_parse(path):  # 14-Practice: "(correct)" marks the correct option, 
         for k, v in options(head).items():
             if "(correct)" in v: ans.append(k)
             opts[k] = v.replace("(correct)", "").strip()
-        em = re.search(r"\*\*Explanation:\*\*\s*(.*?)(?=\n---|\Z)", blk, re.S)
+        em = re.search(r"\*\*Explanation:\*\*\s*(.*?)(?=\n\*\*References:|\n---|\Z)", blk, re.S)
         if not ans or len(opts) < 2: skipped.append((cat, n)); continue
         out.append(dict(id=f"14-{n}", q=stem_of(head.split("\n", 1)[1]), options=opts, answer=ans,
                         explanation=clean_expl(em.group(1)) if em else "", module=CAT.get(cat, cat), multi=len(ans) > 1))
+        if links := sources(blk):
+            out[-1]["sources"] = links
     return out, skipped
 
 allq, skipped = [], []
 for p in sorted(ROOT.glob("[0-9][0-9]-*/PRACTICE-QUESTIONS.md")):
-    q, s = (practice_parse if p.parent.name.startswith("14-") else module_parse)(p); allq += q; skipped += s
+    revisions = dict(re.findall(r"^#{3,4} Question (\d+).*?<!-- revision: (\d+) -->", p.read_text(encoding="utf-8"), re.M))
+    q, s = (practice_parse if p.parent.name.startswith("14-") else module_parse)(p)
+    for item in q:
+        number = item["id"].split("-")[1]
+        if number in revisions:
+            item["revision"] = int(revisions[number])
+    allq.extend(q)
+    skipped.extend(s)
 duplicates = [key for key, count in Counter(q["id"] for q in allq).items() if count > 1]
 if skipped or duplicates or len(allq) < 65:
     raise SystemExit(f"Invalid bank: {len(allq)} questions, skipped={skipped}, duplicates={duplicates}")
 for q in allq:
+    if not q.get("sources"):
+        raise SystemExit(f"Missing AWS reference for {q['id']}")
+    if not q["q"] or not q["explanation"] or not all(q["options"].values()):
+        raise SystemExit(f"Incomplete question {q['id']}")
+    if len(set(q["answer"])) != len(q["answer"]):
+        raise SystemExit(f"Repeated answer in {q['id']}")
     q["why"], q["others"] = structure(q["explanation"], q["answer"], q["options"][q["answer"][0]])
 (pathlib.Path(__file__).parent / "questions.js").write_text("window.QUESTIONS = " + json.dumps(allq, indent=1, ensure_ascii=False) + ";\n", encoding="utf-8", newline="\n")
 print(len(allq), "questions;", sum(q["multi"] for q in allq), "multi; skipped", skipped)

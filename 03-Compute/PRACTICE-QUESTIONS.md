@@ -33,6 +33,8 @@ D. Dedicated Hosts
 - Best for: Stateless, fault-tolerant, flexible workloads
 
 **References:** EC2 Pricing Models, Spot Instances
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/how-spot-instances-work.html)
 </details>
 
 ---
@@ -70,6 +72,8 @@ aws autoscaling put-scheduled-update-group-action \
 - **Scheduled = Proactive, Target/Step/Simple = Reactive**
 
 **References:** Auto Scaling Policies, Scheduled Scaling
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/autoscaling/ec2/userguide/scaling-overview.html)
 </details>
 
 ---
@@ -108,6 +112,8 @@ D. Gateway Load Balancer
 - **GLB**: Layer 3, third-party virtual appliances
 
 **References:** Application Load Balancer, ELB Types
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-condition-types.html)
 </details>
 
 ---
@@ -144,6 +150,8 @@ D. CloudFront
 - **ALB**: Layer 7, advanced routing, HTTP/HTTPS
 
 **References:** Network Load Balancer, Layer 4 vs Layer 7
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html)
 </details>
 
 ---
@@ -184,6 +192,8 @@ D. AWS Elastic Beanstalk
 - Kinesis
 
 **References:** AWS Lambda, Serverless Computing
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/lambda/latest/dg/with-s3-example.html)
 </details>
 
 ---
@@ -230,6 +240,8 @@ D. Predictive Scaling
 - **Predictive**: ML-based forecasting
 
 **References:** Target Tracking Scaling, Auto Scaling Policies
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html)
 </details>
 
 ---
@@ -273,6 +285,8 @@ D. AWS Elastic Beanstalk
 - **EC2**: Need specific instance types, GPU, cost optimization for sustained workloads
 
 **References:** AWS Fargate, Amazon ECS
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/getting-started-fargate.html)
 </details>
 
 ---
@@ -315,6 +329,8 @@ D. No placement group needed
 - Not all instance types supported
 
 **References:** EC2 Placement Groups
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-groups.html)
 </details>
 
 ---
@@ -359,6 +375,8 @@ D. Amazon Lightsail
 - **Lightsail**: Simpler, less scalable (Lightsail is out of scope for SAA-C03)
 
 **References:** AWS Elastic Beanstalk, PaaS
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.deploy-existing-version.html)
 </details>
 
 ---
@@ -400,6 +418,8 @@ D. Spot Instances
 **Cost Optimization**: Combine Capacity Reservation with Savings Plan
 
 **References:** On-Demand Capacity Reservations
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html)
 </details>
 
 ---
@@ -441,6 +461,8 @@ D. Switch to EC2
 - Real-time latency requirements (cold starts)
 
 **References:** Lambda Configuration, Lambda Limits
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html)
 </details>
 
 ---
@@ -482,6 +504,8 @@ D. Spot Instances
 - Track physical host usage
 
 **References:** Dedicated Hosts, Dedicated Instances, BYOL
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html)
 </details>
 
 ---
@@ -521,6 +545,8 @@ D. Auto Scaling sends an alert
 - Manual termination still works
 
 **References:** Auto Scaling Groups, Desired Capacity
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/cli/latest/reference/autoscaling/terminate-instance-in-auto-scaling-group.html)
 </details>
 
 ---
@@ -568,6 +594,8 @@ D. Amazon EventBridge
 - **EventBridge**: Event routing, simpler workflows
 
 **References:** AWS Step Functions, Serverless Orchestration
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html)
 </details>
 
 ---
@@ -617,6 +645,8 @@ D. R5 (Memory Optimized)
 - Use C5/M5 for sustained performance
 
 **References:** T3 Instances, Burstable Performance, CPU Credits
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-credits-baseline-concepts.html)
 </details>
 
 ---
@@ -662,50 +692,31 @@ D. AWS Elastic Beanstalk
 - Standard Kubernetes tools needed
 
 **References:** Amazon EKS, Kubernetes on AWS
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/eks/latest/best-practices/control-plane.html)
 </details>
 
 ---
 
-### Question 17
-An Auto Scaling group uses ELB health checks. Newly launched instances are marked unhealthy and terminated before the application finishes starting. What should be configured?
+### Question 17 <!-- revision: 2 -->
+An Auto Scaling group uses load balancer health checks. Instances take four minutes to start. Auto Scaling replaces them for failing those checks before startup finishes. What setting addresses premature replacement?
 
-A. EC2 Status Checks  
-B. ELB Health Checks  
-C. Auto Scaling Health Check Grace Period  
-D. CloudWatch Alarms  
+A. EC2 Status Checks
+
+B. ELB Health Checks
+
+C. Auto Scaling Health Check Grace Period
+
+D. CloudWatch Alarms
 
 <details>
 <summary>Show Answer</summary>
 
 **Answer: C**
 
-**Explanation:**
-- **Health Check Grace Period** gives instances time to boot before Auto Scaling acts on failed health checks
-- Prevents premature termination during initialization
-- Default: 300 seconds when the group is created in the console, 0 seconds when created with the CLI or an SDK
-- Should be longer than application startup time
-- The grace period does not hold back traffic: the load balancer only routes requests to targets that pass its own health checks
-- Alternative: a launch lifecycle hook keeps an instance out of service until initialization finishes (the grace period can then be 0)
+**Explanation:** Set the Auto Scaling health check grace period to accommodate measured startup time. This delays replacement due to health checks. The load balancer still performs its own checks to decide which targets receive requests.
 
-**Auto Scaling Health Checks**:
-- **EC2 health check**: Instance running (default)
-- **ELB health check**: Instance passes load balancer health checks
-- Grace period applies to both types
-
-**Recommended Configuration**:
-1. Set grace period > application startup time
-2. Enable ELB health checks
-3. Configure ELB health check with appropriate interval/threshold
-
-**Example**:
-```bash
-aws autoscaling create-auto-scaling-group \
-  --auto-scaling-group-name my-asg \
-  --health-check-type ELB \
-  --health-check-grace-period 600  # 10 minutes
-```
-
-**References:** Auto Scaling Health Checks, Grace Period
+**References:** [AWS 1](https://docs.aws.amazon.com/autoscaling/ec2/userguide/health-check-grace-period.html)
 </details>
 
 ---
@@ -750,6 +761,8 @@ D. AWS Fargate
 - EC2 is best for "as-is" Windows applications
 
 **References:** Migration Strategies, EC2 for Windows
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/migrationhub-orchestrator/latest/userguide/rehost-on-ec2.html)
 </details>
 
 ---
@@ -791,6 +804,8 @@ D. Use Step Functions
 - Each function can also scale by at most 1,000 execution environments every 10 seconds
 
 **References:** Lambda Concurrency, Automatic Scaling
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html)
 </details>
 
 ---
@@ -835,6 +850,8 @@ D. Use NLB instead of ALB
 - Use only if refactoring is not possible
 
 **References:** Stateless Architecture, Session Management, ElastiCache
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html)
 </details>
 
 ---
@@ -861,6 +878,8 @@ D. AWS Direct Connect
 - Direct Connect is for network connectivity, not running AWS services on-premises
 
 **References:** AWS Outposts, Hybrid Cloud
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/outposts/latest/server-userguide/what-is-outposts.html)
 </details>
 
 ---
@@ -887,6 +906,8 @@ D. Amazon EMR
 - EMR is for big data processing, not general batch jobs
 
 **References:** AWS Batch, Batch Computing
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/batch/latest/userguide/compute_environments.html)
 </details>
 
 ---
@@ -912,6 +933,8 @@ D. AWS CloudFormation StackSets
 - CloudFormation StackSets is for multi-account deployments
 
 **References:** AWS Serverless Application Repository, Serverless Deployment
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/serverlessrepo/latest/devguide/what-is-serverlessrepo.html)
 </details>
 
 ---
@@ -939,6 +962,8 @@ D. AWS Snowball Edge
 - Snowball Edge is for edge computing
 
 **References:** VMware Cloud on AWS, Hybrid VMware
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/whitepapers/latest/sddc-deployment-and-best-practices/account-requirements.html)
 </details>
 
 ---
@@ -964,6 +989,8 @@ D. AWS Direct Connect
 - Direct Connect is for network connectivity
 
 **References:** AWS Wavelength, Edge Computing
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/wavelength/)
 </details>
 
 ---
@@ -989,6 +1016,8 @@ D. Amazon EC2 Dedicated Hosts
 - Dedicated Hosts are for compliance
 
 **References:** ECS Anywhere, EKS Anywhere, Hybrid Containers
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/launch-type-external.html) [AWS 2](https://aws.amazon.com/eks/faqs/)
 </details>
 
 ---
@@ -1013,6 +1042,8 @@ D. Amazon Aurora
 - RDS and Aurora are relational databases
 
 **References:** Amazon Keyspaces, Managed Cassandra
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/keyspaces/latest/devguide/)
 </details>
 
 ---
@@ -1038,29 +1069,31 @@ D. Amazon Neptune
 **Note:** Older practice material may still show "Amazon QLDB" as the answer for an immutable ledger. QLDB is no longer available, so it is not a valid answer on a current exam.
 
 **References:** Migrate an Amazon QLDB ledger to Amazon Aurora PostgreSQL (AWS Database Blog)
+
+**AWS reading:** [AWS 1](https://aws.amazon.com/blogs/database/category/database/amazon-quantum-ledger-database/)
 </details>
 
 ---
 
-### Question 29
-A Java-based Lambda function behind API Gateway receives traffic only a few times an hour, and users notice slow responses after idle periods. The team wants to reduce startup latency at the lowest cost without changing the runtime.
+### Question 29 <!-- revision: 2 -->
+A Java 17 Lambda function behind API Gateway runs a few times per hour. Initialization dominates cold starts. The team can publish versions and wants to avoid paying for continuously provisioned capacity. Which change best fits?
 
-A. Configure provisioned concurrency for the function  
-B. Enable Lambda SnapStart and invoke the function through a published version or alias  
-C. Increase the function memory to the maximum  
-D. Move the function to an EC2 instance  
+A. Configure provisioned concurrency for the function
+
+B. Enable Lambda SnapStart and invoke the function through a published version or alias
+
+C. Increase the function memory to the maximum
+
+D. Move the function to an EC2 instance
 
 <details>
 <summary>Show Answer</summary>
 
 **Answer: B**
 
-**Explanation:**
-- Lambda SnapStart snapshots the initialized execution environment and restores it on invocation, cutting cold-start time for Java 11 and later, Python 3.12 and later, and .NET 8 and later
-- SnapStart works on published versions and aliases, not $LATEST
-- For Java functions SnapStart has no additional charge, while provisioned concurrency is billed for the environments it keeps ready even when idle
-- More memory speeds up initialization only somewhat, and EC2 adds servers to manage
+**Explanation:** SnapStart saves initialized execution state when a supported function version is published. Invoke that version directly or through an alias. Invoking $LATEST does not use SnapStart. Provisioned concurrency keeps capacity ready even between requests.
 
+**References:** [AWS 1](https://docs.aws.amazon.com/lambda/latest/dg/snapstart.html)
 </details>
 
 ---
@@ -1083,6 +1116,7 @@ D. Instances in several Regions connected by Transit Gateway
 - EFA adds OS-bypass networking for HPC and ML frameworks such as MPI and NCCL
 - Spread and partition placement groups target fault isolation, not latency, and multi-Region designs add latency
 
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-groups.html)
 </details>
 
 ---

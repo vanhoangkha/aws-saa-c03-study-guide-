@@ -29,104 +29,54 @@ D. Use the root account credentials on the EC2 instance
 - **Best Practice**: Always use IAM roles for EC2 instances
 
 **References:** IAM Roles, EC2 Instance Profiles, AWS Security Best Practices
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html)
 </details>
 
 ---
 
-### Question 2
-A company needs to grant temporary access to external auditors to review CloudTrail logs in S3. The access should expire after 7 days. What is the BEST solution?
+### Question 2 <!-- revision: 2 -->
+External auditors must list and read a set of CloudTrail log files for seven days. They can sign in repeatedly through their own AWS account. How can you enforce a fixed end date without creating IAM users?
 
-A. Create IAM users for auditors and delete them after 7 days  
-B. Create IAM roles and provide auditors with temporary security credentials using AWS STS  
-C. Share the root account credentials for 7 days  
-D. Create an S3 pre-signed URL valid for 7 days  
+A. Create IAM users for auditors and delete them after 7 days
+
+B. Allow auditors to assume a scoped IAM role and enforce the deadline with aws:CurrentTime.
+
+C. Share the root account credentials for 7 days
+
+D. Create an S3 pre-signed URL valid for 7 days
 
 <details>
 <summary>Show Answer</summary>
 
 **Answer: B**
 
-**Explanation:**
-- AWS STS (Security Token Service) generates temporary credentials
-- IAM roles can be assumed by external users via federation
-- Credentials automatically expire based on session duration
-- Option A: Requires manual deletion, operational overhead
-- Option C: Never share root credentials
-- Option D: Pre-signed URLs work but IAM roles are more comprehensive
-- **Best for temporary access**: STS with IAM roles
+**Explanation:** Use a cross-account role with read-only permissions scoped to the log prefix. Limit access with a date condition on the permissions and restrict the trust policy to the auditors. They renew short sessions during the week. A single AssumeRole session cannot last seven days.
 
-**References:** AWS STS, Temporary Security Credentials, Cross-Account Access
+**References:** [AWS 1](https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html) [AWS 2](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html)
 </details>
 
 ---
 
-### Question 3
-A solutions architect is writing an IAM policy to deny access to all S3 buckets except one specific bucket named "production-data". Which policy element should be used?
+### Question 3 <!-- revision: 2 -->
+An IAM role already has S3 access from other policies. For bucket and object operations, it must be explicitly denied access outside production-data, even when another identity policy allows access. Which approach enforces the restriction?
 
-```json
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Action": "s3:*",
-      "Resource": [
-        "arn:aws:s3:::production-data",
-        "arn:aws:s3:::production-data/*"
-      ]
-    },
-    {
-      "Effect": "Deny",
-      "Action": "s3:*",
-      "Resource": "*",
-      "Condition": {
-        "StringNotEquals": {
-          "s3:ResourceAccount": "${aws:PrincipalAccount}"
-        }
-      }
-    }
-  ]
-}
-```
+A. Use Allow effect for the specific bucket only
 
-What is the correct approach?
+B. Use an explicit Deny with NotResource exceptions for the allowed bucket and its objects.
 
-A. Use Allow effect for the specific bucket only  
-B. Use Deny effect for all buckets except the one  
-C. Use both Allow for specific bucket and implicit Deny for others  
-D. Use resource-based policy on S3 bucket  
+C. Use both Allow for specific bucket and implicit Deny for others
+
+D. Use resource-based policy on S3 bucket
 
 <details>
 <summary>Show Answer</summary>
 
-**Answer: C**
+**Answer: B**
 
-**Explanation:**
-- IAM uses default Deny for all actions not explicitly allowed
-- Allow access to "production-data" bucket explicitly
-- All other buckets are implicitly denied
-- No need for explicit Deny statement for other buckets
-- **IAM Evaluation Logic**: Explicit Deny > Allow > Implicit Deny
-- Simpler policy: Just Allow the specific bucket
+**Explanation:** An explicit deny overrides another policy grant. Scope the deny to the relevant S3 actions and use NotResource to exclude both the permitted bucket ARN and its object ARN pattern. The exception itself grants no access. Test the policy against the specific APIs the role needs.
 
-**Correct Policy**:
-```json
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Action": "s3:*",
-      "Resource": [
-        "arn:aws:s3:::production-data",
-        "arn:aws:s3:::production-data/*"
-      ]
-    }
-  ]
-}
-```
-
-**References:** IAM Policy Evaluation Logic, S3 IAM Policies
+**References:** [AWS 1](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_s3_deny-except-bucket.html)
 </details>
 
 ---
@@ -172,62 +122,31 @@ D. Configure S3 bucket policy to require MFA
 - Option D: Can work but IAM policy is standard approach
 
 **References:** IAM Policy Conditions, MFA with IAM Policies
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html)
 </details>
 
 ---
 
-### Question 5
-A development team needs read-only access to all EC2 instances, but write access should only be granted during business hours (9 AM - 5 PM). How can this be implemented?
+### Question 5 <!-- revision: 2 -->
+An operations team must schedule a Lambda function to start selected development instances at 09:00 and stop them at 17:00 on weekdays in a named local time zone. Which approach handles daylight saving changes without daily policy edits?
 
-A. Use time-based IAM policy conditions  
-B. Manually attach/detach policies during business hours  
-C. Use AWS Lambda to modify IAM policies based on time  
-D. Create two separate IAM groups and move users between them  
+A. Use time-based IAM policy conditions
+
+B. Manually attach/detach policies during business hours
+
+C. Use two EventBridge Scheduler cron schedules with the required time zone.
+
+D. Create two separate IAM groups and move users between them
 
 <details>
 <summary>Show Answer</summary>
 
 **Answer: C**
 
-**Explanation:**
-- IAM date condition operators (`DateGreaterThan`, `DateLessThan`) compare `aws:CurrentTime` against a fixed ISO 8601 timestamp
-- A policy can therefore allow access between two specific dates and times, but it cannot express a recurring daily window such as 9 AM - 5 PM every day
-- To grant write access only during business hours, schedule a Lambda function (for example with EventBridge Scheduler) to attach the write policy at 9 AM and detach it at 5 PM
-- The read-only policy stays attached permanently
-- Option A: A time-based condition alone only works for one fixed time range, not every day
-- Options B and D: Work, but require manual intervention every day
+**Explanation:** EventBridge Scheduler supports recurring cron expressions evaluated in a specified time zone. Configure separate start and stop schedules. IAM date comparisons use a specific timestamp and do not express a recurring daily window.
 
-**Example: fixed time range (one day only)**:
-```json
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Action": "ec2:*",
-      "Resource": "*",
-      "Condition": {
-        "DateGreaterThan": {"aws:CurrentTime": "2026-01-01T09:00:00Z"},
-        "DateLessThan": {"aws:CurrentTime": "2026-01-01T17:00:00Z"}
-      }
-    },
-    {
-      "Effect": "Allow",
-      "Action": [
-        "ec2:Describe*",
-        "ec2:Get*",
-        "ec2:List*"
-      ],
-      "Resource": "*"
-    }
-  ]
-}
-```
-
-- This policy allows write access only on 1 January 2026 between 09:00 and 17:00 UTC
-- Read-only access is always allowed
-
-**References:** IAM Policy Conditions, Time-Based Access Control
+**References:** [AWS 1](https://docs.aws.amazon.com/scheduler/latest/UserGuide/schedule-types.html) [AWS 2](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html)
 </details>
 
 ---
@@ -271,52 +190,31 @@ D. PowerUserAccess
 ```
 
 **References:** AWS Managed Policies, Self-Service Password Management
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/IAMUserChangePassword.html)
 </details>
 
 ---
 
-### Question 7
-An organization has multiple AWS accounts. They want to centrally manage permissions across all accounts. What is the BEST solution?
+### Question 7 <!-- revision: 2 -->
+A company has several AWS Organizations member accounts. It wants to limit the maximum permissions of their IAM users and roles centrally, without granting access. Which solution applies?
 
-A. Create identical IAM policies in each account  
-B. Use AWS Organizations with Service Control Policies (SCPs)  
-C. Use IAM roles in each account  
-D. Share IAM users across accounts  
+A. Create identical IAM policies in each account
+
+B. Use AWS Organizations with Service Control Policies (SCPs)
+
+C. Use IAM roles in each account
+
+D. Share IAM users across accounts
 
 <details>
 <summary>Show Answer</summary>
 
 **Answer: B**
 
-**Explanation:**
-- Service Control Policies (SCPs) set permission boundaries for entire AWS accounts
-- Applied at organization, OU, or account level
-- Centrally managed from master/management account
-- Maximum permissions available, individual IAM policies still needed
-- Option A: Not centralized, difficult to maintain
-- Option C: Roles help with cross-account access but don't centrally manage permissions
-- Option D: IAM users cannot be shared across accounts
+**Explanation:** Service control policies set permission limits across member accounts. An SCP cannot grant access. The management account and service-linked roles are outside the scope of these restrictions.
 
-**SCP Example** (Deny all regions except us-east-1):
-```json
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Deny",
-      "Action": "*",
-      "Resource": "*",
-      "Condition": {
-        "StringNotEquals": {
-          "aws:RequestedRegion": "us-east-1"
-        }
-      }
-    }
-  ]
-}
-```
-
-**References:** AWS Organizations, Service Control Policies
+**References:** [AWS 1](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html)
 </details>
 
 ---
@@ -350,6 +248,8 @@ D. Programmatic access
 5. User accesses AWS with temp credentials
 
 **References:** Identity Federation, SAML 2.0, AWS STS
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html)
 </details>
 
 ---
@@ -379,6 +279,8 @@ D. Resource-based policies cannot specify principals from other accounts
 - Resource-based: S3 bucket policy, KMS key policy, Lambda function policy
 
 **References:** IAM Policy Types, Identity vs Resource-based Policies
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html)
 </details>
 
 ---
@@ -423,58 +325,31 @@ D. Use resource-based policy on DynamoDB
 ```
 
 **References:** Lambda Execution Roles, Service Roles
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html)
 </details>
 
 ---
 
-### Question 11
-What does the following IAM policy condition do?
+### Question 11 <!-- revision: 2 -->
+A policy statement has an IpAddress condition on aws:SourceIp with the value 203.0.113.0/24. Assuming the context key is present, when does the condition match?
 
-```json
-"Condition": {
-  "IpAddress": {
-    "aws:SourceIp": "203.0.113.0/24"
-  }
-}
-```
+A. When the source IP address belongs to 203.0.113.0/24
 
-A. Allows access only from the specified IP range  
-B. Denies access from the specified IP range  
-C. Logs access from the specified IP range  
-D. Routes traffic through the specified IP range  
+B. Denies access from the specified IP range
+
+C. Logs access from the specified IP range
+
+D. Routes traffic through the specified IP range
 
 <details>
 <summary>Show Answer</summary>
 
 **Answer: A**
 
-**Explanation:**
-- Condition restricts policy effectiveness to requests from specified IP range
-- When used with "Effect": "Allow", grants access only from those IPs
-- When used with "Effect": "Deny", denies access from those IPs
-- Does not log or route traffic
-- **Use Case**: Restrict access to corporate network IPs
+**Explanation:** The condition matches an address in the specified CIDR. The statement effect and other applicable policies determine whether the request is allowed. An IP condition alone does not grant permission.
 
-**Complete Policy Example**:
-```json
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Action": "s3:*",
-      "Resource": "*",
-      "Condition": {
-        "IpAddress": {
-          "aws:SourceIp": "203.0.113.0/24"
-        }
-      }
-    }
-  ]
-}
-```
-
-**References:** IAM Policy Conditions, IP-based Access Control
+**References:** [AWS 1](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html)
 </details>
 
 ---
@@ -532,37 +407,31 @@ D. Use EC2 instance limits
 - Option D: Service limits are for account-wide quotas, not policy-based restrictions
 
 **References:** IAM Policy Conditions, EC2 Instance Type Restrictions
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ExamplePolicies_EC2.html)
 </details>
 
 ---
 
-### Question 13
-What is the maximum number of IAM groups a user can belong to?
+### Question 13 <!-- revision: 2 -->
+How many IAM user groups can one IAM user belong to at the same time?
 
-A. 5  
-B. 10  
-C. 20  
-D. Unlimited  
+A. 5
+
+B. 10
+
+C. 20
+
+D. Unlimited
 
 <details>
 <summary>Show Answer</summary>
 
 **Answer: B**
 
-**Explanation:**
-- An IAM user can be a member of up to 10 groups
-- This is an AWS service limit/quota
-- Groups simplify permission management
-- If more complex permissions needed, use multiple policies or roles
+**Explanation:** The IAM quota is 10 groups per user. This is a membership limit for an individual IAM user and is separate from the account quota for groups.
 
-**IAM Limits (Key ones for exam)**:
-- Users per account: 5,000 (not adjustable)
-- Groups per account: 300 (default, up to 500)
-- Groups per user: 10
-- Managed policies per user: 10 (up to 20), per group: 10, per role: 20 (up to 25)
-- Inline policy size: 2,048 characters for users, 5,120 for groups, 10,240 for roles
-
-**References:** IAM Quotas and Limits
+**References:** [AWS 1](https://docs.aws.amazon.com/general/latest/gr/iam-service.html)
 </details>
 
 ---
@@ -597,6 +466,8 @@ D. Enable MFA on the account
 6. Implement secrets management (AWS Secrets Manager, Parameter Store)
 
 **References:** AWS Security Best Practices, Incident Response
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/securityhub/latest/userguide/exposure-iam-user.html)
 </details>
 
 ---
@@ -652,6 +523,8 @@ D. IAM Policy
 ```
 
 **References:** IAM Roles, Trust Policies, Role Assumption
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html)
 </details>
 
 ---
@@ -703,40 +576,31 @@ D. Use S3 pre-signed URLs
 ```
 
 **References:** Cross-Account Access, External ID, Confused Deputy Problem
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies-cross-account-resource-access.html) [AWS 2](https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_cross-account-with-roles.html)
 </details>
 
 ---
 
-### Question 17
-What is the default effect when no IAM policy explicitly allows or denies an action?
+### Question 17 <!-- revision: 2 -->
+An IAM user requests an action. No applicable policy allows it and no policy explicitly denies it. How is this request evaluated?
 
-A. Allow  
-B. Deny  
-C. Prompt for approval  
-D. Log the action  
+A. Allow
+
+B. Deny
+
+C. Prompt for approval
+
+D. Log the action
 
 <details>
 <summary>Show Answer</summary>
 
 **Answer: B**
 
-**Explanation:**
-- IAM uses **implicit deny** by default
-- All actions denied unless explicitly allowed
-- **Evaluation Logic**: Explicit Deny → Allow → Implicit Deny
-- Cannot override explicit Deny with Allow
-- Must have explicit Allow to perform action
+**Explanation:** Without an applicable allow, the request is implicitly denied. An explicit deny is different because it overrides a conflicting allow.
 
-**Policy Evaluation Flow**:
-1. Deny evaluation: If any policy has explicit Deny → DENY
-2. Organizations SCPs: Applied as permission boundary
-3. Resource-based policies: Evaluated
-4. Identity-based policies: If any has Allow → ALLOW
-5. IAM permissions boundaries: Applied as filter
-6. Session policies: Applied for assumed roles
-7. Default: DENY (if no explicit Allow)
-
-**References:** IAM Policy Evaluation Logic
+**References:** [AWS 1](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_AccessPolicyLanguage_Interplay.html)
 </details>
 
 ---
@@ -776,6 +640,8 @@ aws s3 presign s3://my-bucket/object.pdf --expires-in 3600
 - Option D: Roles require authentication
 
 **References:** S3 Pre-signed URLs, Temporary Access
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html)
 </details>
 
 ---
@@ -828,48 +694,33 @@ D. To encrypt IAM credentials
 Even if identity policy allows IAM actions, boundary prevents it.
 
 **References:** IAM Permissions Boundaries, Delegated Administration
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html)
 </details>
 
 ---
 
-### Question 20
-Which of the following actions require MFA for the root account according to AWS best practices? (Choose TWO)
+### Question 20 <!-- revision: 2 -->
+A standalone AWS account has root credentials. Which TWO practices reduce the chance of root account compromise? (Choose TWO)
 
-A. Logging into AWS Console  
-B. Changing account settings  
-C. Launching EC2 instances  
-D. Deleting S3 buckets  
-E. Viewing billing information  
+A. Register MFA for the root user.
+
+B. Reserve root credentials for tasks that require them.
+
+C. Create a root access key for automation.
+
+D. Share the root password with the operations team.
+
+E. Use root for daily billing reviews.
 
 <details>
 <summary>Show Answer</summary>
 
 **Answer: A, B**
 
-**Explanation:**
-- AWS best practices: Enable MFA on root account immediately
-- Root account should be protected with MFA
-- MFA required for sensitive operations
-- AWS now enforces MFA for root user sign-in on all account types, so root-only tasks such as changing account settings are performed in an MFA-protected session
+**Explanation:** Protect root sign-in with MFA and use a separate administrative identity for routine tasks. Avoid long-lived root access keys and shared credentials.
 
-**Root Account Best Practices**:
-1. Enable MFA on root account
-2. Don't use root for everyday tasks
-3. Delete root access keys (use roles with temporary credentials instead)
-4. Use federation through IAM Identity Center for administrative tasks
-5. Use root only for tasks requiring root
-6. Secure root credentials (password manager)
-
-**Tasks Requiring Root Account**:
-- Change account settings
-- Close AWS account
-- Change AWS Support plan
-- Restore IAM user permissions
-- Register as seller in Reserved Instance Marketplace
-- Configure S3 bucket for MFA Delete
-- Sign up for GovCloud
-
-**References:** Root Account Best Practices, MFA, AWS Account Security
+**References:** [AWS 1](https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html)
 </details>
 
 ---

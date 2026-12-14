@@ -36,44 +36,31 @@ D. S3 One Zone-IA
 - **Glacier Deep Archive**: Long-term archive, 12+ hours retrieval
 
 **References:** S3 Storage Classes, S3 Standard
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html)
 </details>
 
 ---
 
-### Question 2
-A company stores infrequently accessed data in S3 Standard-IA. They need to access this data immediately when required. What is the retrieval time?
+### Question 2 <!-- revision: 2 -->
+An application issues a GET for an object in S3 Standard-IA. Which access latency should the architect expect under normal conditions?
 
-A. 12 hours  
-B. 3-5 hours  
-C. 1-5 minutes  
-D. Milliseconds (immediate)  
+A. 12 hours
+
+B. 3-5 hours
+
+C. 1-5 minutes
+
+D. Milliseconds (immediate)
 
 <details>
 <summary>Show Answer</summary>
 
 **Answer: D**
 
-**Explanation:**
-- **S3 Standard-IA** provides immediate access (milliseconds)
-- "IA" means Infrequent Access, not slow access
-- Lower storage cost than Standard
-- Retrieval fees apply per GB
-- Minimum storage duration: 30 days
-- Minimum object size: 128 KB
+**Explanation:** Standard-IA provides millisecond access without a restore job. The storage class charges for retrieval. Distinguish the time to begin accessing an object from the time to transfer its entire contents.
 
-**S3 Retrieval Times**:
-- **Standard/Standard-IA/One Zone-IA**: Milliseconds
-- **Intelligent-Tiering**: Milliseconds
-- **Glacier Instant Retrieval**: Milliseconds
-- **Glacier Flexible Retrieval**: 
-  - Expedited: 1-5 minutes
-  - Standard: 3-5 hours
-  - Bulk: 5-12 hours
-- **Glacier Deep Archive**:
-  - Standard: within 12 hours
-  - Bulk: within 48 hours
-
-**References:** S3 Standard-IA, S3 Retrieval Times
+**References:** [AWS 1](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html)
 </details>
 
 ---
@@ -111,6 +98,8 @@ D. S3 Intelligent-Tiering
 - **Standard**: Frequent access
 
 **References:** S3 Glacier Deep Archive, Archive Storage
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html)
 </details>
 
 ---
@@ -147,6 +136,8 @@ D. Use S3 Standard storage class
 - **Storage class**: Doesn't affect delivery performance
 
 **References:** Amazon CloudFront, S3 with CloudFront
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html)
 </details>
 
 ---
@@ -186,6 +177,8 @@ D. Amazon EFS
 - **Instance Store**: Temporary, highest performance
 
 **References:** EBS Volume Types, Provisioned IOPS
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/ebs/latest/userguide/provisioned-iops.html)
 </details>
 
 ---
@@ -230,6 +223,8 @@ D. Instance Store
 - **Provisioned**: Set throughput independent of size
 
 **References:** Amazon EFS, Shared File Storage
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/efs/latest/ug/mounting-fs-old.html)
 </details>
 
 ---
@@ -269,6 +264,8 @@ D. AWS Lambda functions
 - **Lifecycle**: Known patterns (e.g., move to Glacier after 90 days)
 
 **References:** S3 Intelligent-Tiering, Automatic Cost Optimization
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html)
 </details>
 
 ---
@@ -312,44 +309,31 @@ D. Client-Side Encryption
 **For exam**: If question says "AWS manages keys, simplest", choose SSE-S3
 
 **References:** S3 Encryption, SSE-S3, SSE-KMS
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AmazonS3/latest/userguide/specifying-s3-encryption.html)
 </details>
 
 ---
 
-### Question 9
-A company needs to replicate S3 objects from us-east-1 to eu-west-1 for disaster recovery. What feature should be enabled?
+### Question 9 <!-- revision: 2 -->
+A company wants Amazon S3 to automatically copy new objects from a versioned bucket in us-east-1 to a versioned bucket in eu-west-1. Which replication feature applies?
 
-A. S3 Versioning  
-B. S3 Cross-Region Replication (CRR)  
-C. S3 Same-Region Replication (SRR)  
-D. S3 Transfer Acceleration  
+A. S3 Versioning
+
+B. S3 Cross-Region Replication (CRR)
+
+C. S3 Same-Region Replication (SRR)
+
+D. S3 Transfer Acceleration
 
 <details>
 <summary>Show Answer</summary>
 
 **Answer: B**
 
-**Explanation:**
-- **S3 Cross-Region Replication (CRR)** replicates objects across regions
-- Automatic, asynchronous replication
-- Requires versioning enabled on both buckets
-- Use cases: Compliance, disaster recovery, latency reduction
+**Explanation:** Cross-Region Replication copies eligible new writes between Regions after configuration. Use S3 Batch Replication for existing objects that predate the rule. Versioning on its own cannot copy data between buckets.
 
-**CRR Requirements**:
-1. Versioning enabled on source and destination
-2. Appropriate IAM permissions
-3. Different AWS regions
-
-**CRR vs SRR**:
-- **CRR**: Different regions, disaster recovery, compliance
-- **SRR**: Same region, log aggregation, replication between accounts
-
-**Replication Options**:
-- **Replication Time Control (RTC)**: 99.99% replicated within 15 minutes
-- **Delete marker replication**: Optional
-- **Existing object replication**: S3 Batch Replication
-
-**References:** S3 Cross-Region Replication, Disaster Recovery
+**References:** [AWS 1](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-batch-replication-existing-config.html)
 </details>
 
 ---
@@ -390,44 +374,31 @@ D. Amazon EFS
 - "Persistent", "database", "survives restart" → EBS
 
 **References:** EC2 Instance Store, Ephemeral Storage
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-store-lifetime.html)
 </details>
 
 ---
 
-### Question 11
-A company wants to ensure deleted S3 objects can be recovered for 30 days. What should be enabled?
+### Question 11 <!-- revision: 2 -->
+A team wants to recover from ordinary DELETE requests without a version ID for 30 days and then expire old versions automatically. Which configuration meets both requirements?
 
-A. S3 Lifecycle Policies  
-B. S3 Versioning  
-C. S3 Object Lock  
-D. MFA Delete  
+A. Expire current objects in an unversioned bucket after 30 days.
+
+B. Enable S3 Versioning and set noncurrent version expiration to 30 days.
+
+C. S3 Object Lock
+
+D. MFA Delete
 
 <details>
 <summary>Show Answer</summary>
 
 **Answer: B**
 
-**Explanation:**
-- **S3 Versioning** preserves all versions of objects
-- Deleted objects become delete markers (recoverable)
-- Previous versions retained
-- Protection against accidental deletion
+**Explanation:** With versioning enabled, a simple delete creates a delete marker. Removing the marker can expose the previous version. A lifecycle rule can expire noncurrent versions after 30 days. Protect version-specific deletes separately because they can permanently remove a version.
 
-**S3 Versioning Features**:
-- Stores all versions (including deleted)
-- Recover from accidental deletes
-- Recover from application failures
-- Can suspend (not disable completely)
-- Each version counted for storage costs
-
-**Related Features**:
-- **MFA Delete**: Requires MFA to delete versions or suspend versioning
-- **Object Lock**: WORM (Write Once Read Many), compliance
-- **Lifecycle**: Transition or delete versions after time period
-
-**Best Practice**: Enable versioning + lifecycle to delete old versions
-
-**References:** S3 Versioning, Data Protection
+**References:** [AWS 1](https://docs.aws.amazon.com/AmazonS3/latest/userguide/DeletingObjects.html) [AWS 2](https://docs.aws.amazon.com/AmazonS3/latest/API/API_NoncurrentVersionExpiration.html)
 </details>
 
 ---
@@ -466,6 +437,8 @@ D. Amazon S3
 - **Block storage**: EBS
 
 **References:** Amazon FSx for Windows, SMB File Shares
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/fsx/latest/WindowsGuide/)
 </details>
 
 ---
@@ -509,46 +482,31 @@ D. Amazon EBS
 - **Processing**: FSx for Lustre
 
 **References:** Amazon FSx for Lustre, HPC Storage
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/fsx/latest/LustreGuide/what-is.html)
 </details>
 
 ---
 
-### Question 14
-A company wants to move infrequently accessed EBS snapshots to cheaper storage automatically. What feature should be used?
+### Question 14 <!-- revision: 2 -->
+A team creates monthly EBS snapshots for long-term retention. Which service can automate moving eligible snapshots into the archive tier using a snapshot policy?
 
-A. S3 Lifecycle Policies  
-B. EBS Snapshot Archive  
-C. EBS Cold HDD volumes  
-D. Amazon Glacier  
+A. S3 Lifecycle Policies
+
+B. Amazon Data Lifecycle Manager with an archive rule
+
+C. EBS Cold HDD volumes
+
+D. Amazon Glacier
 
 <details>
 <summary>Show Answer</summary>
 
 **Answer: B**
 
-**Explanation:**
-- **EBS Snapshot Archive** tier:
-  - Up to 75% lower storage cost than the standard tier
-  - For snapshots stored 90+ days
-  - Restore time: up to 72 hours
-  - Minimum 90-day storage
+**Explanation:** Amazon Data Lifecycle Manager schedules snapshot creation and can manage archival and retention for eligible schedules. EBS Snapshots Archive is the storage tier. S3 Lifecycle rules apply to bucket objects, not EBS snapshots.
 
-**EBS Snapshot Management**:
-- **Standard**: Fast restore (minutes), higher cost
-- **Archive**: Cheaper, slower restore (up to 72 hours)
-- Automatic archival with lifecycle policies
-
-**EBS Snapshot Features**:
-- Incremental backups (only changed blocks)
-- Stored in S3 (managed by AWS)
-- Cross-region copy available
-- Fast Snapshot Restore (FSR) for instant recovery
-
-**Use Cases**:
-- **Standard**: Frequent restores, DR
-- **Archive**: Compliance, long-term retention
-
-**References:** EBS Snapshots, Snapshot Archive
+**References:** [AWS 1](https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-lifecycle.html) [AWS 2](https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-ami-policy.html)
 </details>
 
 ---
@@ -594,6 +552,8 @@ D. CloudTrail
 **Alternative**: EventBridge (more advanced filtering)
 
 **References:** S3 Event Notifications, Event-Driven Architecture
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html)
 </details>
 
 ---
@@ -637,6 +597,8 @@ D. S3 Lifecycle Policies
 - Regulatory compliance
 
 **References:** S3 Object Lock, WORM Compliance
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-configure.html)
 </details>
 
 ---
@@ -680,50 +642,31 @@ D. AWS DataSync
 - Can combine with Multipart Upload
 
 **References:** S3 Multipart Upload, Large File Uploads
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html)
 </details>
 
 ---
 
-### Question 18
-A company wants to access S3 from EC2 instances without using internet gateway or NAT. What should be configured?
+### Question 18 <!-- revision: 2 -->
+EC2 instances in private subnets need to access S3 in their own Region without an internet gateway, NAT device or hourly endpoint charge. What should be configured?
 
-A. VPN Connection  
-B. AWS Direct Connect  
-C. VPC Endpoint for S3 (Gateway Endpoint)  
-D. VPC Peering  
+A. VPN Connection
+
+B. AWS Direct Connect
+
+C. VPC Endpoint for S3 (Gateway Endpoint)
+
+D. VPC Peering
 
 <details>
 <summary>Show Answer</summary>
 
 **Answer: C**
 
-**Explanation:**
-- **VPC Endpoint for S3** (Gateway Endpoint):
-  - Private connection from VPC to S3
-  - No internet required
-  - No data transfer charges
-  - Traffic stays within AWS network
+**Explanation:** Associate an S3 gateway endpoint with the route tables used by the instances. The endpoint provides the route to S3. IAM permissions and applicable endpoint and bucket policies still govern access.
 
-**VPC Endpoint Types**:
-
-| Type | Services | Cost | Implementation |
-|------|----------|------|----------------|
-| **Gateway** | S3, DynamoDB | Free | Route table entry |
-| **Interface** | Most AWS services | Hourly + data | ENI in subnet |
-
-**S3 Endpoint Benefits**:
-- Enhanced security (no internet exposure)
-- Better performance
-- No NAT Gateway costs
-- Control access via endpoint policies
-
-**Configuration**:
-1. Create Gateway Endpoint for S3
-2. Select VPC and route tables
-3. Configure endpoint policy (optional)
-4. S3 traffic automatically routed
-
-**References:** VPC Endpoints, S3 Gateway Endpoint, Private Connectivity
+**References:** [AWS 1](https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html)
 </details>
 
 ---
@@ -763,6 +706,8 @@ D. Enable S3 Retrieval directly
 **Storage Class**: Use Standard or Standard-IA for quick restore
 
 **References:** S3 for Backups, Versioning, Backup Strategies
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AmazonS3/latest/userguide/versioning-workflows.html)
 </details>
 
 ---
@@ -818,6 +763,8 @@ D. Manual migration
 - Can't transition backwards (Glacier → Standard)
 
 **References:** S3 Lifecycle Policies, Storage Class Transitions
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html)
 </details>
 
 ---
@@ -840,6 +787,7 @@ D. S3 Glacier Instant Retrieval
 - Placing compute in the same AZ gives the lowest latency; the trade-off is losing data if that AZ is lost, which is acceptable here
 - Standard-IA, One Zone-IA and Glacier Instant Retrieval are designed for infrequently accessed data and charge retrieval fees
 
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html)
 </details>
 
 ---
@@ -862,6 +810,7 @@ D. Enable S3 Intelligent-Tiering on the bucket
 - The tables can be queried from Athena, Redshift, EMR and Spark
 - A crawler only updates the catalog, RDS is not a data lake table format, and Intelligent-Tiering changes cost, not table maintenance
 
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-maintenance.html)
 </details>
 
 ---

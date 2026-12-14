@@ -50,9 +50,9 @@ sequenceDiagram
     participant KMS as AWS KMS
     participant S3 as Amazon S3
     
-    Note over App,S3: Encrypt Large File (&gt; 4 KB(
+    Note over App,S3: Encrypt a file using envelope encryption
     
-    App->>KMS: GenerateDataKey(CMK(
+    App->>KMS: GenerateDataKey with a symmetric KMS key
     KMS->>KMS: Generate Data Key
     KMS->>App: Return Plaintext Data Key + Encrypted Data Key
     
@@ -63,14 +63,16 @@ sequenceDiagram
     Note over App,S3: Decrypt File
     
     S3->>App: Download Encrypted File + Encrypted Data Key
-    App->>KMS: Decrypt(Encrypted Data Key(
+    App->>KMS: Decrypt(Encrypted Data Key)
     KMS->>App: Return Plaintext Data Key
     App->>App: Decrypt file with Plaintext Data Key
     App->>App: Delete Plaintext Data Key from memory
     
-    Note over App,S3: Benefits: Encrypt unlimited data size, Network overhead only for small Data Key
+    Note over App,S3: The application encrypts the file locally. AWS KMS protects the data key.
     
 ```
+
+See [GenerateDataKey in the AWS KMS API reference](https://docs.aws.amazon.com/kms/latest/APIReference/API_GenerateDataKey.html).
 
 ### KMS Key Policies
 
@@ -187,14 +189,14 @@ sequenceDiagram
     Note over SM: Rotation interval: 30 days
     
     SM->>Lambda: Trigger rotation
-    Lambda->>SM: CreateSecret (new password(
+    Lambda->>SM: CreateSecret (new password)
     Lambda->>RDS: Create new user credentials
     RDS->>Lambda: Success
-    Lambda->>SM: SetSecret (update with new password(
+    Lambda->>SM: SetSecret (update with new password)
     Lambda->>RDS: Test new credentials
     RDS->>Lambda: Connection successful
-    Lambda->>SM: FinishSecret (mark as current(
-    SM->>SM: Previous version keeps AWSPREVIOUS label (not deleted(
+    Lambda->>SM: FinishSecret (mark as current)
+    SM->>SM: Previous version keeps AWSPREVIOUS label (not deleted)
     
     Note over App,RDS: Application automatically gets new credentials
     
@@ -509,15 +511,15 @@ stateDiagram-v2
     Email --> Issued: Click email link
     
     Issued --> InUse: Associate with resource
-    InUse --> AutoRenew: Auto-renewal (45 days before expiry(
+    InUse --> AutoRenew: Check eligibility for managed renewal
     AutoRenew --> InUse: Renewed
     
     InUse --> Revoked: Revoke Certificate
     Revoked --> [*]
     
     note right of Issued
-        Certificate valid for 198 days
-        Free for AWS resources
+        DNS validation requires public CNAME records
+        Keep validation records in place
     end note
     
     note right of AutoRenew

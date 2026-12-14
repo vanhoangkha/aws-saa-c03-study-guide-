@@ -29,35 +29,31 @@ D. Replatform by migrating to containers on ECS
 - Option D (Replatform) requires containerization effort
 
 **References:** 7 Rs of Migration, AWS Application Migration Service
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html)
 </details>
 
 ---
 
-### Question 2
-A solutions architect needs to migrate 50 TB of data from an on-premises NFS server to Amazon S3. The company has a 100 Mbps internet connection. Which service is MOST appropriate?
+### Question 2 <!-- revision: 2 -->
+A new AWS customer has an on-premises NFS share and wants recurring online transfers to S3 over an existing connection. The team needs a managed service and can deploy an agent. Which option fits?
 
-A. AWS DataSync  
-B. AWS Snowball  
-C. AWS Direct Connect  
-D. AWS Transfer Family  
+A. AWS DataSync
+
+B. AWS Snowball
+
+C. AWS Direct Connect
+
+D. AWS Transfer Family
 
 <details>
 <summary>Show Answer</summary>
 
-**Answer: B**
+**Answer: A**
 
-**Explanation:**
-- 50 TB over 100 Mbps would take approximately 46 days
-- Snowball is designed for large data transfers with limited bandwidth
-- One Snowball Edge Storage Optimized device holds 210 TB; a job takes about a week
-- DataSync works over network but would be too slow
-- Direct Connect is for ongoing connectivity, not one-time migration
-- Transfer Family is for SFTP/FTPS access to S3
-- Status (November 2026): Snowball Edge is closed to new customers; a new customer would use DataSync over the network or AWS Data Transfer Terminal
+**Explanation:** AWS DataSync can read an NFS export through an agent and transfer files to S3 on a schedule. Snowball Edge is an offline option restricted to existing customers since November 7, 2025.
 
-**Calculation:** 50 TB = 400,000 Gb ÷ 100 Mbps = 4,000,000 seconds ≈ 46 days
-
-**References:** AWS Snowball, Data Transfer Services
+**References:** [AWS 1](https://docs.aws.amazon.com/datasync/latest/userguide/create-nfs-location.html) [AWS 2](https://docs.aws.amazon.com/datasync/latest/userguide/task-scheduling.html) [AWS 3](https://docs.aws.amazon.com/snowball/latest/developer-guide/doc-history.html)
 </details>
 
 ---
@@ -84,6 +80,8 @@ D. AWS DataSync to transfer the database
 - DataSync is for file systems, not databases
 
 **References:** AWS DMS, Schema Conversion Tool, Heterogeneous Migration
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/dms/latest/userguide/schema-conversion.html)
 </details>
 
 ---
@@ -111,6 +109,8 @@ D. Amazon S3 Transfer Acceleration
 - S3 Transfer Acceleration is for S3 uploads
 
 **References:** AWS DMS, Change Data Capture, Database Replication
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Task.CDC.html)
 </details>
 
 ---
@@ -138,6 +138,8 @@ D. Amazon S3 Cross-Region Replication
 - S3 CRR is for S3-to-S3 only
 
 **References:** AWS DataSync, Scheduled Data Transfer
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/datasync/latest/userguide/configure-data-verification-options.html) [AWS 2](https://docs.aws.amazon.com/datasync/latest/userguide/task-scheduling.html)
 </details>
 
 ---
@@ -165,34 +167,31 @@ D. Repurchase a SaaS solution
 - Repurchase requires finding compatible SaaS
 
 **References:** Migration Strategies, Rehost Pattern
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html)
 </details>
 
 ---
 
-### Question 7
-An organization wants to track the progress of migrating 200 applications into multiple AWS Regions. Which service provides centralized visibility?
+### Question 7 <!-- revision: 2 -->
+A company already uses AWS Migration Hub to track its portfolio across Regions. Which service can the current customer continue to use for its existing migration dashboard?
 
-A. AWS CloudWatch  
-B. AWS Migration Hub  
-C. AWS Systems Manager  
-D. AWS Config  
+A. AWS CloudWatch
+
+B. AWS Migration Hub
+
+C. AWS Systems Manager
+
+D. AWS Config
 
 <details>
 <summary>Show Answer</summary>
 
 **Answer: B**
 
-**Explanation:**
-- Migration Hub provides centralized tracking of migrations
-- Aggregates progress from multiple migration tools
-- Tracks migrations into any AWS Region from a single home Region
-- Integrates with DMS, Application Migration Service, etc.
-- CloudWatch monitors resources, not migrations
-- Systems Manager manages infrastructure
-- Config tracks configuration compliance
-- Status (November 2026): Migration Hub has been closed to new customers since 7 Nov 2025; AWS Transform offers similar tracking
+**Explanation:** Migration Hub supports existing customers. AWS stopped accepting new customers on November 7, 2025 and recommends AWS Transform for new projects. Check eligibility before choosing a service for a migration.
 
-**References:** AWS Migration Hub, Migration Tracking
+**References:** [AWS 1](https://docs.aws.amazon.com/migrationhub/latest/ug/migrationhub-availability-change.html)
 </details>
 
 ---
@@ -220,6 +219,8 @@ D. AWS Storage Gateway
 - Storage Gateway is for hybrid storage, not migration
 
 **References:** AWS DataSync, HDFS Migration
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/datasync/latest/userguide/create-hdfs-location.html)
 </details>
 
 ---
@@ -246,6 +247,8 @@ D. Instance size doesn't affect DMS performance
 - Proper sizing requires workload analysis
 
 **References:** AWS DMS, Replication Instance Sizing
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/dms/latest/userguide/CHAP_BestPractices.SizingReplicationInstance.html)
 </details>
 
 ---
@@ -272,6 +275,8 @@ D. Amazon DynamoDB
 - Option D is NoSQL, requires application re-architecture
 
 **References:** AWS RDS, Replatform Strategy
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_SQLServer.html)
 </details>
 
 ---
@@ -299,60 +304,54 @@ D. Multiple Full Load tasks
 - Multiple Full Loads don't capture changes
 
 **References:** AWS DMS, Migration Task Types
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Task.CDC.html)
 </details>
 
 ---
 
-### Question 12
-A company has 500 TB of data to migrate from on-premises to AWS. The internet connection is 1 Gbps, but business requirements prohibit using the full bandwidth. Which solution is MOST cost-effective?
+### Question 12 <!-- revision: 2 -->
+A company must transfer files from an NFS share to S3 over an existing link. The transfer must stay below an agreed bandwidth ceiling and run without shipping devices or ordering a new circuit. Which solution meets these requirements?
 
-A. Use AWS DataSync with bandwidth throttling  
-B. Order multiple AWS Snowball devices  
-C. Upgrade internet connection to 10 Gbps  
-D. Use AWS Direct Connect with 10 Gbps connection  
+A. Use AWS DataSync with bandwidth throttling
+
+B. Order multiple AWS Snowball devices
+
+C. Upgrade internet connection to 10 Gbps
+
+D. Use AWS Direct Connect with 10 Gbps connection
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: A**
+
+**Explanation:** Configure a DataSync agent for NFS and set the bandwidth limit on the task. The limit controls transfer throughput. Measure actual performance before committing to a deadline.
+
+**References:** [AWS 1](https://docs.aws.amazon.com/datasync/latest/userguide/create-nfs-location.html) [AWS 2](https://docs.aws.amazon.com/datasync/latest/userguide/configure-bandwidth.html)
+</details>
+
+---
+
+### Question 13 <!-- revision: 2 -->
+A company is migrating its SMB share to a managed Windows file system on AWS. It requires native Windows File Server features and does not want to operate a gateway after migration. Which approach fits?
+
+A. Use DataSync to transfer to S3, then use S3 File Gateway
+
+B. Use DataSync to transfer to FSx for Windows File Server
+
+C. Use Snowball to transfer to EFS
+
+D. Use Storage Gateway Volume Gateway
 
 <details>
 <summary>Show Answer</summary>
 
 **Answer: B**
 
-**Explanation:**
-- 500 TB is very large, Snowball is designed for this
-- Even with 1 Gbps, transfer would take months
-- Can't use full bandwidth due to business requirements
-- Snowball is faster and more cost-effective for large migrations
-- DataSync with throttling would be too slow
-- Upgrading connection is expensive
-- Direct Connect requires time to provision
-- Status (November 2026): Snowball Edge is closed to new customers; a new customer would use DataSync over the network or AWS Data Transfer Terminal
+**Explanation:** DataSync can copy files to FSx for Windows File Server. Clients can connect to the managed file system over SMB. An S3 File Gateway design would retain a gateway dependency.
 
-**References:** AWS Snowball, Large Data Migration
-</details>
-
----
-
-### Question 13
-An application stores data in an on-premises SMB file share. The company wants to migrate this data to AWS and continue accessing it via SMB protocol. Which solution should be implemented?
-
-A. Use DataSync to transfer to S3, then use S3 File Gateway  
-B. Use DataSync to transfer to FSx for Windows File Server  
-C. Use Snowball to transfer to EFS  
-D. Use Storage Gateway Volume Gateway  
-
-<details>
-<summary>Show Answer</summary>
-
-**Answer: B**
-
-**Explanation:**
-- DataSync supports SMB as source
-- FSx for Windows File Server provides native SMB protocol
-- Seamless migration path for Windows file shares
-- S3 File Gateway presents S3 as NFS/SMB but uses S3 storage
-- EFS doesn't natively support SMB (uses NFS)
-- Volume Gateway is for block storage
-
-**References:** AWS DataSync, FSx for Windows File Server
+**References:** [AWS 1](https://docs.aws.amazon.com/datasync/latest/userguide/create-fsx-location.html)
 </details>
 
 ---
@@ -379,32 +378,31 @@ D. Encryption is automatic and cannot be configured
 - Encryption must be explicitly configured
 
 **References:** AWS DMS Security, Encryption
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Security.DataProtection.html)
 </details>
 
 ---
 
-### Question 15
-A solutions architect needs to schedule a DataSync task to run every day at 2 AM UTC. How can this be configured?
+### Question 15 <!-- revision: 2 -->
+A DataSync task must run daily at 02:00 UTC. Which option meets the requirement without a separate scheduling service or custom code?
 
-A. DataSync doesn't support scheduling  
-B. Use the built-in task scheduling in DataSync  
-C. Use EventBridge to trigger DataSync tasks  
-D. Use Lambda with cron expressions  
+A. DataSync doesn't support scheduling
+
+B. Use the built-in task scheduling in DataSync
+
+C. Use EventBridge to trigger DataSync tasks
+
+D. Use Lambda with cron expressions
 
 <details>
 <summary>Show Answer</summary>
 
 **Answer: B**
 
-**Explanation:**
-- DataSync has built-in task scheduling
-- Can schedule hourly, daily, weekly, or custom intervals
-- No additional services required
-- EventBridge could also trigger tasks but isn't necessary
-- Lambda is unnecessary complexity
-- Scheduling is a native DataSync feature
+**Explanation:** Configure a recurring cron schedule directly on the DataSync task. External orchestration adds a dependency when the task schedule alone meets the requirement.
 
-**References:** AWS DataSync, Task Scheduling
+**References:** [AWS 1](https://docs.aws.amazon.com/datasync/latest/userguide/task-scheduling.html)
 </details>
 
 ---
@@ -431,6 +429,8 @@ D. Retain
 - Retain keeps applications on-premises
 
 **References:** 7 Rs of Migration, Retire Strategy
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html)
 </details>
 
 ---
@@ -457,33 +457,31 @@ D. SSL must be disabled on RDS
 - SSL is optional, not a blocker
 
 **References:** AWS DMS, VPC Security Groups
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Troubleshooting.html)
 </details>
 
 ---
 
-### Question 18
-A company is planning a large-scale migration to AWS and needs to assess their current environment, plan the migration, and track progress. Which AWS service or services provide this comprehensive approach?
+### Question 18 <!-- revision: 2 -->
+A company starting its first migration has never used AWS Migration Hub. Which service does AWS recommend evaluating following the change in Migration Hub availability?
 
-A. AWS Migration Hub  
-B. AWS Application Discovery Service  
-C. Both Migration Hub and Application Discovery Service  
-D. AWS CloudEndure  
+A. AWS Migration Hub
+
+B. AWS Application Discovery Service
+
+C. AWS Transform
+
+D. Amazon CloudWatch
 
 <details>
 <summary>Show Answer</summary>
 
 **Answer: C**
 
-**Explanation:**
-- Application Discovery Service discovers on-premises resources
-- Collects server specifications, performance data, dependencies
-- Migration Hub tracks migration progress
-- Together they provide complete migration solution
-- Application Discovery feeds data into Migration Hub
-- CloudEndure is now AWS Application Migration Service
-- Status (November 2026): Migration Hub and Application Discovery Service have been closed to new customers since 7 Nov 2025
+**Explanation:** AWS recommends AWS Transform for new customers following the Migration Hub availability change. Existing Migration Hub customers can continue their current workflows. Check supported source environments before planning a migration.
 
-**References:** Migration Hub, Application Discovery Service
+**References:** [AWS 1](https://docs.aws.amazon.com/migrationhub/latest/ug/migrationhub-availability-change.html)
 </details>
 
 ---
@@ -509,6 +507,8 @@ D. Use CloudWatch to monitor transfers
 - CloudWatch monitors progress but doesn't verify integrity
 
 **References:** AWS DataSync, Data Integrity
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/datasync/latest/userguide/configure-data-verification-options.html)
 </details>
 
 ---
@@ -536,6 +536,8 @@ D. Repurchase
 - Repurchase moves to SaaS
 
 **References:** 7 Rs of Migration, Refactor Strategy
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html)
 </details>
 
 ---

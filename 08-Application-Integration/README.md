@@ -31,8 +31,8 @@ Application integration services enable loose coupling and communication between
 
 #### FIFO Queue (First-In-First-Out)
 - **Limited throughput**: 300 API calls/sec per action (3,000 msg/sec with batching of 10); high throughput mode raises this to up to 70,000 TPS per action in selected Regions
-- **Exactly-once processing**
-- **Strict ordering** preserved
+- FIFO suppresses duplicate sends with the same deduplication ID within five minutes. Order is preserved within each message group.
+- Make consumers idempotent. A message can become visible again before deletion if the visibility timeout expires. See [FIFO delivery logic](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-understanding-logic.html).
 - **Name must end with .fifo**
 - Use case: Order is critical (e.g., banking transactions)
 

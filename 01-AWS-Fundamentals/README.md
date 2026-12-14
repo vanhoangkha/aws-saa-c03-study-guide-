@@ -904,7 +904,7 @@ Pages verified for the fact-check of this module (November 2026):
 - [AWS Local Zones: available Local Zones](https://docs.aws.amazon.com/local-zones/latest/ug/available-local-zones.html)
 - [Installing or updating the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)
 - [AWS CloudShell concepts](https://docs.aws.amazon.com/cloudshell/latest/userguide/working-with-aws-cloudshell.html) (1 GB persistent storage per Region)
-- [Well-Architected: Operational Excellence design principles](https://docs.aws.amazon.com/wellarchitected/latest/framework/oe-design-principles.html)
+- [Well-Architected: Operational Excellence design principles](https://docs.aws.amazon.com/wellarchitected/latest/framework/ops-design-principles.html)
 - [Performance Efficiency Pillar](https://docs.aws.amazon.com/wellarchitected/latest/performance-efficiency-pillar/welcome.html)
 - [Service control policies (SCPs)](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html)
 - [AWS Organizations FAQs](https://aws.amazon.com/organizations/faqs/) (OU nesting depth)

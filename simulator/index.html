@@ -131,8 +131,12 @@ function explHtml(q) {
   const right = q.answer.map(a => `<li><span class="chip g">${a}</span><span>${esc(q.options[a])}</span></li>`).join("");
   const why = (q.why || []).map(w => `<li><span>•</span><span>${esc(w)}</span></li>`).join("");
   const oth = (q.others || []).map(o => `<li><span class="chip">${o.l.join(" ")}</span><span>${esc(o.t)}</span></li>`).join("");
+  const sources = (q.sources || [])
+    .filter(url => /^https:\/\/(docs\.)?aws\.amazon\.com\//.test(url))
+    .map((url, i) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">AWS reference ${i + 1}</a>`)
+    .join(" &middot; ");
   if (!right) return `<p>${esc(q.explanation)}</p>`;
-  return `<div class="ex"><h4>Correct answer${q.answer.length > 1 ? "s" : ""}</h4><ul>${right}</ul>${why ? `<h4>Why it's right</h4><ul>${why}</ul>` : ""}${oth ? `<h4>Why the other options don't fit</h4><ul>${oth}</ul>` : ""}</div>`;
+  return `<div class="ex"><h4>Correct answer${q.answer.length > 1 ? "s" : ""}</h4><ul>${right}</ul>${why ? `<h4>Why it's right</h4><ul>${why}</ul>` : ""}${oth ? `<h4>Why the other options don't fit</h4><ul>${oth}</ul>` : ""}${sources ? `<p>${sources}</p>` : ""}</div>`;
 }
 const L = i => "ABCDEF"[i];
 const cls = p => p >= 72 ? "g" : p >= 55 ? "y" : "r";
@@ -225,10 +229,13 @@ function domRow(k, v) {
   return `<div style="padding:12px 0;border-bottom:1px solid var(--line)"><div class="row"><span><b>${esc(v)}</b></span>${badge}<span class="spacer"></span>${pct != null ? `<b class="${pct >= 72 ? "pass" : "fail"}" title="Average accuracy">${pct}%</b>` : ""}<span class="muted small">${tot} questions</span><button data-m="domain" data-d="${esc(k)}">${done ? "Practice again" : seen ? "Continue" : "Start"}</button></div><div class="bar" style="margin-top:8px;height:6px"><i class="${done ? "g" : "y"}" style="width:${cov}%"></i></div></div>`;
 }
 function aggregate(h) { const agg = {}; h.forEach(r => Object.entries(r.byDomain).forEach(([d, v]) => { (agg[d] ??= [0, 0]); agg[d][0] += v[0]; agg[d][1] += v[1]; })); return agg; }
+function reviewQuestion(id, revision = 1) {
+  return Q.find(q => q.id === id && (q.revision || 1) === revision);
+}
 function reviewAttempt(date) {
   const r = store.get(KEY, []).find(x => x.date === date), rv = store.get(RV, {})[date];
   if (!r || !rv) return;
-  const items = rv.ids.map((id, i) => ({ q: Q.find(q => q.id === id), a: rv.ans[i], f: (rv.flags || []).includes(i) })).filter(x => x.q);
+  const items = rv.ids.map((id, i) => ({ q: reviewQuestion(id, rv.revisions?.[i]), a: rv.ans[i], f: (rv.flags || []).includes(i) })).filter(x => x.q);
   const ans = {}, flags = []; items.forEach((x, j) => { if (x.a) ans[j] = x.a; if (x.f) flags.push(j); });
   S = { title: r.title + " · " + new Date(r.date).toLocaleDateString(), feedback: false, limit: 0, left: 0, elapsed: r.secs || 0, paused: false, i: 0, flags, ans, revealed: {}, finished: true, date: r.date,
         qs: items.map(x => ({ ...x.q, order: Object.keys(x.q.options) })), result: { correct: r.correct, total: r.total, pct: r.pct, byDomain: r.byDomain } };
@@ -444,7 +451,7 @@ function finish() {
   S.qs.forEach((q, i) => { const ok = isRight(q, S.ans[i]); (byDomain[q.module] ??= [0, 0])[1]++; if (ok) { correct++; byDomain[q.module][0]++; } });
   const total = S.qs.length, pct = Math.round(100 * correct / total);
   const h = store.get(KEY, []); h.push({ date: S.date, title: S.title, correct, total, pct, secs: S.elapsed || 0, byDomain }); store.set(KEY, h);
-  const rvs = store.get(RV, {}); rvs[S.date] = { ids: S.qs.map(q => q.id), ans: S.ans, flags: S.flags };
+  const rvs = store.get(RV, {}); rvs[S.date] = { ids: S.qs.map(q => q.id), revisions: S.qs.map(q => q.revision || 1), ans: S.ans, flags: S.flags };
   Object.keys(rvs).sort((a, b) => b - a).slice(30).forEach(k => delete rvs[k]); store.set(RV, rvs);
   const st = store.get(QS, {}), now = Date.now();
   S.qs.forEach((q, i) => { if (!S.ans[i]) return; const ok = isRight(q, S.ans[i]), s = st[q.id] || { w: 0, c: 0 }; ok ? s.c++ : s.w++; s.last = ok ? 1 : 0; s.t = now; st[q.id] = s; });
@@ -455,20 +462,23 @@ function results(filter) {
   const { correct, total, pct, byDomain } = S.result, pass = pct >= PASS * 100;
   document.querySelector(".ov")?.remove();
   mid.innerHTML = `<span class="ttl">Results · ${esc(S.title)}</span><span class="spacer"></span><button class="ibtn" id="home">Back to home</button>`;
+  const missing = total - S.qs.length;
+  const wrong = S.qs.filter((q, i) => !isRight(q, S.ans[i])).length;
   const items = S.qs.map((q, i) => ({ q, i, ok: isRight(q, S.ans[i]) })).filter(x => filter === "all" || (filter === "wrong" ? !x.ok : S.flags.includes(x.i)));
   const doms = Object.keys(DOM).filter(d => byDomain[d]), weak = doms.slice().sort((a, b) => byDomain[a][0] / byDomain[a][1] - byDomain[b][0] / byDomain[b][1])[0];
   app.innerHTML = `<div class="res"><div class="card" style="margin:0"><div class="row" style="gap:24px">
       <div class="ring" style="--p:${pct};--c:var(--${pass ? "ok" : "bad"})"><div class="${pass ? "pass" : "fail"}">${pct}%</div></div>
-      <div><h2>${pass ? "Passed" : "Not passed yet"}</h2><p style="margin:.2em 0"><b>${correct} of ${total}</b> correct</p>
+      <div><h2>${pass ? "Practice target reached" : "Below practice target"}</h2><p style="margin:.2em 0"><b>${correct} of ${total}</b> correct</p>
         <p style="margin:.2em 0"><b>${fmt(S.elapsed || 0)}</b> taken · ${Math.round((S.elapsed || 0) / total)}s per question${S.limit ? " · " + fmt(Math.max(S.left, 0)) + " left of " + fmt(S.limit) : ""}</p>
-        <p class="muted small" style="margin:.2em 0">Estimated pass mark ${Math.round(PASS * 100)}% (real exam: 720/1000 scaled).</p>
-        <b class="${pass ? "pass" : "fail"}">${pass ? "Above" : "Below"} the estimated passing line</b></div></div>
-      <div class="row" style="margin-top:18px">${correct < total ? `<button class="primary" id="retry">Retry the ${total - correct} incorrect</button>` : ""}<button class="primary" id="again">Take another</button><button id="home2">Home</button></div></div>
+        <p class="muted small" style="margin:.2em 0">Practice target: ${Math.round(PASS * 100)}%. AWS uses a scaled passing score of 720. Your percentage does not convert directly to that score.</p>
+      </div></div>
+      <div class="row" style="margin-top:18px">${wrong ? `<button class="primary" id="retry">Retry the ${wrong} incorrect</button>` : ""}<button class="primary" id="again">Take another</button><button id="home2">Home</button></div></div>
     <div class="card" style="margin:0"><h3>Score by topic</h3>${doms.map(d => domBar(d, byDomain[d][0], byDomain[d][1])).join("")}
       ${doms.length > 1 ? `<p class="muted small">Focus next on <b>${esc(weak)}</b>.</p>` : ""}</div></div>
   ${resourcesHtml(doms.length > 1 && byDomain[weak][0] / byDomain[weak][1] < .85 ? weak : "")}
-  <div class="card" style="margin-top:18px"><div class="row"><h3 style="margin:0">Review answers</h3><span class="spacer"></span>
-    <select id="flt" aria-label="Filter"><option value="all">All (${total})</option><option value="wrong">Incorrect only (${total - correct})</option><option value="flag">Flagged only (${S.flags.length})</option></select></div>
+  <div class="card" style="margin-top:18px"><div class="row"><h3 style="margin:0">Review answers</h3>
+    ${missing ? `<p class="muted small">Original score preserved. Questions changed or removed since this attempt are excluded from review (${missing}).</p>` : ""}<span class="spacer"></span>
+    <select id="flt" aria-label="Filter"><option value="all">All (${S.qs.length})</option><option value="wrong">Incorrect only (${wrong})</option><option value="flag">Flagged only (${S.flags.length})</option></select></div>
     <div class="pal" style="margin-top:14px;max-height:none">${S.qs.map((q, j) => `<button class="${isRight(q, S.ans[j]) ? "r-ok" : "r-bad"} ${S.flags.includes(j) ? "flag" : ""}" data-j="${j}">${j + 1}</button>`).join("")}</div></div>
   ${items.map(({ q, i, ok }) => { const sel = S.ans[i] || [];
     return `<div class="card" id="q${i}"><span class="tag">Q${i + 1}</span><span class="tag">${esc(q.module)}</span><b class="${ok ? "pass" : "fail"}">${ok ? "Correct" : sel.length ? "Incorrect" : "Unanswered"}</b>

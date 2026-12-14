@@ -30,6 +30,8 @@ D. EC2 instances with manual scaling
 - Option D requires manual intervention
 
 **References:** Serverless Architecture, Auto Scaling
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-serverless-service.html)
 </details>
 
 ---
@@ -57,34 +59,31 @@ D. Single region with daily snapshots
 - Option D doesn't provide HA
 
 **References:** Multi-AZ Architecture, High Availability
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html)
 </details>
 
 ---
 
-### Question 3
-A company wants to implement a disaster recovery solution for their production database. They can tolerate a 1-hour data loss (RPO) and 4-hour recovery time (RTO). Which DR strategy is MOST cost-effective?
+### Question 3 <!-- revision: 2 -->
+A database has a one-hour RPO and a four-hour RTO. Restore tests from backups take six hours. Continuous replication meets the RPO, and starting the application tier from templates takes 45 minutes. Which strategy meets both objectives without continuously running application servers in the recovery Region?
 
-A. Multi-site active-active  
-B. Warm standby  
-C. Pilot light  
-D. Backup and restore  
+A. Multi-site active-active
+
+B. Warm standby
+
+C. Pilot light
+
+D. Backup and restore
 
 <details>
 <summary>Show Answer</summary>
 
 **Answer: C**
 
-**Explanation:**
-- Pilot light maintains core services (like database replication)
-- RPO: Minutes (database replication lag)
-- RTO: Tens of minutes to hours (time to start and scale up remaining services)
-- More cost-effective than warm standby
-- Meets the 1-hour RPO and 4-hour RTO requirements
-- Multi-site is expensive and over-engineered
-- Warm standby costs more than necessary
-- Backup and restore may not meet RPO/RTO
+**Explanation:** Pilot light keeps the critical data tier replicated while compute is provisioned during recovery. Backup and restore fails the measured RTO here. Warm standby keeps a scaled-down running application. Validate end-to-end recovery including routing and application checks.
 
-**References:** Disaster Recovery Strategies, Pilot Light
+**References:** [AWS 1](https://docs.aws.amazon.com/wellarchitected/2025-02-25/framework/rel_planning_for_recovery_disaster_recovery.html)
 </details>
 
 ---
@@ -112,6 +111,8 @@ D. Increase database instance size
 - Scaling database is more expensive
 
 **References:** Caching Strategies, ElastiCache
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html)
 </details>
 
 ---
@@ -139,6 +140,8 @@ D. File-based communication via S3
 - S3 file-based communication is inefficient for real-time
 
 **References:** Microservices Architecture, SQS Decoupling
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html)
 </details>
 
 ---
@@ -166,6 +169,8 @@ D. AWS Step Functions
 - Step Functions is for workflow orchestration
 
 **References:** Event-Driven Architecture, EventBridge
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-bus.html)
 </details>
 
 ---
@@ -193,32 +198,31 @@ D. Dedicated Hosts
 - Dedicated Hosts are most expensive
 
 **References:** Cost Optimization, Spot Instances
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/how-spot-instances-work.html)
 </details>
 
 ---
 
-### Question 8
-An application requires sub-millisecond latency for database queries. The data is accessed in a key-value pattern. Which database solution should be used?
+### Question 8 <!-- revision: 2 -->
+An application repeatedly reads a small set of DynamoDB keys. It tolerates stale reads and wants sub-millisecond cache hits without replacing its database. Which architecture fits?
 
-A. Amazon RDS with read replicas  
-B. DynamoDB with DAX (DynamoDB Accelerator)  
-C. Amazon Aurora  
-D. Amazon Redshift  
+A. Amazon RDS with read replicas
+
+B. DynamoDB with DAX (DynamoDB Accelerator)
+
+C. Amazon Aurora
+
+D. Amazon Redshift
 
 <details>
 <summary>Show Answer</summary>
 
 **Answer: B**
 
-**Explanation:**
-- DAX provides microsecond latency for DynamoDB
-- In-memory cache specifically for DynamoDB
-- Key-value access pattern is perfect for DynamoDB
-- Meets sub-millisecond requirement
-- RDS/Aurora have millisecond latency
-- Redshift is for analytics, not operational workloads
+**Explanation:** Use DAX for repeated, eventually consistent reads of hot keys. Size the cache for the working set and plan for higher latency on misses. A relational replica would require changing the data store.
 
-**References:** DynamoDB DAX, Low Latency
+**References:** [AWS 1](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html)
 </details>
 
 ---
@@ -246,6 +250,8 @@ D. ALB in multiple regions
 - ALB doesn't provide edge caching
 
 **References:** CloudFront, Global Architecture
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html)
 </details>
 
 ---
@@ -273,6 +279,8 @@ D. Presentation and application in public, database in private subnet
 - Minimizes attack surface
 
 **References:** Three-Tier Architecture, Security Best Practices
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html)
 </details>
 
 ---
@@ -300,6 +308,8 @@ D. SQS with Lambda triggers
 - SNS/SQS don't provide workflow orchestration
 
 **References:** Step Functions, Serverless Orchestration
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html)
 </details>
 
 ---
@@ -326,6 +336,8 @@ D. Redshift with cross-region snapshots
 - Redshift is for analytics, not multi-region writes
 
 **References:** DynamoDB Global Tables, Multi-Region Architecture
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html)
 </details>
 
 ---
@@ -352,6 +364,8 @@ D. Amazon Kinesis Data Streams
 - Kinesis allows multiple consumers but is for streaming data
 
 **References:** SNS, Pub/Sub Pattern
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/sns/latest/dg/sns-publishing.html)
 </details>
 
 ---
@@ -379,6 +393,8 @@ D. Upload directly to EC2 for processing
 - Option D: No auto-scaling, not serverless
 
 **References:** Event-Driven Architecture, Asynchronous Processing
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html)
 </details>
 
 ---
@@ -405,6 +421,8 @@ D. ElastiCache
 - ElastiCache is for caching, not primary database
 
 **References:** Aurora, ACID Transactions
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraMySQL.Replication.ReadScaling.html)
 </details>
 
 ---
@@ -432,33 +450,31 @@ D. Serverless architecture with Lambda and DynamoDB on-demand
 - Serverless handles unpredictable spikes best
 
 **References:** Serverless Architecture, Elastic Scaling
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-serverless-service.html)
 </details>
 
 ---
 
-### Question 17
-An application uses CloudFront, ALB, EC2, and RDS. Users in a specific region experience slow performance. What is the MOST likely cause and solution?
+### Question 17 <!-- revision: 2 -->
+Measurements show that uncached dynamic requests spend most of their time travelling between users and a distant application Region. The application supports deployment in several Regions. Which option directs users to a lower-latency regional endpoint?
 
-A. Increase EC2 instance size  
-B. Deploy application stack in the user's region with Route 53 latency-based routing  
-C. Enable CloudFront compression  
-D. Upgrade to Provisioned IOPS for RDS  
+A. Increase EC2 instance size
+
+B. Deploy application stack in the user's region with Route 53 latency-based routing
+
+C. Enable CloudFront compression
+
+D. Upgrade to Provisioned IOPS for RDS
 
 <details>
 <summary>Show Answer</summary>
 
 **Answer: B**
 
-**Explanation:**
-- Regional deployment reduces latency for local users
-- Route 53 latency-based routing directs to nearest region
-- CloudFront caches static content but dynamic content goes to origin
-- Multi-region deployment needed for dynamic content
-- Increasing instance size doesn't reduce network latency
-- Compression helps but doesn't solve regional latency
-- IOPS doesn't affect network latency
+**Explanation:** Deploy regional endpoints and configure Route 53 latency records. Route 53 uses latency measurements to select a Region. Increasing CPU or disk capacity in the original Region does not shorten the network path.
 
-**References:** Multi-Region Architecture, Latency Optimization
+**References:** [AWS 1](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-latency.html)
 </details>
 
 ---
@@ -487,6 +503,8 @@ D. CloudFront with HTTPS only
 - Single layer security is insufficient
 
 **References:** Defense in Depth, Security Patterns
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/waf-or-shield.html)
 </details>
 
 ---
@@ -514,33 +532,31 @@ D. EventBridge with Lambda
 - EventBridge doesn't provide message persistence
 
 **References:** SQS, Message Processing Patterns
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html)
 </details>
 
 ---
 
-### Question 20
-A company wants to optimize costs for a development environment that runs Monday-Friday, 9 AM-6 PM. The environment uses EC2, RDS, and NAT Gateway. What should be done?
+### Question 20 <!-- revision: 2 -->
+A development environment uses EC2, a stoppable RDS DB instance and a NAT gateway. Developers work weekdays only. Which option reduces compute hours while preserving the network configuration?
 
-A. Use Reserved Instances  
-B. Use Instance Scheduler to start/stop resources outside business hours  
-C. Migrate to Serverless  
-D. Use Spot Instances  
+A. Use Reserved Instances
+
+B. Schedule supported EC2 and RDS instances to stop after hours and restart before work.
+
+C. Migrate to Serverless
+
+D. Use Spot Instances
 
 <details>
 <summary>Show Answer</summary>
 
 **Answer: B**
 
-**Explanation:**
-- Instance Scheduler automatically starts/stops resources on schedule
-- Saves costs during nights and weekends (about 73% of the week)
-- Works with EC2 and RDS
-- Reserved Instances require 1-3 year commitment, doesn't stop resources
-- Serverless may not support all workloads
-- Spot Instances can be interrupted during work hours
-- Scheduled stop/start is most cost-effective for dev environments
+**Explanation:** Instance Scheduler can stop and start supported EC2 and RDS instances on a schedule. The NAT gateway remains provisioned and continues to incur hourly charges. Storage charges can also remain while instances are stopped.
 
-**References:** Cost Optimization, Instance Scheduler
+**References:** [AWS 1](https://docs.aws.amazon.com/solutions/latest/instance-scheduler-on-aws/solution-overview.html) [AWS 2](https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-pricing.html)
 </details>
 
 ---
@@ -563,6 +579,7 @@ D. Run an AWS Fault Injection Service experiment
 - It needs no application or DNS change and can be undone when the AZ recovers
 - A Regional failover is too broad for a single-AZ problem, scaling does not remove the bad AZ, and FIS injects faults rather than mitigating them
 
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/r53recovery/latest/dg/arc-zonal-shift.html)
 </details>
 
 ---
@@ -586,6 +603,7 @@ D. Multi-site active-active in two Regions at full capacity
 - Backup and restore takes hours, and pilot light needs servers started and configured, which usually takes tens of minutes
 - Multi-site meets the targets but costs the most, so it is not the lowest-cost option
 
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-database-disaster-recovery/defining.html) [AWS 2](https://docs.aws.amazon.com/rds/latest/auroraextendedcontent/aurora-features-availability.html)
 </details>
 
 ---

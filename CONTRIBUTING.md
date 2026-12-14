@@ -18,7 +18,9 @@ For new topics or larger changes, use the "Content request" form first so the sc
    python3 scripts/fix_diagram_rendering.py   # optional: repairs broken brackets
    git diff                                   # review what the fixer changed
    ```
-4. If you changed a `PRACTICE-QUESTIONS.md`, rebuild the simulator's question bank and commit `simulator/questions.js` with it:
+4. Include at least one official AWS link in each explanation using `[AWS 1](https://docs.aws.amazon.com/...)`. When changing a question or its options or correct answer, append `<!-- revision: 2 -->` to the question heading or increment its existing revision. This keeps previous attempts from being graded against different questions.
+
+   If you changed a `PRACTICE-QUESTIONS.md`, rebuild the simulator's question bank and commit `simulator/questions.js` with it:
    ```bash
    python3 simulator/build_questions.py
    ```

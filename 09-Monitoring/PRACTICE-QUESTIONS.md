@@ -6,54 +6,48 @@
 
 ---
 
-### Question 1
-A company wants to monitor the memory utilization of its EC2 instances and trigger an alarm when memory usage exceeds 80%. Which combination of actions should the solutions architect take?
+### Question 1 <!-- revision: 2 -->
+An operations team needs a CloudWatch alarm whenever memory usage on a Linux EC2 instance exceeds 80 percent. Which configuration supplies the required metric?
 
-A. Enable detailed monitoring on EC2 instances and create a CloudWatch alarm on the default memory metric  
-B. Install the CloudWatch Agent on EC2 instances, configure it to send memory metrics, and create a CloudWatch alarm  
-C. Use AWS Systems Manager Session Manager to view memory metrics and manually create alerts  
-D. Enable CloudTrail logging and use CloudWatch Logs Insights to query memory usage  
+A. Enable detailed monitoring on EC2 instances and create a CloudWatch alarm on the default memory metric
+
+B. Install the CloudWatch Agent on EC2 instances, configure it to send memory metrics, and create a CloudWatch alarm
+
+C. Use AWS Systems Manager Session Manager to view memory metrics and manually create alerts
+
+D. Enable CloudTrail logging and use CloudWatch Logs Insights to query memory usage
 
 <details>
 <summary>Show Answer</summary>
 
 **Answer: B**
 
-**Explanation:**
-- EC2 instances do NOT send memory metrics by default
-- The CloudWatch Agent must be installed to collect memory metrics
-- Once the agent sends metrics to CloudWatch, you can create alarms
-- Option A is incorrect because memory is not a default metric
-- Option C doesn't provide automated alerting
-- Option D is for auditing API calls, not performance metrics
+**Explanation:** Configure the CloudWatch agent to collect mem_used_percent and publish it to CloudWatch using an authorized role. Create an alarm on that metric. Detailed EC2 monitoring alone does not collect guest operating system memory use.
 
-**References:** CloudWatch Agent, EC2 Monitoring, Custom Metrics
+**References:** [AWS 1](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/metrics-collected-by-CloudWatch-agent.html)
 </details>
 
 ---
 
-### Question 2
-A security team needs to identify which IAM user terminated a critical EC2 instance last week. Which AWS service should they use?
+### Question 2 <!-- revision: 2 -->
+An investigator knows the account and Region of an EC2 instance terminated last week. No trail was configured. Where can the investigator look for the caller of TerminateInstances?
 
-A. Amazon CloudWatch Logs  
-B. AWS Config  
-C. AWS CloudTrail  
-D. AWS Systems Manager  
+A. Amazon CloudWatch Logs
+
+B. AWS Config
+
+C. AWS CloudTrail Event history
+
+D. AWS Systems Manager
 
 <details>
 <summary>Show Answer</summary>
 
 **Answer: C**
 
-**Explanation:**
-- CloudTrail records API calls including WHO made them
-- It tracks management events like TerminateInstances
-- CloudTrail logs include user identity, timestamp, and action
-- Option A (CloudWatch Logs) monitors application logs, not API calls
-- Option B (Config) tracks resource configuration, not who made changes
-- Option D (Systems Manager) is for operational management
+**Explanation:** CloudTrail Event history records management events for the last 90 days in each Region. Filter by event name and inspect userIdentity. A role session may require additional correlation to establish the human caller. Event history does not include data events.
 
-**References:** CloudTrail, API Call Auditing, Governance
+**References:** [AWS 1](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html)
 </details>
 
 ---
@@ -80,6 +74,8 @@ D. AWS Systems Manager State Manager
 - Systems Manager State Manager is for EC2 instance configuration
 
 **References:** AWS Config, Config Rules, Compliance Auditing
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/config/latest/developerguide/remediation.html)
 </details>
 
 ---
@@ -106,6 +102,8 @@ D. AWS Direct Connect
 - Direct Connect is for network connectivity
 
 **References:** Systems Manager Session Manager, Secure Access
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-with-systems-manager-session-manager.html)
 </details>
 
 ---
@@ -132,6 +130,8 @@ D. AWS Config with remediation actions
 - Config evaluates compliance but doesn't patch
 
 **References:** Systems Manager Patch Manager, Maintenance Windows
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html)
 </details>
 
 ---
@@ -159,6 +159,8 @@ D. Use CloudTrail to track error events and create SNS notifications
 - CloudTrail is for API calls, not application logs
 
 **References:** CloudWatch Logs, Metric Filters, CloudWatch Alarms
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Alarm-On-Logs.html)
 </details>
 
 ---
@@ -185,6 +187,8 @@ D. Use CloudWatch Events in each region
 - CloudWatch Events could detect changes but doesn't provide historical tracking
 
 **References:** AWS Config, Config Aggregator, Multi-Account Management
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/config/latest/developerguide/remediation.html)
 </details>
 
 ---
@@ -212,6 +216,8 @@ D. AWS Config Remediation
 - Config Remediation uses SSM Automation Documents
 
 **References:** Systems Manager Run Command, Fleet Management
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/systems-manager/latest/userguide/run-command.html)
 </details>
 
 ---
@@ -237,6 +243,8 @@ D. CloudTrail Multi-Region Trails
 - Multi-Region Trails collect logs but don't analyze patterns
 
 **References:** CloudTrail Insights, Anomaly Detection
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-events.html)
 </details>
 
 ---
@@ -262,6 +270,8 @@ D. Stream logs to Amazon Data Firehose and store in Redshift
 - Redshift is for analytics, not cost-effective archival
 
 **References:** CloudWatch Logs Export, S3 Glacier Deep Archive, Cost Optimization
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/S3Export.html)
 </details>
 
 ---
@@ -288,6 +298,8 @@ D. CloudWatch Alarms
 - Alarms trigger on thresholds
 
 **References:** CloudWatch Logs Insights, Log Analytics
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html)
 </details>
 
 ---
@@ -314,6 +326,8 @@ D. Systems Manager State Manager
 - State Manager maintains EC2 configuration, not S3
 
 **References:** AWS Config, Auto Remediation, SSM Automation
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/config/latest/developerguide/remediation.html)
 </details>
 
 ---
@@ -342,6 +356,8 @@ D. AWS Config
 - Config is for compliance tracking
 
 **References:** Systems Manager Parameter Store, Secrets Management
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/systems-manager/latest/userguide/sysman-paramstore-versions.html)
 </details>
 
 ---
@@ -366,6 +382,8 @@ D. Yes, but requires CloudWatch Events to aggregate data
 - No additional aggregation service required
 
 **References:** CloudWatch Dashboards, Cross-Region Monitoring
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Cross-Account-Cross-Region.html)
 </details>
 
 ---
@@ -392,32 +410,31 @@ D. Systems Manager Run Command
 - Run Command executes commands
 
 **References:** Systems Manager Inventory, Metadata Collection
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-inventory-setting-up.html)
 </details>
 
 ---
 
-### Question 16
-A company needs to ensure CloudTrail logs haven't been tampered with for compliance audits. Which feature should be enabled?
+### Question 16 <!-- revision: 2 -->
+An auditor needs to detect edits to CloudTrail log files delivered to S3. Which action both enables evidence collection and checks the delivered files?
 
-A. CloudTrail Multi-Region Trails  
-B. CloudTrail Log File Integrity Validation  
-C. CloudTrail Insights  
-D. CloudTrail Data Events  
+A. CloudTrail Multi-Region Trails
+
+B. Enable CloudTrail log file integrity validation and run validate-logs.
+
+C. CloudTrail Insights
+
+D. CloudTrail Data Events
 
 <details>
 <summary>Show Answer</summary>
 
 **Answer: B**
 
-**Explanation:**
-- Log File Integrity Validation uses digital signatures
-- Ensures logs haven't been modified after delivery
-- Required for compliance and forensic investigations
-- Multi-Region Trails enable logging across regions
-- Insights detect unusual activity
-- Data Events track resource operations
+**Explanation:** Enabling log file integrity validation causes CloudTrail to deliver signed digest files. Run validation separately for the required time range. Enabling digest delivery alone does not check the logs or prevent deletion.
 
-**References:** CloudTrail, Log Integrity, Compliance
+**References:** [AWS 1](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html)
 </details>
 
 ---
@@ -443,6 +460,8 @@ D. Export logs to S3 and use Lambda
 - Logs Insights is for ad-hoc queries, not streaming
 
 **References:** CloudWatch Logs Subscriptions, Real-Time Processing
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Subscriptions.html)
 </details>
 
 ---
@@ -469,6 +488,8 @@ D. IAM Access Analyzer
 - IAM Access Analyzer analyzes resource policies for external access
 
 **References:** CloudTrail vs Config, Configuration History
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events-console.html) [AWS 2](https://docs.aws.amazon.com/config/latest/developerguide/remediation.html)
 </details>
 
 ---
@@ -495,6 +516,8 @@ D. Systems Manager Patch Manager
 - Patch Manager handles patching
 
 **References:** Systems Manager State Manager, Configuration Management
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-state.html)
 </details>
 
 ---
@@ -521,6 +544,8 @@ D. Import logs into Amazon OpenSearch Service
 - OpenSearch adds unnecessary complexity
 
 **References:** Querying CloudTrail logs with Amazon Athena, CloudTrail Lake availability change
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/athena/latest/ug/cloudtrail-logs.html)
 </details>
 
 ---

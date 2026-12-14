@@ -74,99 +74,31 @@ Order Placed Event → SNS Topic
 ```
 
 **References:** Amazon SNS, Pub/Sub Messaging, Fan-out Pattern
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/sns/latest/dg/sns-publishing.html)
 </details>
 
 ---
 
-### Question 2
-An application needs to decouple components with message buffering. Messages must be processed exactly once in strict order. Which service should be used?
+### Question 2 <!-- revision: 2 -->
+Orders must be processed in sequence per customer. Producers may retry a send with the same deduplication ID within five minutes. Which queue preserves order per customer and suppresses these duplicate sends?
 
-A. Amazon SQS Standard Queue  
-B. Amazon SQS FIFO Queue  
-C. Amazon SNS  
-D. Amazon Kinesis Data Streams  
+A. Amazon SQS Standard Queue
+
+B. Amazon SQS FIFO Queue
+
+C. Amazon SNS
+
+D. Amazon Kinesis Data Streams
 
 <details>
 <summary>Show Answer</summary>
 
 **Answer: B**
 
-**Explanation:**
-- **Amazon SQS FIFO Queue** provides exactly-once processing with strict ordering
-- Messages processed in the order received
-- Content-based deduplication prevents duplicates
-- Message groups enable parallel processing
+**Explanation:** Use an SQS FIFO queue with the customer ID as MessageGroupId and a distinct deduplication ID for each order. Reuse that ID for retries of the same order. If processing outlasts the visibility timeout, the message can be delivered again. Make downstream writes idempotent.
 
-**SQS Standard vs FIFO**:
-
-| Feature | Standard | FIFO |
-|---------|----------|------|
-| **Ordering** | Best-effort | Guaranteed (FIFO) |
-| **Delivery** | At-least-once | Exactly-once |
-| **Throughput** | Unlimited | 300 msg/s (3000 batched) |
-| **Deduplication** | No | Yes (5 min window) |
-| **Use Case** | High throughput | Order critical |
-
-**FIFO Queue Features**:
-
-**1. Message Ordering**:
-```
-Send: A → B → C
-Receive: A → B → C (always)
-```
-
-**2. Message Groups**:
-- Multiple groups for parallel processing
-- Order maintained within each group
-- Different groups can process simultaneously
-
-```python
-# Send with message group
-sqs.send_message(
-    QueueUrl='https://sqs.../MyQueue.fifo',
-    MessageBody='Order payment processed',
-    MessageGroupId='order-12345',  # Group by order ID
-    MessageDeduplicationId='payment-abc-123'
-)
-```
-
-**3. Content-Based Deduplication**:
-- SHA-256 hash of message body
-- Automatic duplicate detection (5 minutes)
-- Or use MessageDeduplicationId
-
-**4. High Throughput Mode**:
-- Default FIFO limit: 300 TPS per API action (3,000 messages per second with batching)
-- High throughput mode: up to 70,000 TPS per API action in selected Regions (up to 700,000 messages per second with batching)
-
-**FIFO Queue Naming**:
-- Must end with `.fifo` suffix
-- Example: `OrderQueue.fifo`
-
-**Use Cases**:
-- **Financial transactions**: No duplicate charges
-- **Order processing**: Correct sequence
-- **Command execution**: Sequential operations
-- **Event sourcing**: Order matters
-
-**Message Groups Example**:
-```
-Order Processing Queue.fifo
-├─ Group: order-001 → Payment → Shipping → Confirmation
-├─ Group: order-002 → Payment → Shipping → Confirmation
-└─ Group: order-003 → Payment → Shipping → Confirmation
-
-Each group processes in order, groups process in parallel
-```
-
-**Best Practices**:
-1. Use message groups for parallelism
-2. Enable content-based deduplication
-3. Set appropriate visibility timeout
-4. Use batch operations (10 messages per batch)
-5. Monitor `ApproximateAgeOfOldestMessage`
-
-**References:** Amazon SQS FIFO, Exactly-Once Processing, Message Ordering
+**References:** [AWS 1](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fifo-queue-message-identifiers.html) [AWS 2](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-understanding-logic.html)
 </details>
 
 ---
@@ -306,6 +238,8 @@ def lambda_handler(event, context):
 - Streaming ETL
 
 **References:** Amazon Kinesis Data Streams, Real-Time Streaming, IoT Data Ingestion
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/streams/latest/dev/introduction.html)
 </details>
 
 ---
@@ -455,6 +389,8 @@ SQS Queue → Process → Failure (after retries)
 - **Kinesis**: Same data, different consumers
 
 **References:** SNS to SQS Fan-out, Asynchronous Processing, Decoupling Patterns
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html)
 </details>
 
 ---
@@ -647,6 +583,8 @@ D. Amazon EventBridge
 6. Implement idempotency in Lambda functions
 
 **References:** AWS Step Functions, Serverless Orchestration, Workflow Management
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html)
 </details>
 
 ---
@@ -861,6 +799,8 @@ IoT Devices → Firehose → S3 (partitioned) → Glue → Athena
 6. Monitor delivery to CloudWatch
 
 **References:** Amazon Data Firehose, Streaming Data Delivery, Data Lake
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/firehose/latest/dev/basic-deliver.html)
 </details>
 
 ---
@@ -1110,6 +1050,8 @@ Centralized Monitoring/Alerting
 6. Use input transformers to send only needed data
 
 **References:** Amazon EventBridge, Event-Driven Architecture, Serverless Integration
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-bus.html)
 </details>
 
 ---
@@ -1261,184 +1203,31 @@ MessageProducer producer = session.createProducer(queue);
 6. Monitor broker metrics
 
 **References:** Amazon MQ, Message Brokers, JMS Migration
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/amazon-mq/latest/migration-guide/concept-chapter-about.html)
 </details>
 
 ---
 
-### Question 9
-An application publishes custom metrics to CloudWatch. These metrics should trigger automated responses. What is the BEST approach?
+### Question 9 <!-- revision: 2 -->
+A custom CloudWatch metric must trigger an existing SNS topic when it crosses a threshold and enters the alarm state. Which option requires the least additional infrastructure?
 
-A. Poll CloudWatch API periodically  
-B. Use CloudWatch Alarms with SNS  
-C. Use EventBridge rule for CloudWatch events  
-D. Use Lambda to check metrics  
+A. Poll CloudWatch API periodically
+
+B. Use CloudWatch Alarms with SNS
+
+C. Use EventBridge rule for CloudWatch events
+
+D. Use Lambda to check metrics
 
 <details>
 <summary>Show Answer</summary>
 
 **Answer: B**
 
-**Explanation:**
-- **CloudWatch Alarms** monitor metrics and trigger actions automatically
-- SNS integration for notifications and automated responses
-- Can trigger Auto Scaling, EC2 actions, SNS, Systems Manager
+**Explanation:** Configure a CloudWatch metric alarm with the SNS topic as its ALARM action. This evaluates the metric and invokes the notification on a state transition without a polling application.
 
-**CloudWatch Alarms Architecture**:
-```
-Custom Application
-       ↓
-CloudWatch Custom Metrics
-       ↓
-CloudWatch Alarm (threshold)
-       ↓
-SNS Topic
-  ├→ Email notifications
-  ├→ Lambda (automated remediation)
-  ├→ SQS (queue for processing)
-  └→ Auto Scaling (scale up/down)
-```
-
-**CloudWatch Alarm States**:
-- **OK**: Metric within threshold
-- **ALARM**: Metric breached threshold
-- **INSUFFICIENT_DATA**: Not enough data
-
-**Alarm Configuration**:
-```python
-import boto3
-
-cloudwatch = boto3.client('cloudwatch')
-
-# Create alarm
-cloudwatch.put_metric_alarm(
-    AlarmName='HighCPUUtilization',
-    ComparisonOperator='GreaterThanThreshold',
-    EvaluationPeriods=2,
-    MetricName='CPUUtilization',
-    Namespace='AWS/EC2',
-    Period=300,  # 5 minutes
-    Statistic='Average',
-    Threshold=80.0,
-    ActionsEnabled=True,
-    AlarmActions=[
-        'arn:aws:sns:us-east-1:123456789012:AlertTopic',
-        'arn:aws:autoscaling:us-east-1:123456789012:scalingPolicy:...'
-    ],
-    AlarmDescription='Alert when CPU exceeds 80%',
-    Dimensions=[{
-        'Name': 'InstanceId',
-        'Value': 'i-1234567890abcdef0'
-    }]
-)
-```
-
-**Custom Metrics Example**:
-```python
-# Publish custom metric
-cloudwatch.put_metric_data(
-    Namespace='MyApp/Orders',
-    MetricData=[{
-        'MetricName': 'OrdersProcessed',
-        'Value': 150,
-        'Unit': 'Count',
-        'Timestamp': datetime.datetime.utcnow(),
-        'Dimensions': [{
-            'Name': 'Environment',
-            'Value': 'Production'
-        }]
-    }]
-)
-
-# Create alarm on custom metric
-cloudwatch.put_metric_alarm(
-    AlarmName='LowOrderProcessing',
-    ComparisonOperator='LessThanThreshold',
-    EvaluationPeriods=1,
-    MetricName='OrdersProcessed',
-    Namespace='MyApp/Orders',
-    Period=60,
-    Statistic='Sum',
-    Threshold=100.0,
-    ActionsEnabled=True,
-    AlarmActions=['arn:aws:sns:...'],
-    Dimensions=[{
-        'Name': 'Environment',
-        'Value': 'Production'
-    }]
-)
-```
-
-**Alarm Actions**:
-
-**1. SNS Notifications**:
-```
-Alarm → SNS → Email/SMS/Lambda/HTTP
-```
-
-**2. Auto Scaling**:
-```
-Alarm → Auto Scaling Policy → Scale EC2/ECS
-```
-
-**3. EC2 Actions**:
-```
-Alarm → Stop/Terminate/Reboot Instance
-```
-
-**4. Systems Manager Actions**:
-```
-Alarm → SSM Automation → Run playbook
-```
-
-**Automated Response Example** (Lambda):
-```python
-def lambda_handler(event, context):
-    message = json.loads(event['Records'][0]['Sns']['Message'])
-    
-    alarm_name = message['AlarmName']
-    new_state = message['NewStateValue']
-    reason = message['NewStateReason']
-    
-    if new_state == 'ALARM':
-        # Automated remediation
-        if 'HighCPU' in alarm_name:
-            scale_up_instances()
-        elif 'LowOrders' in alarm_name:
-            investigate_issue()
-            send_alert_to_team()
-```
-
-**Composite Alarms** (multiple conditions):
-```python
-cloudwatch.put_composite_alarm(
-    AlarmName='CriticalSystemHealth',
-    AlarmRule='(ALARM(HighCPU) OR ALARM(HighMemory)) AND ALARM(HighErrorRate)',
-    ActionsEnabled=True,
-    AlarmActions=['arn:aws:sns:...']
-)
-```
-
-**Alarm Statistics**:
-- **Average**: Mean value
-- **Sum**: Total
-- **Minimum**: Lowest value
-- **Maximum**: Highest value
-- **SampleCount**: Number of data points
-- **p99**: 99th percentile
-
-**Best Practices**:
-1. Use meaningful alarm names
-2. Set appropriate evaluation periods (avoid flapping)
-3. Use composite alarms for complex conditions
-4. Test alarms with CloudWatch Alarm Testing
-5. Document alarm thresholds
-6. Review and adjust thresholds regularly
-
-**CloudWatch Alarms vs EventBridge**:
-- **Alarms**: Metric-based thresholds
-- **EventBridge**: Event-driven (state changes, API calls)
-
-**References:** CloudWatch Alarms, Automated Monitoring, Metric-Based Actions
+**References:** [AWS 1](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-actions.html)
 </details>
 
 ---
@@ -1619,6 +1408,8 @@ aws apigateway create-deployment \
 - **REST API**: More features (request validation, caching, API keys)
 
 **References:** API Gateway, Lambda Integration, REST API Routing
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-develop.html)
 </details>
 
 ---
@@ -1645,6 +1436,8 @@ D. AWS DataSync
 - DataSync is for file transfers, not SaaS data
 
 **References:** Amazon AppFlow, SaaS Integration
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/appflow/latest/userguide/salesforce.html)
 </details>
 
 ---
@@ -1670,6 +1463,8 @@ D. Amazon Cognito
 - Cognito is for authentication, not APIs
 
 **References:** AWS AppSync, GraphQL APIs
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/appsync/latest/devguide/aws-appsync-real-time-data.html)
 </details>
 
 ---
@@ -1695,6 +1490,8 @@ D. AWS Fargate
 - Fargate is serverless containers in AWS only
 
 **References:** Amazon ECS Anywhere, Hybrid Deployments
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/launch-type-external.html)
 </details>
 
 ---
@@ -1721,6 +1518,8 @@ D. Amazon API Gateway
 - API Gateway is for APIs, not device testing
 
 **References:** AWS Device Farm, Mobile Testing
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/devicefarm/latest/developerguide/getting-started.html)
 </details>
 
 ---
@@ -1747,6 +1546,8 @@ D. Amazon SQS
 - SQS is for queuing, not messaging users
 
 **References:** Amazon Connect outbound campaigns, Amazon Pinpoint end of support
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Outbound_Campaigns.html)
 </details>
 
 ---
@@ -1773,6 +1574,8 @@ D. AWS Glue Streaming
 - Glue Streaming is for ETL, not Kafka management
 
 **References:** Amazon MSK, Streaming Data
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/msk/)
 </details>
 
 ---
@@ -1795,6 +1598,7 @@ D. Amazon Data Firehose delivering the queue to S3
 - SQS is a supported source and Step Functions a supported target
 - SNS cannot subscribe to a queue, a polling Lambda is the code the team wants to avoid, and Firehose only delivers data to storage
 
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-pipes-event-target.html)
 </details>
 
 ---
@@ -1817,6 +1621,7 @@ D. An AWS Glue crawler
 - It handles retries, tolerated failure thresholds and writes results, including failed items, to S3
 - A single Lambda function times out after 15 minutes, EC2 needs custom code and servers, and a crawler only catalogs data
 
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/step-functions/latest/dg/state-map-distributed.html)
 </details>
 
 ---
@@ -1846,13 +1651,13 @@ D. An AWS Glue crawler
 **Messaging Patterns**:
 - **1-to-Many (Fan-out)**: SNS or EventBridge
 - **1-to-1 (Queue)**: SQS
-- **Exactly-once, Ordered**: SQS FIFO
+- **Deduplicated sends, ordered per message group**: SQS FIFO
 - **Real-time Streaming**: Kinesis Data Streams
 - **Load to Destinations**: Amazon Data Firehose
 
 **SQS**:
 - **Standard**: Unlimited throughput, at-least-once, best-effort ordering
-- **FIFO**: 300 msg/s (3000 batched), exactly-once, ordered
+- **FIFO**: 300 msg/s (3000 batched), send deduplication, ordered per group
 
 **SNS-SQS Fan-out**:
 - Multiple services process same event independently
@@ -1919,7 +1724,7 @@ Need                          → Use
 ─────────────────────────────────────────
 Fan-out (same message, many services) → SNS
 Queue (decouple, buffer)               → SQS
-Exactly-once, ordered                  → SQS FIFO
+Ordered per group                  → SQS FIFO
 Real-time stream processing            → Kinesis Data Streams
 Load stream to S3/Redshift/OpenSearch → Amazon Data Firehose
 Complex workflows                      → Step Functions

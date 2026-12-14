@@ -43,6 +43,8 @@ D. SSE-C (Customer-Provided Keys)
 - Complete audit trail
 
 **References:** AWS KMS, S3 Encryption, Customer Managed Keys
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html)
 </details>
 
 ---
@@ -96,72 +98,31 @@ D. Amazon S3 with encryption
 ```
 
 **References:** AWS Secrets Manager, Secrets Rotation, Credential Management
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotate-secrets_schedule.html)
 </details>
 
 ---
 
-### Question 3
-A company must ensure that all API calls across their AWS organization are logged and stored for 7 years for compliance. Which services should be configured?
+### Question 3 <!-- revision: 2 -->
+A security team needs a central seven-year archive of supported management events across its AWS organization and selected S3 object operations. Which approach covers both event types?
 
-A. CloudWatch Logs with 7-year retention  
-B. CloudTrail with S3 storage and Glacier lifecycle  
-C. AWS Config with long-term storage  
-D. VPC Flow Logs  
+A. CloudWatch Logs with 7-year retention
+
+B. Use a multi-Region organization trail with management and selected data events, delivered to S3 with a seven-year retention policy.
+
+C. AWS Config with long-term storage
+
+D. VPC Flow Logs
 
 <details>
 <summary>Show Answer</summary>
 
 **Answer: B**
 
-**Explanation:**
-- **AWS CloudTrail** records all API calls (management and data events)
-- Store logs in S3 for long-term retention
-- Use S3 Lifecycle policies to transition to Glacier for cost optimization
+**Explanation:** Use an organization trail covering all required Regions. Include management events and explicitly select S3 object data events. Set retention on the destination bucket to meet the policy. Transitioning storage classes alone does not enforce retention. Event history only covers recent management events.
 
-**CloudTrail Configuration**:
-1. Enable CloudTrail in all regions
-2. Store logs in S3 bucket
-3. Enable log file validation (integrity checking)
-4. Configure S3 Lifecycle policy:
-   - Transition to Glacier after 90 days
-   - Retain for 7 years
-
-**CloudTrail Features**:
-- **Management Events**: Control plane operations (CreateInstance, DeleteBucket)
-- **Data Events**: Data plane operations (S3 GetObject, Lambda invocations)
-- **Insights Events**: Detect unusual activity
-- **Multi-region**: Capture events from all regions
-- **Multi-account**: Organization trail
-- **Log file integrity**: Detect tampering
-
-**Best Practice Configuration**:
-```json
-{
-  "Trail": {
-    "IsMultiRegionTrail": true,
-    "IncludeGlobalServiceEvents": true,
-    "IsOrganizationTrail": true,
-    "EnableLogFileValidation": true
-  }
-}
-```
-
-**S3 Lifecycle for Cost Optimization**:
-```json
-{
-  "Rules": [
-    {
-      "Transitions": [
-        {"Days": 90, "StorageClass": "GLACIER"},
-        {"Days": 180, "StorageClass": "DEEP_ARCHIVE"}
-      ],
-      "Expiration": {"Days": 2555}
-    }
-  ]
-}
-```
-
-**References:** AWS CloudTrail, Compliance Logging, Long-term Retention
+**References:** [AWS 1](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-events.html) [AWS 2](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html)
 </details>
 
 ---
@@ -214,6 +175,8 @@ D. AWS Security Hub
 GuardDuty Finding → EventBridge → Lambda → Isolate Instance/Block IP
 
 **References:** Amazon GuardDuty, Threat Detection, Security Automation
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_findings_eventbridge.html)
 </details>
 
 ---
@@ -278,6 +241,8 @@ D. AWS Trusted Advisor
 - **GuardDuty**: THREATS (security threats, anomalies)
 
 **References:** AWS Config, Compliance Monitoring, Configuration Management
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/config/latest/developerguide/remediation.html)
 </details>
 
 ---
@@ -341,6 +306,8 @@ Consolidated Dashboard + Automated Remediation
 - Automated remediation workflows
 
 **References:** AWS Security Hub, Centralized Security Management
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-findings.html)
 </details>
 
 ---
@@ -406,6 +373,8 @@ Macie Detects PII → EventBridge → Lambda →
 - **Config**: Configuration compliance
 
 **References:** Amazon Macie, Data Protection, PII Detection
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/macie/latest/user/managed-data-identifiers.html)
 </details>
 
 ---
@@ -480,6 +449,8 @@ D. AWS Config
 - Continuous monitoring for access changes
 
 **References:** IAM Access Analyzer, Policy Analysis, External Access Detection
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html)
 </details>
 
 ---
@@ -569,6 +540,8 @@ D. Network ACLs
 6. String/pattern matching
 
 **References:** AWS WAF, Web Application Security, OWASP Protection
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/waf/latest/developerguide/waf-rules.html)
 </details>
 
 ---
@@ -647,6 +620,8 @@ Users → CloudFront (Shield Advanced) →
 ```
 
 **References:** AWS Shield Advanced, DDoS Protection, Cost Protection
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/waf/latest/developerguide/ddos-automatic-app-layer-response.html)
 </details>
 
 ---
@@ -725,6 +700,8 @@ Inspector Finding → EventBridge → Lambda →
 ```
 
 **References:** Amazon Inspector, Vulnerability Assessment, CVE Detection
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html)
 </details>
 
 ---
@@ -829,6 +806,8 @@ D. AWS Lambda function to check instances
 - **Automated Remediation**: Corrective (fix non-compliant)
 
 **References:** AWS Organizations SCPs, Preventive Controls, Multi-Account Governance
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html)
 </details>
 
 ---
@@ -919,6 +898,8 @@ aws s3api put-object-legal-hold \
 - **Object Lock Compliance**: True immutability
 
 **References:** S3 Object Lock, WORM Compliance, Regulatory Requirements
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-configure.html)
 </details>
 
 ---
@@ -1037,86 +1018,31 @@ aws sts assume-role \
 6. Use MFA for sensitive roles
 
 **References:** Cross-Account Access, External ID, Confused Deputy Problem, IAM Roles
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_cross-account-with-roles.html)
 </details>
 
 ---
 
-### Question 15
-A company needs to rotate SSL/TLS certificates for their application load balancers automatically. Which service should they use?
+### Question 15 <!-- revision: 2 -->
+An ALB uses a DNS-validated public certificate issued by AWS. Which service can renew the certificate automatically while it remains eligible and the validation records stay in place?
 
-A. AWS Certificate Manager (ACM)  
-B. AWS Secrets Manager  
-C. AWS KMS  
-D. IAM Server Certificates  
+A. AWS Certificate Manager (ACM)
+
+B. AWS Secrets Manager
+
+C. AWS KMS
+
+D. IAM Server Certificates
 
 <details>
 <summary>Show Answer</summary>
 
 **Answer: A**
 
-**Explanation:**
-- **AWS Certificate Manager (ACM)** provides free SSL/TLS certificates
-- Automatic renewal (no manual intervention)
-- Automatic deployment to integrated services
-- Free for public certificates
+**Explanation:** ACM checks that the certificate is in use and that the required DNS validation records remain publicly resolvable. Keep the CNAME records after issuance. Importing a third-party certificate does not give it ACM managed renewal.
 
-**ACM Features**:
-
-**1. Automatic Renewal**:
-- ACM automatically renews certificates before expiration
-- No downtime during renewal
-- Deploys renewed certificate automatically
-
-**2. Supported Services**:
-- Elastic Load Balancing (ALB, NLB, CLB)
-- Amazon CloudFront
-- Amazon API Gateway
-- AWS App Runner
-- AWS Elastic Beanstalk
-
-**3. Certificate Types**:
-- **Public Certificates**: Free, validated via DNS or email
-- **Private Certificates**: Paid, via AWS Private CA
-
-**4. Validation Methods**:
-- **DNS Validation**: Add CNAME record (recommended)
-- **Email Validation**: Email to domain contacts
-
-**ACM Certificate Request**:
-```bash
-aws acm request-certificate \
-  --domain-name example.com \
-  --subject-alternative-names *.example.com \
-  --validation-method DNS
-```
-
-**DNS Validation (Route 53)**:
-```bash
-# ACM provides CNAME record
-# Add to Route 53:
-Name: _abc123.example.com
-Type: CNAME
-Value: _xyz789.acm-validations.aws
-```
-
-**CloudFront Requirement**:
-- Certificate must be in **us-east-1** region
-- Must be public certificate
-- Can use wildcard (*.example.com)
-
-**Certificate Monitoring**:
-- CloudWatch metrics for expiration
-- EventBridge events for renewal status
-- AWS Health Dashboard notifications
-
-**Best Practices**:
-1. Use DNS validation (faster, automatic)
-2. Use ACM for all supported services
-3. Monitor certificate expiration (backup)
-4. Use wildcard for subdomains
-5. Enable automatic renewal
-
-**References:** AWS Certificate Manager, SSL/TLS Certificates, Automatic Renewal
+**References:** [AWS 1](https://docs.aws.amazon.com/acm/latest/userguide/dns-renewal-validation.html)
 </details>
 
 ---
@@ -1231,134 +1157,35 @@ D. AWS WAF
 - AWS Config Service-Linked Role
 
 **References:** AWS Firewall Manager, Centralized Security Management, Multi-Account Firewall
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/waf/latest/developerguide/join-aws-orgs.html)
 </details>
 
 ---
 
-### Question 17
-A developer accidentally commits AWS credentials to a public GitHub repository. What immediate actions should be taken? (Choose THREE)
+### Question 17 <!-- revision: 2 -->
+A developer exposes a long-lived IAM access key. The affected workload runs on EC2 and supports instance profiles. Which THREE actions contain the exposure, investigate use and avoid issuing another long-lived key? (Choose THREE)
 
-A. Change the IAM user's password  
-B. Deactivate and delete the exposed access keys immediately  
-C. Review CloudTrail logs for unauthorized activity  
-D. Enable MFA on the account  
-E. Create new access keys before deleting old ones  
-F. Check AWS Health Dashboard  
+A. Change the IAM user's password
+
+B. Deactivate the exposed access key and remove it after containment.
+
+C. Review CloudTrail logs for unauthorized activity
+
+D. Enable MFA on the account
+
+E. Attach a least-privilege role through an EC2 instance profile.
+
+F. Check AWS Health Dashboard
 
 <details>
 <summary>Show Answer</summary>
 
 **Answer: B, C, E**
 
-**Explanation:**
+**Explanation:** Disable the compromised credential promptly, investigate activity in available audit logs and migrate the application to an EC2 role that supplies temporary credentials. A console password change does not invalidate an access key.
 
-**Immediate Response Steps**:
-
-**1. Deactivate/Delete Exposed Credentials (B)**:
-- **FIRST**: Deactivate keys immediately
-- **SECOND**: Review activity
-- **THIRD**: Delete keys after creating new ones
-
-```bash
-# Deactivate immediately
-aws iam update-access-key \
-  --access-key-id AKIAIOSFODNN7EXAMPLE \
-  --status Inactive \
-  --user-name compromised-user
-
-# After review, delete
-aws iam delete-access-key \
-  --access-key-id AKIAIOSFODNN7EXAMPLE \
-  --user-name compromised-user
-```
-
-**2. Review CloudTrail Logs (C)**:
-- Check for unauthorized API calls
-- Identify scope of compromise
-- Document affected resources
-
-```bash
-# Check recent activity
-aws cloudtrail lookup-events \
-  --lookup-attributes AttributeKey=AccessKeyId,AttributeValue=AKIA... \
-  --max-items 50
-```
-
-**3. Create New Credentials Before Deleting (E)**:
-- Ensure application continuity
-- Update applications with new keys
-- Then delete compromised keys
-
-**Complete Incident Response Checklist**:
-
-**Immediate (Minutes)**:
-- [ ] Deactivate exposed credentials
-- [ ] Alert security team
-- [ ] Check GuardDuty for findings
-
-**Short-term (Hours)**:
-- [ ] Review CloudTrail logs (7-90 days)
-- [ ] Identify unauthorized actions
-- [ ] Assess damage (new resources, data access)
-- [ ] Create new credentials
-- [ ] Update applications
-- [ ] Delete old credentials
-- [ ] Revoke temporary credentials (if role assumed)
-
-**Medium-term (Days)**:
-- [ ] Review IAM policies (reduce permissions)
-- [ ] Enable MFA (not immediate priority but important)
-- [ ] Implement AWS Secrets Manager
-- [ ] Set up CloudWatch alarms for unusual activity
-- [ ] Review security groups, NACLs
-- [ ] Check for backdoors (IAM users, roles)
-
-**Long-term (Weeks)**:
-- [ ] Implement IAM Identity Center
-- [ ] Enforce MFA organization-wide
-- [ ] Use IAM roles instead of access keys
-- [ ] Implement secrets rotation
-- [ ] Security training
-- [ ] Code repository scanning (git-secrets)
-- [ ] Implement preventive controls
-
-**CloudTrail Investigation Queries**:
-```sql
--- Find all actions by compromised key
-SELECT eventTime, eventName, awsRegion, sourceIPAddress, userAgent
-FROM cloudtrail_logs
-WHERE userIdentity.accessKeyId = 'AKIA...'
-ORDER BY eventTime DESC
-
--- Look for suspicious patterns
--- - CreateUser, CreateAccessKey (persistence)
--- - RunInstances (cryptocurrency mining)
--- - PutBucketPolicy (data exfiltration)
--- - CreateRole, AttachRolePolicy (privilege escalation)
-```
-
-**GuardDuty Findings to Check**:
-- UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS
-- Persistence:IAMUser/AnomalousBehavior
-- PrivilegeEscalation:IAMUser/AnomalousBehavior
-- UnauthorizedAccess:IAMUser/MaliciousIPCaller
-
-**Why Other Options are Wrong**:
-- **A (Password)**: Access keys and passwords are separate
-- **D (MFA)**: Important but not immediate priority
-- **F (AWS Health Dashboard)**: Doesn't relate to credential exposure
-
-**Prevention Strategies**:
-1. **Never commit credentials** to version control
-2. Use **IAM roles** for applications
-3. Implement **AWS Secrets Manager** or **Parameter Store**
-4. Use **git-secrets** or **git-hound** to scan repositories
-5. Enable **AWS GuardDuty** for detection
-6. Rotate credentials regularly
-7. Use **short-lived credentials** (STS)
-8. Implement **IAM Identity Center** for users
-
-**References:** Incident Response, Credential Exposure, CloudTrail Analysis, Security Best Practices
+**References:** [AWS 1](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html) [AWS 2](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html)
 </details>
 
 ---
@@ -1457,6 +1284,8 @@ D. AWS PrivateLink
 - Provides both performance and encryption
 
 **References:** Site-to-Site VPN, Direct Connect, Encryption in Transit, Hybrid Connectivity
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/vpn/latest/s2svpn/data-protection.html)
 </details>
 
 ---
@@ -1595,6 +1424,8 @@ D. Security Group rules
 - **Security Groups**: Network-level, not launch control
 
 **References:** Service Control Policies, VPC Restrictions, EC2 Launch Controls
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html)
 </details>
 
 ---
@@ -1837,6 +1668,8 @@ def lambda_handler(event, context):
 - Manual response
 
 **References:** GuardDuty, Automated Incident Response, EventBridge, Security Automation
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_findings_eventbridge.html)
 </details>
 
 ---
@@ -1862,6 +1695,8 @@ D. AWS Security Hub
 - Security Hub is for security findings, not compliance documents
 
 **References:** AWS Artifact, Compliance Reports
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/artifact/latest/ug/downloading-documents.html)
 </details>
 
 ---
@@ -1887,6 +1722,8 @@ D. AWS Security Hub
 - Security Hub is for security findings
 
 **References:** AWS Audit Manager, Compliance Automation
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/audit-manager/latest/userguide/generate-assessment-report-include-evidence.html)
 </details>
 
 ---
@@ -1912,6 +1749,8 @@ D. Amazon Macie
 - Macie is for PII detection
 
 **References:** AWS CloudHSM, Hardware Security Modules
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/cloudhsm/latest/userguide/)
 </details>
 
 ---
@@ -1937,6 +1776,8 @@ D. AWS Config
 - Config tracks resource changes, not relationships
 
 **References:** Amazon Detective, Security Investigation
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html)
 </details>
 
 ---
@@ -1962,6 +1803,8 @@ D. Amazon Cognito
 - Cognito is for app user authentication, not AD
 
 **References:** AWS Directory Service, Managed Microsoft AD
+
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/directoryservice/latest/admin-guide/)
 </details>
 
 ---
@@ -1984,6 +1827,7 @@ D. Enable Amazon Macie in all accounts
 - SCPs apply only to principals inside the organization, so they cannot stop an external account allowed by a bucket policy
 - Permissions boundaries limit your own IAM principals, and Macie finds sensitive data but does not block access
 
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html)
 </details>
 
 ---
@@ -2006,6 +1850,7 @@ D. Review AWS Trusted Advisor security checks
 - Querying CloudTrail works but needs custom analysis
 - GuardDuty detects threats, and Trusted Advisor checks do not list unused permissions per role
 
+**AWS reading:** [AWS 1](https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html)
 </details>
 
 ---

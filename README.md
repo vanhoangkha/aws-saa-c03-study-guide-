@@ -4,62 +4,42 @@
 [![Pages](https://github.com/vanhoangkha/aws-saa-c03-study-guide-/actions/workflows/pages.yml/badge.svg)](https://github.com/vanhoangkha/aws-saa-c03-study-guide-/actions/workflows/pages.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Free study notes, diagrams and practice questions for the SAA-C03 exam, organised in 14 modules. Each module comes in three lengths, so you can pick the one that fits the time you have.
+Learn to choose an AWS architecture under real constraints. Across 14 modules, compare designs, trace request paths through 217 diagrams and test your decisions against 314 practice questions.
 
-- [Exam simulator](https://vanhoangkha.github.io/aws-saa-c03-study-guide-/simulator/): a timed 65-question, 130-minute exam or a single-topic drill, drawn from 314 questions. Scores and history stay in your browser. There is no sign-up and no tracking.
-- [Study site](https://vanhoangkha.github.io/aws-saa-c03-study-guide-/): the same modules with search, learning paths, the exam domain breakdown and a score tracker.
-- [Exam-day reference card](exam-reviews/quick-reference/ULTRA-QUICK-REFERENCE-CARD.md): rules, edge cases, service selection and limits for the last 30 minutes.
-
-## Contents
-
-- [The exam](#the-exam)
-- [Where to start](#where-to-start)
-- [Modules](#modules)
-- [Other material](#other-material)
-- [Practice test reviews](#practice-test-reviews)
-- [Repository layout](#repository-layout)
-- [Eight-week plan](#eight-week-plan)
-- [Study and exam tips](#study-and-exam-tips)
-- [Contributing](#contributing)
-- [License and disclaimers](#license-and-disclaimers)
-
-## The exam
-
-| | |
-|---|---|
-| Code | SAA-C03 |
-| Length | 130 minutes, 65 questions (multiple choice and multiple response); 50 are scored and 15 are unscored, unmarked trial questions |
-| Passing score | 720 on a scaled score of 100-1,000. Scoring is compensatory: you need to pass the exam overall, not each domain |
-| Cost | 150 USD |
-| Validity | 3 years |
-| Delivery | Online proctored or at a test centre |
-
-| Domain | Weight |
-|--------|--------|
-| 1. Design secure architectures | 30% |
-| 2. Design resilient architectures | 26% |
-| 3. Design high-performing architectures | 24% |
-| 4. Design cost-optimized architectures | 20% |
+[Open the study site](https://vanhoangkha.github.io/aws-saa-c03-study-guide-/) &middot; [Start a practice exam](https://vanhoangkha.github.io/aws-saa-c03-study-guide-/simulator/) &middot; [Browse all modules](#modules) &middot; [Review the exam format](#the-exam)
 
 ## Where to start
 
-Every module has three versions of the same material:
+| Your goal | First session | Next step |
+|---|---|---|
+| Build a foundation | Read [AWS Fundamentals](01-AWS-Fundamentals/README.md) and draw the relationship between Regions and Availability Zones. | Follow the [eight-week plan](#eight-week-plan). |
+| Find gaps in your AWS experience | Choose **Quick practice** in the [simulator](https://vanhoangkha.github.io/aws-saa-c03-study-guide-/simulator/) for 20 untimed questions. | Open **Weak-area drill** after submitting. Review the module behind each missed decision. |
+| Practise exam pacing | Set aside 130 minutes for **Full exam simulation**. Flag questions you are unsure about. | Review both mistakes and lucky guesses. Use the [reference card](exam-reviews/quick-reference/ULTRA-QUICK-REFERENCE-CARD.md) for a final pass. |
 
-| Version | File | Time per module | All 14 modules |
-|---------|------|-----------------|----------------|
-| Ultra-fast | `ULTRA-FAST-LEARN.md` | about 15 min | 3-4 h |
-| Fast | `FAST-LEARN.md` | about 60 min | 11-14 h |
-| Full | `README.md` | about 3 h | 40-60 h |
+### How to review a question
 
-**New to AWS.** Follow the [eight-week roadmap](docs/study-guides/STUDY-ROADMAP.md), starting with [Module 01](01-AWS-Fundamentals/README.md). Open a [free-tier account](https://aws.amazon.com/free/) and build what you read about.
+Suppose two EC2 instances in different Availability Zones need to edit files in the same shared directory. The important requirement is concurrent access to a file system. A [Regional Amazon EFS file system](https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html) supports that pattern. If each instance only needs its own low-latency block device, [Amazon EBS](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html) becomes a candidate instead.
 
-**Already using AWS.** Read the [ultra-fast index](docs/study-guides/ULTRA-FAST-LEARNING-INDEX.md) to find gaps, check the [quick reference](docs/reference/QUICK-REFERENCE.md), then read the fast or full version of the weak modules. Finish with the questions in [Module 14](14-Practice/README.md).
+For each missed question, write down the requirement that decided your answer. Then change one constraint and explain whether your choice still holds. Try this with the [storage diagrams](04-Storage/DIAGRAMS.md) and [storage questions](04-Storage/PRACTICE-QUESTIONS.md).
 
-**Final week.** Go through the [ultra-fast](docs/study-guides/ULTRA-FAST-LEARNING-INDEX.md) and [fast](docs/study-guides/FAST-LEARN-GUIDE.md) guides, the [mnemonics](docs/study-guides/QUICK-STUDY-NOTES.md) and the [visual guide](docs/reference/VISUAL-GUIDE.md), and take timed mock exams.
+## The exam
 
-**Day before.** Ultra-fast guides in the morning, the [Module 14 exam tips](14-Practice/ULTRA-FAST-LEARN.md) in the afternoon, a light pass over the mnemonics in the evening, and the [reference card](exam-reviews/quick-reference/ULTRA-QUICK-REFERENCE-CARD.md) just before the exam.
+AWS lists **65 questions in 130 minutes** and a **USD 150** exam fee. Questions can require one or several answers. AWS scores 50 questions and leaves 15 unscored without identifying them, so answer every question.
+
+| Exam domain | Share of scored content | Where to practise |
+|---|---:|---|
+| Design secure architectures | 30% | [IAM](02-IAM/README.md), [Security](07-Security/README.md) |
+| Design resilient architectures | 26% | [Architecture patterns](12-Architecture-Patterns/README.md), [Application integration](08-Application-Integration/README.md) |
+| Design high-performing architectures | 24% | [Compute](03-Compute/README.md), [Storage](04-Storage/README.md), [Databases](05-Database/README.md) |
+| Design cost-optimized architectures | 20% | [Cost optimization](13-Cost-Optimization/README.md) |
+
+**How to interpret your score.** AWS requires an overall scaled score of **720** on a 100 to 1,000 scale. The simulator randomly draws 65 questions, counts every answer and uses **72%** as a practice target. Its topic mix can vary. A practice percentage cannot predict your AWS scaled score. Use your browser's saved history to identify recurring mistakes.
+
+See the [AWS certification overview](https://aws.amazon.com/certification/certified-solutions-architect-associate/) for scheduling and pricing, and the [official SAA-C03 exam guide](https://docs.aws.amazon.com/pdfs/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.pdf) for scoring and domain weights.
 
 ## Modules
+
+Choose **Ultra** for a short refresher, **Fast** for a condensed lesson or **Full** for a detailed explanation. Use the diagrams to trace the design before opening the questions.
 
 | # | Module | Ultra-fast | Fast | Full | Diagrams | Questions |
 |---|--------|-----------|------|------|----------|-----------|
@@ -79,6 +59,27 @@ Every module has three versions of the same material:
 | 14 | Practice and Exam Prep | [Ultra](14-Practice/ULTRA-FAST-LEARN.md) | [Fast](14-Practice/FAST-LEARN.md) | [Full](14-Practice/README.md) | – | [Questions](14-Practice/PRACTICE-QUESTIONS.md) |
 
 The modules hold about 217 Mermaid diagrams and 314 practice questions with explanations. Module 11 also has [notes on the AWS ML services](11-Analytics/AWS-ML-SERVICES-NOTES.md).
+
+## Eight-week plan
+
+| Week | Focus | Check your understanding |
+|---|---|---|
+| 1 | Fundamentals and IAM | Explain how a workload can access an S3 bucket without storing long-lived keys. |
+| 2 | Compute and scaling | Sketch how to replace an unhealthy instance while continuing to serve traffic. |
+| 3 | Storage and databases | Choose storage for a shared directory, an object archive and a transactional application. |
+| 4 | Networking | Trace a request from a public load balancer to a private application tier. |
+| 5 | Security and application integration | Show where to enforce permissions and how to handle a failed message. |
+| 6 | Monitoring, migration and analytics | Plan a migration and identify the metrics that would trigger a rollback. |
+| 7 | Architecture patterns and cost | Compare two designs against the same recovery objectives and budget. |
+| 8 | Timed practice | Complete a mock exam, review your mistakes and repeat the weakest topics. |
+
+For a longer schedule, see the [study roadmap](docs/study-guides/STUDY-ROADMAP.md).
+
+## Study and exam tips
+
+- Budget about two minutes per question on average. Flag decisions that need a second look.
+- Identify the binding constraint before comparing services. A question about minimum operational effort can have a different answer from one about minimum cost.
+- Keep a [study log](exam-reviews/STUDY-PROGRESS-TRACKER.md). Revisit missed questions after a few days and explain why each alternative fails.
 
 ## Other material
 
@@ -107,7 +108,7 @@ git submodule update --init
 
 [exam-reviews/](exam-reviews/README.md) analyses seven [Whizlabs](https://www.whizlabs.com/) practice tests taken in March 2026:
 
-| Test | Score | Result |
+| Test | Score | Practice rating |
 |------|-------|--------|
 | [1](exam-reviews/complete-reviews/Practice-Test-1-Review.md) | 34/65 (52%) | Fail |
 | [2](exam-reviews/complete-reviews/Practice-Test-2-Review.md) | 49/65 (75%) | Borderline |
@@ -117,7 +118,7 @@ git submodule update --init
 | [6](exam-reviews/complete-reviews/Practice-Test-6-Review.md) | 52/65 (80%) | Pass |
 | [7](exam-reviews/complete-reviews/Practice-Test-7-Review.md) | 48/65 (74%) | Borderline |
 
-The average is 71%. Scores rose from 52% to 80% over the first six tests, then fell to 74% on test 7. Each review breaks the score down by domain, explains every missed question, and lists the topics to revisit.
+These ratings describe one learner's practice sessions. The seven scores averaged 71%, ranging from 52% to 80%. Each review breaks the score down by domain, explains every missed question, and lists the topics to revisit.
 
 The [65 reinforcement questions](exam-reviews/REINFORCEMENT-QUESTIONS-ALL-TESTS.md) are new questions written around those misses, with explanations, CLI and code examples. Answer them without looking, score yourself in the [tracker](exam-reviews/STUDY-PROGRESS-TRACKER.md), and retake them after a day and after a week.
 
@@ -142,29 +143,9 @@ scripts/                     link and Mermaid checks, simulator smoke test
 index.html                   study site
 ```
 
+All 314 questions link to AWS reading material in the answer review. A reference can cover the service or feature discussed without validating every detail of the scenario.
+
 The simulator's question bank, `simulator/questions.js`, is generated from the modules' `PRACTICE-QUESTIONS.md` files by `simulator/build_questions.py`.
-
-## Eight-week plan
-
-| Week | Focus | Modules |
-|------|-------|---------|
-| 1-2 | Foundations | Fundamentals, IAM, Compute |
-| 3-4 | Storage and data | Storage, Databases, Analytics |
-| 5-6 | Networking and security | Networking, Security, Application Integration |
-| 7 | Remaining services | Migration, Cost Optimization, Monitoring |
-| 8 | Practice | Mock exams and weak areas |
-
-Details are in the [study roadmap](docs/study-guides/STUDY-ROADMAP.md).
-
-## Study and exam tips
-
-- Book the exam first. A fixed date keeps the schedule honest.
-- Build things in a [free-tier account](https://aws.amazon.com/free/). Hands-on work sticks better than reading.
-- Write summaries in your own words, and review them several times over several weeks.
-- Take timed mock exams so the pacing is familiar. That's about two minutes per question.
-- In the exam, watch for qualifiers such as MOST, LEAST and BEST. Eliminate wrong answers first. Flag uncertain questions and come back to them before you submit.
-
-Official sources worth reading alongside these notes, from the exam guide to the service FAQs for each module, are collected in [docs/REFERENCES.md](docs/REFERENCES.md).
 
 ## Contributing
 
