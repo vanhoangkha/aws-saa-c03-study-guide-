@@ -24,7 +24,17 @@ export default {
         headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
         headers.set("X-Frame-Options", "DENY");
         headers.set("X-Study-Source", "pages");
-        return new Response(upstream.body, { status: upstream.status, headers });
+        let body = upstream.body;
+        if (body && headers.get("content-type")?.startsWith("text/html")) {
+          // Cloudflare can inject browser checks after this Worker returns.
+          body = await upstream.arrayBuffer();
+          const hash = await crypto.subtle.digest("SHA-256", body);
+          headers.set("X-Study-HTML-SHA256", Array.from(new Uint8Array(hash),
+            byte => byte.toString(16).padStart(2, "0")).join(""));
+          headers.delete("content-encoding");
+          headers.delete("content-length");
+        }
+        return new Response(body, { status: upstream.status, headers });
       }
       if (upstream.status === 404) return new Response("Not found", { status: 404 });
     } catch {

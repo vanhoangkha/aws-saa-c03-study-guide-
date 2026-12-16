@@ -12,7 +12,13 @@ const files = readdirSync("dist", { recursive: true, withFileTypes: true })
 async function verify([path, expected]) {
   const url = new URL(path, origin);
   const res = await fetch(url, { signal: AbortSignal.timeout(12000), redirect: "error" });
-  if (!res.ok || res.headers.get("x-study-source") !== "pages" || digest(Buffer.from(await res.arrayBuffer())) !== expected) {
+  const body = Buffer.from(await res.arrayBuffer());
+  const html = !path || path.endsWith("/");
+  const actual = html ? res.headers.get("x-study-html-sha256") : digest(body);
+  if (html && !body.includes(path ? "questions.js" : "assets/site.js")) {
+    throw new Error("Missing application script at " + url);
+  }
+  if (!res.ok || res.headers.get("x-study-source") !== "pages" || actual !== expected) {
     throw new Error('Unexpected release at ' + url + ' (HTTP ' + res.status + ')');
   }
 }
