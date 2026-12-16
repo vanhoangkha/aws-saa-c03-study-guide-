@@ -84,6 +84,7 @@ Only the files listed in `scripts/build-site.mjs` enter `dist/`. Keep that direc
 Pull requests run the checks. On master, GitHub Actions publishes the checked site to GitHub Pages.
 The Cloudflare Worker at [saa.cloudsecop.net](https://saa.cloudsecop.net/) reads the public Pages origin and caches successful responses for 60 seconds.
 The final job compares each public file with the checked commit using SHA-256 and checks the source header.
+If the zone returns HTTP 403 to a hosted runner, CI warns and checks the same file on the workers.dev endpoint. Check the custom domain in a browser when this happens.
 Run `node scripts/verify-release.mjs` locally after deployment to repeat this check.
 Revert the offending commit on master to roll back a site release.
 

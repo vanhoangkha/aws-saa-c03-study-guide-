@@ -11,7 +11,18 @@ const files = readdirSync("dist", { recursive: true, withFileTypes: true })
 
 async function verify([path, expected]) {
   const url = new URL(path, origin);
-  const res = await fetch(url, { signal: AbortSignal.timeout(12000), redirect: "error" });
+  const get = target => fetch(target, {
+    signal: AbortSignal.timeout(12000),
+    redirect: "error",
+    headers: { "User-Agent": "AWS-Study-Guide-Release-Check/1.0" }
+  });
+  let res = await get(url);
+  if (res.status === 403) {
+    // The custom zone may challenge non-browser clients on hosted runners.
+    await res.body?.cancel();
+    console.warn("::warning::Cloudflare returned 403 for " + url + ". Verifying the same Worker via workers.dev.");
+    res = await get(new URL(path, "https://aws-saa-c03-study-guide.khavan.workers.dev/"));
+  }
   const body = Buffer.from(await res.arrayBuffer());
   const html = !path || path.endsWith("/");
   const actual = html ? res.headers.get("x-study-html-sha256") : digest(body);
@@ -31,4 +42,4 @@ for (let attempt = 1; ; attempt++) {
   console.warn(failures[0].reason.message);
   await wait(10000);
 }
-console.log("Verified %d files on %s", files.length, origin);
+console.log("Verified %d Cloudflare release files", files.length);
