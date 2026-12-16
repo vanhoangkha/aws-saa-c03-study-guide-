@@ -139,3 +139,7 @@ $RECYCLE.BIN/
 .Trash-*
 .nfs*
 
+
+# Static site build
+/dist/
+/.site-*/

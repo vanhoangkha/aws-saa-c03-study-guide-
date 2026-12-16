@@ -6,18 +6,18 @@
 
 Learn to choose an AWS architecture under real constraints. Across 14 modules, compare designs, trace request paths through 217 diagrams and test your decisions against 314 practice questions.
 
-[Open the study site](https://vanhoangkha.github.io/aws-saa-c03-study-guide-/) &middot; [Start a practice exam](https://vanhoangkha.github.io/aws-saa-c03-study-guide-/simulator/) &middot; [Browse all modules](#modules) &middot; [Review the exam format](#the-exam)
+[Open the study site](https://saa.cloudsecop.net/) &middot; [Start a practice exam](https://saa.cloudsecop.net/simulator/) &middot; [Browse all modules](#modules) &middot; [Review the exam format](#the-exam)
 
 ## Where to start
 
-[First session guide](https://vanhoangkha.github.io/aws-saa-c03-study-guide-/#start-here) · [Hướng dẫn tiếng Việt](https://vanhoangkha.github.io/aws-saa-c03-study-guide-/?lang=vi#start-here)
+[First session guide](https://saa.cloudsecop.net/#start-here) · [Hướng dẫn tiếng Việt](https://saa.cloudsecop.net/?lang=vi#start-here)
 
 Start with **Quick practice**. After each answer, select **Check answer** to see the explanation and AWS references. Use **Save & exit** to pause your work and **Resume** in the same browser profile. Only one unfinished session is saved. **Export backup** transfers completed results and review history to another browser through **Import backup**. Finish your current session before switching devices.
 
 | Your goal | First session | Next step |
 |---|---|---|
 | Build a foundation | Read [AWS Fundamentals](01-AWS-Fundamentals/README.md) and draw the relationship between Regions and Availability Zones. | Follow the [eight-week plan](#eight-week-plan). |
-| Find gaps in your AWS experience | Choose **Quick practice** in the [simulator](https://vanhoangkha.github.io/aws-saa-c03-study-guide-/simulator/) for 20 untimed questions. | Open **Weak-area drill** after submitting. Review the module behind each missed decision. |
+| Find gaps in your AWS experience | Choose **Quick practice** in the [simulator](https://saa.cloudsecop.net/simulator/) for 20 untimed questions. | Open **Weak-area drill** after submitting. Review the module behind each missed decision. |
 | Practise exam pacing | Set aside 130 minutes for **Full exam simulation**. Flag questions you are unsure about. | Review both mistakes and lucky guesses. Use the [reference card](exam-reviews/quick-reference/ULTRA-QUICK-REFERENCE-CARD.md) for a final pass. |
 
 ### How to review a question

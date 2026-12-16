@@ -75,3 +75,20 @@ Types: `Add`, `Fix`, `Update`, `Refactor`, `Docs`, `Style`.
 ## License
 
 By contributing you agree that your work is released under the [MIT License](LICENSE).
+
+## Publishing the site
+
+Run `npm ci --ignore-scripts`, `npm test` and `npm run build` with Node.js 24.
+Only the files listed in `scripts/build-site.mjs` enter `dist/`. Keep that directory disposable.
+
+Pull requests run the checks. On master, GitHub Actions publishes the checked site to GitHub Pages.
+The Cloudflare Worker at [saa.cloudsecop.net](https://saa.cloudsecop.net/) reads the public Pages origin and caches successful responses for 60 seconds.
+The final job compares each public file with the checked commit using SHA-256 and checks the source header.
+Run `node scripts/verify-release.mjs` locally after deployment to repeat this check.
+Revert the offending commit on master to roll back a site release.
+
+The edge module and fallback snapshot have a separate release cycle.
+For edge changes, deploy `scripts/cloudflare-worker.mjs` to the existing Worker
+`aws-saa-c03-study-guide` with `dist/` bound as `ASSETS` and the Worker running first.
+Refresh the snapshot during that deployment. During an origin outage it can serve an older release.
+No Cloudflare credentials are needed by GitHub Actions.

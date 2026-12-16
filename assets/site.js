@@ -1,21 +1,24 @@
-// ── SIDEBAR TOGGLE ──
-function toggleSidebar() {
-  const open = document.getElementById('sidebar').classList.toggle('open');
-  document.querySelector('.hamburger').setAttribute('aria-expanded', String(open));
-  document.getElementById('overlay').classList.toggle('open');
-}
-function closeSidebar() {
-  document.querySelector('.hamburger').setAttribute('aria-expanded', 'false');
-  document.getElementById('sidebar').classList.remove('open');
-  document.getElementById('overlay').classList.remove('open');
+const menuButton = document.querySelector('.hamburger');
+const sidebar = document.getElementById('sidebar');
+const overlay = document.getElementById('overlay');
+const sidebarLinks = [...document.querySelectorAll('.sidebar-link')];
+
+function setSidebarOpen(open) {
+  menuButton.setAttribute('aria-expanded', String(open));
+  sidebar.classList.toggle('open', open);
+  overlay.classList.toggle('open', open);
 }
 
-// ── ACTIVE SIDEBAR LINK ──
-document.querySelector('.hamburger').addEventListener('click', toggleSidebar);
-document.getElementById('overlay').addEventListener('click', closeSidebar);
-const sidebarLinks = document.querySelectorAll('.sidebar-link');
-sidebarLinks.forEach(link => link.addEventListener('click', closeSidebar));
-document.addEventListener('keydown', event => { if (event.key === 'Escape') closeSidebar(); });
+menuButton.addEventListener('click', () => setSidebarOpen(!sidebar.classList.contains('open')));
+overlay.addEventListener('click', () => setSidebarOpen(false));
+sidebarLinks.forEach(link => link.addEventListener('click', () => setSidebarOpen(false)));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && sidebar.classList.contains('open')) {
+    setSidebarOpen(false);
+    menuButton.focus();
+  }
+});
+
 function showGuide(lang) {
   const vi = lang === 'vi';
   const title = document.getElementById('guide-title');
@@ -37,9 +40,12 @@ document.querySelectorAll('.languages button').forEach(button => {
   });
 });
 function setActive(href) {
-  sidebarLinks.forEach(l => l.classList.remove('active'));
-  const found = [...sidebarLinks].find(l => l.getAttribute('href') === href);
-  if (found) found.classList.add('active');
+  for (const link of sidebarLinks) {
+    const active = link.getAttribute('href') === href;
+    link.classList.toggle('active', active);
+    if (active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
 }
 
 // Highlight the section crossing the lower edge of the fixed header.
@@ -48,7 +54,7 @@ const header = document.querySelector('header');
 let activeSection;
 function updateSection() {
   const edge = header.offsetHeight + 50;
-  const current = sections.filter(section => section.getBoundingClientRect().top <= edge).at(-1);
+  const current = sections.findLast(section => section.getBoundingClientRect().top <= edge);
   const href = current ? '#' + current.id : '#home';
   if (href !== activeSection) {
     activeSection = href;

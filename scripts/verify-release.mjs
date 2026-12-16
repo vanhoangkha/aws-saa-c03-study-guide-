@@ -1,0 +1,28 @@
+import { createHash } from "node:crypto";
+import { readFileSync, readdirSync } from "node:fs";
+import { setTimeout as wait } from "node:timers/promises";
+
+const origin = "https://saa.cloudsecop.net/";
+const digest = data => createHash("sha256").update(data).digest("hex");
+const files = readdirSync("dist", { recursive: true, withFileTypes: true })
+  .filter(entry => entry.isFile())
+  .map(entry => entry.parentPath.replaceAll("\\", "/") + "/" + entry.name)
+  .map(path => [path.slice(5).replace(/index\.html$/, ""), digest(readFileSync(path))]);
+
+async function verify([path, expected]) {
+  const url = new URL(path, origin);
+  const res = await fetch(url, { signal: AbortSignal.timeout(12000), redirect: "error" });
+  if (!res.ok || res.headers.get("x-study-source") !== "pages" || digest(Buffer.from(await res.arrayBuffer())) !== expected) {
+    throw new Error('Unexpected release at ' + url + ' (HTTP ' + res.status + ')');
+  }
+}
+
+for (let attempt = 1; ; attempt++) {
+  const results = await Promise.allSettled(files.map(verify));
+  const failures = results.filter(result => result.status === "rejected");
+  if (!failures.length) break;
+  if (attempt === 16) throw new AggregateError(failures.map(f => f.reason), "Release mismatch");
+  console.warn(failures[0].reason.message);
+  await wait(10000);
+}
+console.log("Verified %d files on %s", files.length, origin);

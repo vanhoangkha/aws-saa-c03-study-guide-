@@ -1,7 +1,8 @@
 {
   "private": true,
   "scripts": {
-    "test": "node --test tests/simulator.test.js tests/site.test.mjs"
+    "test": "node --test tests/simulator.test.js tests/site.test.mjs",
+    "build": "node scripts/build-site.mjs"
   },
   "devDependencies": {
     "jsdom": "^26.1.0",

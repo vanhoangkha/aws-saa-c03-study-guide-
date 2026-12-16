@@ -43,3 +43,9 @@ jobs:
         run: |
           npm ci --ignore-scripts
           npm test
+
+      - name: Validate static build and edge module
+        run: |
+          npm run build
+          node --check scripts/cloudflare-worker.mjs
+          node --check scripts/verify-release.mjs

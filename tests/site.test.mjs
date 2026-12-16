@@ -30,6 +30,21 @@ test("Vietnamese guide, English switch and study links", t => {
     assert.ok(panel.querySelector('a[href="simulator/index.html"]'));
   }
   assert.ok(document.querySelector('.sidebar-link.active[href="#home"]'));
+  const menu = document.querySelector('.hamburger');
+  const overlay = document.getElementById('overlay');
+  const sidebar = document.getElementById('sidebar');
+  for (const close of ['Escape', 'overlay']) {
+    menu.click();
+    assert.equal(menu.getAttribute('aria-expanded'), 'true');
+    assert.ok(sidebar.classList.contains('open') && overlay.classList.contains('open'));
+    if (close === 'Escape') {
+      document.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: close }));
+      assert.equal(document.activeElement, menu);
+    } else overlay.click();
+    assert.equal(menu.getAttribute('aria-expanded'), 'false');
+    assert.ok(!sidebar.classList.contains('open') && !overlay.classList.contains('open'));
+  }
+  assert.equal(document.querySelector('.sidebar-link[aria-current]').hash, '#home');
   for (const image of document.images) {
     assert.ok(existsSync(new URL(image.getAttribute("src"), root)), image.src);
   }
