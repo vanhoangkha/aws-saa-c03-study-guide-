@@ -5,7 +5,7 @@
     "build": "node scripts/build-site.mjs"
   },
   "devDependencies": {
-    "jsdom": "^26.1.0",
+    "jsdom": "^31.3.0",
     "mermaid": "^12.4.1"
   }
 }
