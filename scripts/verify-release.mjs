@@ -40,13 +40,17 @@ async function verify([path, expected]) {
     console.warn("::warning::Cloudflare returned 403 for " + url + ". Verifying the same Worker via workers.dev.");
     res = await get(new URL(path, "https://aws-saa-c03-study-guide.khavan.workers.dev/"));
   }
+  if (process.env.EXPECTED_REVISION && res.headers.get("x-study-revision") !== process.env.EXPECTED_REVISION) {
+    await res.body?.cancel();
+    throw new Error("Waiting for revision " + process.env.EXPECTED_REVISION);
+  }
   const body = Buffer.from(await res.arrayBuffer());
   const html = !path || path.endsWith("/");
   const actual = html ? res.headers.get("x-study-html-sha256") : digest(body);
   if (html && !body.includes(path ? "questions.js" : "assets/site.js")) {
     throw new Error("Missing application script at " + url);
   }
-  if (!res.ok || res.headers.get("x-study-source") !== "pages" || actual !== expected) {
+  if (!res.ok || res.headers.get("x-study-source") !== "assets" || actual !== expected) {
     throw new Error('Unexpected release at ' + url + ' (HTTP ' + res.status + ')');
   }
 }
@@ -55,7 +59,7 @@ for (let attempt = 1; ; attempt++) {
   const results = await Promise.allSettled(files.map(verify));
   const failures = results.filter(result => result.status === "rejected");
   if (!failures.length) break;
-  if (attempt === 16) throw new AggregateError(failures.map(f => f.reason), "Release mismatch");
+  if (attempt === 28) throw new AggregateError(failures.map(f => f.reason), "Release mismatch");
   console.warn(failures[0].reason.message);
   await wait(10000);
 }

@@ -81,15 +81,13 @@ By contributing you agree that your work is released under the [MIT License](LIC
 Run `npm ci --ignore-scripts`, `npm test` and `npm run build` with Node.js 24.
 Only the files listed in `scripts/build-site.mjs` enter `dist/`. Keep that directory disposable.
 
-Pull requests run the checks. On master, GitHub Actions publishes the checked site to GitHub Pages.
-The Cloudflare Worker at [saa.cloudsecop.net](https://saa.cloudsecop.net/) reads the public Pages origin and caches successful responses for 60 seconds.
-The final job compares each public file with the checked commit using SHA-256 and checks the source header.
-If the zone returns HTTP 403 to a hosted runner, CI warns and checks the same file on the workers.dev endpoint. Check the custom domain in a browser when this happens.
-Run `node scripts/verify-release.mjs` locally after deployment to repeat this check.
-Revert the offending commit on master to roll back a site release.
+Cloudflare Workers Builds watches master and runs the link checks, question generation check,
+tests and static build before deploying the Worker and its assets together.
+The production trigger runs `node scripts/deploy-worker.mjs` with a Cloudflare-managed build token.
+Run `node scripts/deploy-worker.mjs --dry-run` after building to check packaging locally.
 
-The edge module and fallback snapshot have a separate release cycle.
-For edge changes, deploy `scripts/cloudflare-worker.mjs` to the existing Worker
-`aws-saa-c03-study-guide` with `dist/` bound as `ASSETS` and the Worker running first.
-Refresh the snapshot during that deployment. During an origin outage it can serve an older release.
-No Cloudflare credentials are needed by GitHub Actions.
+GitHub Actions runs independent checks and verifies the production commit and SHA-256 hashes.
+If the custom zone returns HTTP 403 to a runner, CI warns and checks the same file on workers.dev.
+Check the custom domain in a browser when this happens. Run `node scripts/verify-release.mjs`
+after a local build to compare production with local assets. Revert the offending commit on
+master to roll back the Worker and assets together.
