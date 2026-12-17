@@ -4,10 +4,27 @@ import { setTimeout as wait } from "node:timers/promises";
 
 const origin = "https://saa.cloudsecop.net/";
 const digest = data => createHash("sha256").update(data).digest("hex");
-const files = readdirSync("dist", { recursive: true, withFileTypes: true })
-  .filter(entry => entry.isFile())
-  .map(entry => entry.parentPath.replaceAll("\\", "/") + "/" + entry.name)
-  .map(path => [path.slice(5).replace(/index\.html$/, ""), digest(readFileSync(path))]);
+function buildManifest() {
+  return readdirSync("dist", { recursive: true, withFileTypes: true })
+    .filter(entry => entry.isFile())
+    .map(entry => entry.parentPath.replaceAll("\\", "/") + "/" + entry.name)
+    .map(path => [path.slice(5).replace(/index\.html$/, ""), digest(readFileSync(path))]);
+}
+
+if (process.argv.includes("--manifest")) {
+  console.log(JSON.stringify(buildManifest()));
+  process.exit(0);
+}
+
+const files = process.env.RELEASE_MANIFEST === undefined
+  ? buildManifest()
+  : JSON.parse(process.env.RELEASE_MANIFEST);
+if (!Array.isArray(files) || !files.length) throw new Error("Missing release files");
+for (const [path, hash] of files) {
+  if (new URL(path, origin).origin !== new URL(origin).origin || !/^[a-f0-9]{64}$/.test(hash)) {
+    throw new Error("Invalid release manifest");
+  }
+}
 
 async function verify([path, expected]) {
   const url = new URL(path, origin);
