@@ -18,4 +18,5 @@ The generator writes `simulator/questions.js`. Review its diff and commit it wit
 - [Site tests](../tests/site.test.mjs) check bilingual navigation, local links, content totals and Mermaid syntax.
 - [Simulator tests](../tests/simulator.test.js) check answer references, scoring, saved sessions, review revisions and topic drills.
 
-The Pages workflow publishes the static files after the checks pass. See [the workflow](../.github/workflows/pages.yml) for the file list.
+Cloudflare Workers Builds deploys the [static files](build-site.mjs) and [Worker](cloudflare-worker.mjs)
+together. The [release workflow](../.github/workflows/cloudflare.yml) verifies the live commit and file hashes.

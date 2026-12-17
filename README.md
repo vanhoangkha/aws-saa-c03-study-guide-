@@ -1,7 +1,7 @@
 # AWS Certified Solutions Architect – Associate (SAA-C03) Study Guide
 
 [![Pull request checks](https://github.com/vanhoangkha/aws-saa-c03-study-guide-/actions/workflows/checks.yml/badge.svg)](https://github.com/vanhoangkha/aws-saa-c03-study-guide-/actions/workflows/checks.yml)
-[![Pages](https://github.com/vanhoangkha/aws-saa-c03-study-guide-/actions/workflows/pages.yml/badge.svg)](https://github.com/vanhoangkha/aws-saa-c03-study-guide-/actions/workflows/pages.yml)
+[![Cloudflare](https://github.com/vanhoangkha/aws-saa-c03-study-guide-/actions/workflows/cloudflare.yml/badge.svg)](https://github.com/vanhoangkha/aws-saa-c03-study-guide-/actions/workflows/cloudflare.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Learn to choose an AWS architecture under real constraints. Across 14 modules, compare designs, trace request paths through 217 diagrams and test your decisions against 314 practice questions.
@@ -115,7 +115,7 @@ The study site and simulator use static files. To preview them, run this command
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-The simulator stores progress in the browser for the current site. Export completed results before moving between the local preview and GitHub Pages. See the [maintenance scripts](scripts/README.md) for the test commands.
+The simulator stores progress in the browser for the current site. Export completed results before moving between the local preview and the production site. See the [maintenance scripts](scripts/README.md) for the test commands.
 
 ## Contributing
 
